@@ -27,13 +27,9 @@ signal on_world_left_clicked()
 ## heard by MovementPlotter
 signal on_try_remove_movement_pivot_point()
 
-### emitted by KeyHandler
-### heard by PlayerExecutionPanel
-signal on_execute_player_action()
-
-## emitted by KeyHandler
-## heard by MovementPlotter
-signal on_start_player_action_pressed()
+### emitted by r_button
+### heard by MovementPlotter
+#signal on_start_player_movement_pressed()
 
 
 ############## update CombatUI elements
@@ -47,22 +43,25 @@ signal on_action_count_changed(current_exe: int, max_exe: int)
 
 ## emitted by: GameStateManager
 ## heard by: PlayerExecutionPanel
-signal on_show_player_task_two(a: Actor)
+#signal on_show_player_task_two(a: Actor)
 
 
 ## emitted by: GameStateManager
 ## heard by: CombatUi
 signal on_object_selected(n: Node2D)
+
+## emitted by: Q Button
+## heard by: 
 signal on_object_selection_cleared()
 
-## emitted by: Actor
-## heard by: GameStateManager
-signal on_actor_activated(a: Actor)
+### emitted by: Actor
+### heard by: GameStateManager
+#signal on_actor_activated(a: Actor)
 
 
 ## emitted by: lots
 ## heard by: ScrollingLog (in CombatUi)
-signal on_print_message_to_log(msg: String)
+signal on_print_message_to_log(msg: String, msg_type: Statics.MSG_TYPE)
 
 ## emitted by: KeyHandler
 ## heard by: PlayerActorsTable
@@ -80,12 +79,15 @@ signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 
 ################ Actions
 
-## player movement plotting
 ## emitted by: GameStateManager
-## heard by: MovementPlotter, PlayerMovementPanel
-signal on_start_player_movement_plotting(actor: Actor)
-signal on_stop_player_movement_plotting
+## heard by: KeyboardMap
+signal on_game_state_changed(new_state: GameStateManager.GAME_STATE)
 signal on_make_movement_plot_marker_doodad(global_pos: Vector2)
+
+## communication between GameStateManager and MovementPlotter
+signal on_query_can_move
+signal on_return_query_can_move(can_move: bool)
+
 
 ## EMITTED by: GameStateManager
 ## HEARD BY: EnemyTurnHandler

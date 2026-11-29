@@ -1,5 +1,7 @@
 
 | TODO 2D TURN BASED |
+-- Reclaimer 2828, from Deuteronomy 28:28 
+
 Brush size: 2
 Hardness: 75%
 Spacing: 15%
@@ -144,12 +146,20 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* remove PlayerExecutionPanel
+* F for attack
+	* show attack info in selection panel
+* separate area2d that corresponds to sprites boundary for bullet to collide with
+* when opponent takes an action inside objs FoV, then it gets a response shot
+
+
+`UI DESIGN`
+* draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
 	-- can be circle or polygon, just now corner traps
-	
-~ red background =  enemy turn; blue background = player turn
 
-* when player movement is beyond max, show dot where max would be placed on line
+* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
+	* change exclamation point to circle
 
 * disable panning when actor is activated
 	* center on activated actor upon activation
@@ -158,24 +168,10 @@ Style Box (for panels) resource
 * lock when base-to-base with something
 	* show actor lock icon in player panel
 
-* Activated and movement panels need to be more obvious
-	-- move to middle center
-		-- invert colors? have border be dayglo?
-	-- selected info to top-right corner
-	-- get rid of wasd navigation, and replace it with qwer-asdf-zxcv grid?
-
-
-
-left hand side: qwer-asdf-zxcv
-	-- banner above that says what mode (actor selected)
-	-- expands out to have activated info + engage button
-right hand side: log
-
-top-right corner: selected info
 
 | Future Branch |
 * R for "Run Script" (spells)
-* F for fire weapon
+
 * seperate areas for projectiles to impact againstq
 	-- 3 total (player_projectile_collision, enemy_projectile_collision, any_projectile_collision)
 
