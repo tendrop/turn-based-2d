@@ -145,8 +145,15 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-
 * remove PlayerExecutionPanel
+
+* doodad manager -- add bullet doodad
+	* doodad manager -- add explosion
+
+?? figure out how rate-of-fire can be simulated?
+	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
+	-- easy, some weapons just fire multiple shots at one in one "attack" i.e., a stream of bullets
+
 * F for attack
 	* show attack info in selection panel
 * separate area2d that corresponds to sprites boundary for bullet to collide with
