@@ -145,51 +145,21 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* when button is deactivated, main text should be gray'd
-
-~ change the A and R in the font file
-
-~ combine PlayerMovementPanel and MovementPlotter into a single scene
-
-~ player_task_count into an enum (NOT_ACTIVATED, FIRST, SECOND)
-	~ bug because counter is too easy to manipulate accidently
 
 * remove PlayerExecutionPanel
-
-~ don't allow player to move if no destination points set
-	-- put message into log with yellow text (and eventually an error noise)?
-	-- will need a static enum for message type
-	-- messages prepend with >>
-
-~ get rid of on_actor_activated signal, just use gameState one
-
-~ ACTOR MOVING needs to be it's own gamestate, so can disable/hide all keys when its occuring
+* F for attack
+	* show attack info in selection panel
+* separate area2d that corresponds to sprites boundary for bullet to collide with
+* when opponent takes an action inside objs FoV, then it gets a response shot
 
 
-* activated actor button should be disabled unless an actor is currently selected	
-	-- or else call activate_next_actor
-
-* SignalManager.on_show_player_task_two (and one) is not needed
-	* but update titlebar above keymap with task number, make obvious
-
-draw out keymaps for each phase
-?? each key hears change and updates itself, instead of having KeyboardMap do it?
-
-
-UI DESIGN
-~ fake borders -- put in background panel that is white colored, remove borders from individual cells, space everything 1 px~* titlebar above keys needs better display names, and show what task # is on
-	~-- when activated, shift to indiglo
-~ needs to not shift around (alignment stuff is weird)
-
-~ button should flash when hotkey is pressed
-~ hook up previous "e" actions to new keysf
-
+`UI DESIGN`
+* draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
 	-- can be circle or polygon, just now corner traps
-	
-~ red background =  enemy turn; blue background = player turn
 
-* when player movement is beyond max, show dot where max would be placed on line
+* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
+	* change exclamation point to circle
 
 * disable panning when actor is activated
 	* center on activated actor upon activation
@@ -198,24 +168,10 @@ UI DESIGN
 * lock when base-to-base with something
 	* show actor lock icon in player panel
 
-* Activated and movement panels need to be more obvious
-	-- move to middle center
-		-- invert colors? have border be dayglo?
-	-- selected info to top-right corner
-	-- get rid of wasd navigation, and replace it with qwer-asdf-zxcv grid?
-
-
-
-left hand side: qwer-asdf-zxcv
-	-- banner above that says what mode (actor selected)
-	-- expands out to have activated info + engage button
-right hand side: log
-
-top-right corner: selected info
 
 | Future Branch |
 * R for "Run Script" (spells)
-* F for fire weapon
+
 * seperate areas for projectiles to impact againstq
 	-- 3 total (player_projectile_collision, enemy_projectile_collision, any_projectile_collision)
 

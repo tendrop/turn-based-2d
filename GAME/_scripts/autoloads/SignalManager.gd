@@ -43,7 +43,7 @@ signal on_action_count_changed(current_exe: int, max_exe: int)
 
 ## emitted by: GameStateManager
 ## heard by: PlayerExecutionPanel
-signal on_show_player_task_two(a: Actor)
+#signal on_show_player_task_two(a: Actor)
 
 
 ## emitted by: GameStateManager

@@ -191,8 +191,8 @@ func handle_player_actor_task_complete() -> void:
 				current_game_state = GAME_STATE.PLAYER_IDLE
 				return
 			
-			Statics.PLAYER_TASK.MOVE:
-				SignalManager.on_show_player_task_two.emit(activated_actor)
+			#Statics.PLAYER_TASK.MOVE:
+				#SignalManager.on_show_player_task_two.emit(activated_actor)
 		
 		current_player_task_count = PLAYER_TASK_COUNT.SECOND
 		current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
