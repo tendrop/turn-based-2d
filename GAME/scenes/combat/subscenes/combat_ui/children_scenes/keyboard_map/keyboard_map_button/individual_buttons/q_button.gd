@@ -14,7 +14,8 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			%CurrentAction.text = "Clear"
 			toggle_enabled(false)
 			
-		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
+		GameStateManager.GAME_STATE.PLAYER_AIMING:
 			%CurrentAction.text = "Undo"
 			toggle_enabled(true)
 			
@@ -59,5 +60,10 @@ func _on_pressed() -> void:
 			#  then listener will try to bring back activated-actor keypad
 			super._on_pressed()
 			SignalManager.on_try_remove_movement_pivot_point.emit()
+		
+		GameStateManager.GAME_STATE.PLAYER_AIMING:
+			super._on_pressed()
+			GameStateManager.try_return_activated_actor_keymap()
+		
 		_:
 			push_error("%s was pressed but did not have an action assigned")

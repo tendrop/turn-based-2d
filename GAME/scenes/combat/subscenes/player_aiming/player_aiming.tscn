@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bhn1r8eu0axmo"]
+
+[ext_resource type="Script" uid="uid://0vbeer0ydwmb" path="res://scenes/combat/subscenes/player_aiming/player_aiming.gd" id="1_fesvd"]
+
+[node name="PlayerAiming" type="Node2D" unique_id=562511263]
+script = ExtResource("1_fesvd")

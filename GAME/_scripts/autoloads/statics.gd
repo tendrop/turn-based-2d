@@ -8,7 +8,8 @@ const UNIT_SCALE: float = 0.5
 enum PLAYER_TASK {
 	NONE,
 	MOVE,
-	INFILTRATE
+	INFILTRATE,
+	ATTACK
 }
 
 enum ENEMY_TASK {

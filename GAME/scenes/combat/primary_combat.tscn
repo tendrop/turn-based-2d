@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://beutckbanthtt" path="res://scenes/combat/subscenes/doodad_manager/doodad_manager.tscn" id="5_d0tbs"]
 [ext_resource type="PackedScene" uid="uid://cpmn1tj82vhle" path="res://scenes/combat/subscenes/movement_plotter/movement_plotter.tscn" id="6_6m7m3"]
 [ext_resource type="PackedScene" uid="uid://jlekxyyaxb5" path="res://scenes/combat/subscenes/mob/mob.tscn" id="8_7tpiq"]
+[ext_resource type="PackedScene" uid="uid://bhn1r8eu0axmo" path="res://scenes/combat/subscenes/player_aiming/player_aiming.tscn" id="8_ne8bf"]
 [ext_resource type="Script" uid="uid://c1cq4lcs1mulh" path="res://scenes/combat/world_navigation.gd" id="8_xb72r"]
 [ext_resource type="PackedScene" uid="uid://cvdxkkex1mrj3" path="res://scenes/combat/subscenes/obstacle/obstacle.tscn" id="9_8vbkd"]
 
@@ -32,6 +33,8 @@ script = ExtResource("1_nf71s")
 [node name="CombatCamera" parent="." unique_id=1902928079 instance=ExtResource("2_1pw7v")]
 
 [node name="MovementPlotter" parent="." unique_id=1240884466 instance=ExtResource("6_6m7m3")]
+
+[node name="PlayerAiming" parent="." unique_id=562511263 instance=ExtResource("8_ne8bf")]
 
 [node name="WorldNavigation" type="NavigationRegion2D" parent="." unique_id=1427679525]
 navigation_polygon = SubResource("NavigationPolygon_bm35l")

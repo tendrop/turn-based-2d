@@ -5,6 +5,8 @@ enum GAME_STATE {
 	PLAYER_ACTOR_ACTIVATED, ## PlayerExecutionPanel is shown to player so they can have an actor doing something
 	PLAYER_PLOTTING_MOVEMENT, ## it's player's turn and they're plotting out movement
 	PLAYER_MOVING,
+	PLAYER_AIMING, ## player turn and they are picking an attack target
+	PLAYER_ATTACKING,
 	ENEMY_TURN
 }
 
@@ -56,18 +58,6 @@ var current_game_state: GAME_STATE:
 			
 			# EXIT tasks for current state
 			match ___current_game_state:
-				GAME_STATE.PLAYER_IDLE:
-					pass
-				
-				GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-					pass
-				
-				GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
-					pass
-				
-				GAME_STATE.PLAYER_MOVING:
-					pass
-				
 				GAME_STATE.ENEMY_TURN:
 					remaining_actions = max_actions
 					current_cycle += 1
@@ -81,15 +71,6 @@ var current_game_state: GAME_STATE:
 						activated_actor = null
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
-					
-				GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-					pass
-				
-				GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
-					pass
-				
-				GAME_STATE.PLAYER_MOVING:
-					pass
 				
 				GAME_STATE.ENEMY_TURN:
 					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
@@ -153,8 +134,11 @@ func try_deactivate_actor() -> void:
 
 func try_return_activated_actor_keymap() -> void:
 	match current_game_state:
-		GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+		GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
+		GAME_STATE.PLAYER_AIMING:
 			self.current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
+		_:
+			push_error("GameStateManager.try_return_activated_actor_keymap() found unknown GameState")
 
 
 func try_start_player_move() -> void:
@@ -174,6 +158,8 @@ func start_player_task(task_type: Statics.PLAYER_TASK) -> void:
 	match task_type:
 		Statics.PLAYER_TASK.MOVE:
 			GameStateManager.current_game_state = GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT
+		Statics.PLAYER_TASK.ATTACK:
+			GameStateManager.current_game_state = GameStateManager.GAME_STATE.PLAYER_AIMING
 
 
 func handle_player_actor_task_complete() -> void:

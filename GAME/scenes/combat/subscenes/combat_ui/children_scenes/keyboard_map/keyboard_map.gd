@@ -34,6 +34,11 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			__activation_header_colors()
 			self.visible = true
 		
+		GameStateManager.GAME_STATE.PLAYER_AIMING:
+			%KeyboardSetupLabel.text = "Select Target"
+			__activation_header_colors()
+			self.visible = true
+		
 		_:
 			%KeyboardSetupLabel.text = GameStateManager.GAME_STATE.keys()[new_state]
 			self.visible = true
