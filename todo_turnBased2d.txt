@@ -145,6 +145,8 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* collision border should be to end of ring, not interior-end
+
 * if no targets in range, then disable attack button
 
 * ensure line of sight, not just within max range
