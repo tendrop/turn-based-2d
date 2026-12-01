@@ -18,7 +18,7 @@ enum ENEMY_TASK {
 
 enum MSG_TYPE {
 	INFO,
-	WARN
+	ERROR
 }
 
 enum GROUPS {

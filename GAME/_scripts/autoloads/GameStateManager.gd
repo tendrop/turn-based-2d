@@ -149,7 +149,7 @@ func _on_return_query_can_move(can_move: bool) -> void:
 	else:
 		SignalManager.on_print_message_to_log.emit(
 			"Please add at least one destination point before initiating movement",
-			Statics.MSG_TYPE.WARN
+			Statics.MSG_TYPE.ERROR
 		)
 
 func start_player_task(task_type: Statics.PLAYER_TASK) -> void:

@@ -98,7 +98,7 @@ func _on_world_left_clicked() -> void:
 			if remaining_dist == 0:
 				SignalManager.on_print_message_to_log.emit(
 					"Max Distance Exceeded; Cannot plot course.",
-					Statics.MSG_TYPE.WARN
+					Statics.MSG_TYPE.ERROR
 				)
 				return
 			

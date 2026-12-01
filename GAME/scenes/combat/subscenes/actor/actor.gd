@@ -10,7 +10,7 @@ var __current_actor_state: ACTOR_STATE = ACTOR_STATE.IDLE
 
 var current_integrity: float = 1.2
 var max_movement_distance: float = 8.0
-
+var max_attack_range: float = 8.0
 
 var __movement_coords: Array[Vector2] = []
 var __movement_destination: Vector2 = Vector2.INF

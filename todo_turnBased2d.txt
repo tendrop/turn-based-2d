@@ -145,6 +145,15 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* if no targets in range, then disable attack button
+
+* ensure line of sight, not just within max range
+
+* draw dim lines to all targets, with stopping short if connects with something else
+
+* func within Mob to make it targetable
+
+
 * remove PlayerExecutionPanel
 
 * doodad manager -- add bullet doodad
