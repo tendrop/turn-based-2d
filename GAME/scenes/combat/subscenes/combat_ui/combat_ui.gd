@@ -25,7 +25,7 @@ func _on_start_enemy_turn(_number_of_actions: int) -> void:
 	%TurnBanner.text = "OPPOSITION RESPONSE"
 	%TurnBanner.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 	%TurnBanner.visible = true
-	RenderingServer.set_default_clear_color(Color("#190000"))
+	RenderingServer.set_default_clear_color(Color("#0f0000"))
 	%TurnBannerTimer.start()
 
 
@@ -33,7 +33,7 @@ func _on_end_enemy_turn() -> void:
 	%TurnBanner.text = "CONTROL RETURNED"
 	%TurnBanner.self_modulate = Color.WHITE
 	%TurnBanner.visible = true
-	RenderingServer.set_default_clear_color(Color("#00001e"))
+	RenderingServer.set_default_clear_color(Color("#000000"))
 	%TurnBannerTimer.start()
 
 
