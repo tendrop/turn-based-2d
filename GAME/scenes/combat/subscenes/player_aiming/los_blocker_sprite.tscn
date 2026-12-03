@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ojxdqcp25wn8"]
+
+[ext_resource type="Texture2D" uid="uid://clfsbu88lhtpd" path="res://assets/pngs/exclamation_point.png" id="1_ono43"]
+
+[node name="LosBlockerSprite" type="Sprite2D" unique_id=1443563868]
+texture = ExtResource("1_ono43")

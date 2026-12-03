@@ -145,13 +145,15 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* collision border should be to end of ring, not interior-end
+* only can target stuff IN FRONT of me
+~ collision border should be to end of ring, not interior-end
 
-* if no targets in range, then disable attack button
+~ if no targets in range, then disable attack button
 
 * ensure line of sight, not just within max range
 
-* draw dim lines to all targets, with stopping short if connects with something else
+~ draw dim lines to all targets, with stopping short if connects with something else
+	* transparent crosshairs above mobs that are targetable, change to opaque when clicked
 
 * func within Mob to make it targetable
 
@@ -203,3 +205,19 @@ Style Box (for panels) resource
 	* click on region to move camera
 	
 * custom mouse cursors
+
+
+
+using a ttf font. when i enable MSDF, the i and j characters have a box artifact where the dot is (above the letter)
+
+This is a known MSDF limitation. The box artifact on the tittle (dot) of i and j is caused by overlapping contours in the font file. The dot is a separate contour from the stem, and MSDF can't correctly render glyphs where contours overlap — a common issue in fonts distributed through Google Fonts or other resellers. ⁠
+
+Fixes, in order of preference:
+
+    Get the font from the original foundry. The Godot docs explicitly note that overlapping shapes are "commonly found in many font files, especially those converted by Google Fonts." Downloading the same font directly from the type foundry often gives you a clean file with no overlapping contours. ⁠
+
+    Remove overlaps with FontForge. Open the .ttf in FontForge, go to Element → Remove Duplicate Points, then Element → Merge Overlapping Contours (or use the "Remove Overlaps" command), and re-export as TTF. This has been confirmed to fix the artifact.
+
+    Skip MSDF for that font. If you can't fix the font file, disable MSDF and use Font Oversampling (Project Settings → Rendering → Textures → Canvas Textures → Default Font Oversampling) instead. You lose the scale-independence benefit but avoid the artifact entirely.
+
+The root cause is documented in Godot issue #107137 and the FontFile class docs.

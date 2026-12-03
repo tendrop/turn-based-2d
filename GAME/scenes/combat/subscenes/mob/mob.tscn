@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 23.0
+radius = 24.0
 
 [node name="Mob" type="CharacterBody2D" unique_id=81382257 groups=["enemy_mobs"]]
 input_pickable = true

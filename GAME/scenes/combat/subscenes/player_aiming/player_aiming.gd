@@ -1,5 +1,7 @@
 extends Node2D
 
+const LOS_BLOCKER_SPRITE: Resource = preload("uid://ojxdqcp25wn8")
+var __used_blocker_sprites: Array[Sprite2D] = []
 
 var __valid_targets: Array[Mob] = []
 
@@ -19,25 +21,73 @@ func _draw() -> void:
 	
 	var actor_pos: Vector2 = GameStateManager.activated_actor.position
 	
+	# find valid targets that also currently have LoS
+	var true_valid_targets: Array[Mob] = []
+	
 	for mob: Mob in __valid_targets:
-		var mob_pos: Vector2 = mob.position
-		var direction: Vector2 = mob_pos - actor_pos
-		if direction.length() > 0:
-			direction = direction.normalized()
-			var start_pos: Vector2 = actor_pos + (direction * 23)
-			var end_pos: Vector2 = mob_pos - (direction * 23)
-			draw_line(
-				start_pos,
-				end_pos,
-				Statics.ColorDict[Statics.COLORS.GRAY_50],
-				2.0,
-				true
-			)
+		if __actor_has_line_of_sight(mob, actor_pos):
+			__draw_new_line(actor_pos, mob.position, true)
+			true_valid_targets.append(mob)
+	
+	__valid_targets = true_valid_targets
+	if __valid_targets.size() == 0:
+		SignalManager.on_print_message_to_log.emit("No targets in line-of-sight", Statics.MSG_TYPE.ERROR)
+
+func __actor_has_line_of_sight(mob: Mob, actor_pos: Vector2) -> bool:
+	$LosChecker.global_position = actor_pos
+	$LosChecker.target_position = mob.global_position - $LosChecker.global_position
+	$LosChecker.add_exception(mob)
+	$LosChecker.force_raycast_update()
+	
+	if $LosChecker.is_colliding():
+		# draw a line to LoS blocker
+		var blocker_pos: Vector2 = $LosChecker.get_collision_point()
+		__draw_new_line(actor_pos, blocker_pos, false)
+		__add_los_blocker_sprite(blocker_pos)
+		$LosChecker.clear_exceptions()
+		return false
+	else:
+		$LosChecker.clear_exceptions()
+		return true
+
+
+func __add_los_blocker_sprite(global_pos: Vector2) -> void:
+	var sprite: Sprite2D = LOS_BLOCKER_SPRITE.instantiate()
+	sprite.global_position = global_pos
+	__used_blocker_sprites.append(sprite)
+	add_child(sprite)
+
+
+func __draw_new_line(start_pos: Vector2, end_pos: Vector2, offset_line_end: bool) -> void:
+	var direction: Vector2 = end_pos - start_pos
+	if direction.length() > 0:
+		direction = direction.normalized()
+		var line_start: Vector2 = start_pos + (direction * 23)
+		
+		var line_end: Vector2
+		var line_color: Color
+		if offset_line_end:
+			line_end = end_pos - (direction * 23)
+			line_color = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		else:
+			line_end = end_pos
+			line_color = Statics.ColorDict[Statics.COLORS.GRAY_75]
+
+		draw_line(
+			line_start,
+			line_end,
+			line_color,
+			2.0,
+			true
+		)
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	if new_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
 		__initialize_aiming_mode()
 	else:
+		for m: Sprite2D in __used_blocker_sprites:
+			m.queue_free()
+		__used_blocker_sprites = []
 		__valid_targets = []
 		self.queue_redraw()
 
@@ -53,11 +103,11 @@ func __initialize_aiming_mode() -> void:
 		SignalManager.on_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
 		return
 	
-	for mob: Mob in __valid_targets:
-		# TODO: check line-of-sight
-		# if has line-of-sight, make targetable and draw gray line to it
-		# if no LoS, then draw gray line to target and put exclamation point at blocker
-		push_warning("make '%s' targettable" % mob.display_name)
+	#for mob: Mob in __valid_targets:
+		## TODO: check line-of-sight
+		## if has line-of-sight, make targetable and draw gray line to it
+		## if no LoS, then draw gray line to target and put exclamation point at blocker
+		#push_warning("make '%s' targettable" % mob.display_name)
 	
 	# draw lead lines to each target
 	self.queue_redraw()

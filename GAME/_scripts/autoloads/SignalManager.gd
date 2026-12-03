@@ -82,7 +82,7 @@ signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 ## emitted by: GameStateManager
 ## heard by: KeyboardMap
 signal on_game_state_changed(new_state: GameStateManager.GAME_STATE)
-signal on_make_movement_plot_marker_doodad(global_pos: Vector2)
+#signal on_make_movement_plot_marker_doodad(global_pos: Vector2)
 
 ## communication between GameStateManager and MovementPlotter
 signal on_query_can_move

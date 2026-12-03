@@ -52,7 +52,7 @@ position = Vector2(360, 4)
 display_name = "Act2"
 
 [node name="Mob" parent="WorldNavigation" unique_id=81382257 instance=ExtResource("8_7tpiq")]
-position = Vector2(-129, -4)
+position = Vector2(-139, 184)
 
 [node name="Mob2" parent="WorldNavigation" unique_id=1320896995 instance=ExtResource("8_7tpiq")]
 position = Vector2(-69, 167)
