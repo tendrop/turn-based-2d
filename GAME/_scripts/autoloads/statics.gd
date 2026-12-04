@@ -5,6 +5,8 @@ const REACHED_DESTINATION_THRESHOLD: float = 1.0
 const MOVEMENT_SPEED: float = 100.0
 const UNIT_SCALE: float = 0.5
 
+enum FACING { LEFT, RIGHT }
+
 enum PLAYER_TASK {
 	NONE,
 	MOVE,

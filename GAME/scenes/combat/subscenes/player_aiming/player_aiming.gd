@@ -81,6 +81,7 @@ func __draw_new_line(start_pos: Vector2, end_pos: Vector2, offset_line_end: bool
 			true
 		)
 
+
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	if new_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
 		__initialize_aiming_mode()
@@ -117,12 +118,23 @@ func ___get_valid_targets() -> Array[Mob]:
 	var valid_targets: Array[Mob] = []
 	var max_distance: float = (GameStateManager.activated_actor.max_attack_range + 0.5) * Statics.PIXELS_TO_UNITS_CONVERSION
 	var player_pos: Vector2 = GameStateManager.activated_actor.global_position
+	var player_facing: Statics.FACING = GameStateManager.activated_actor.current_facing()
 	var all_targets: Array[Node] = get_tree().get_nodes_in_group("enemy_mobs")
 	
 	for n: Node in all_targets:
 		if n is Mob:
 			var dist: float = player_pos.distance_to(n.global_position)
-			if dist <= max_distance:
+			if dist <= max_distance and ___player_is_facing_mob(player_pos, player_facing, n.global_position):
 				valid_targets.append(n)
 	
 	return valid_targets
+
+
+func ___player_is_facing_mob(actor_pos: Vector2, actor_facing: Statics.FACING, mob_pos: Vector2) -> bool:
+	#print("facing is %s" % Statics.FACING.keys()[actor_facing])
+	var direction: Vector2 = mob_pos - actor_pos
+	var mob_side: Statics.FACING = Statics.FACING.LEFT
+	if direction.x >= 0:
+		mob_side = Statics.FACING.RIGHT
+	
+	return actor_facing == mob_side

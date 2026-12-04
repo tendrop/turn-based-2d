@@ -79,7 +79,12 @@ func __move_towards_destination() -> void:
 	if %ActorSprite.scale.x != flip_scale:
 		%ActorSprite.scale.x = flip_scale
 	
-	
+
+func current_facing() -> Statics.FACING:
+	if %ActorSprite.scale.x <= 0:
+		return Statics.FACING.LEFT
+	else:
+		return Statics.FACING.RIGHT	
 	
 #func __move_towards_destination(delta: float) -> void:
 	#var movement_velocity: Vector2
