@@ -145,7 +145,10 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+?? switch font to JetBrains Mono?
 * actions X of 3 in banner before starting action
+* E button Confirm attack
+
 ~ icon should be a small boom burst in the dark gray
 ~ only can target stuff IN FRONT of me
 ~ collision border should be to end of ring, not interior-end

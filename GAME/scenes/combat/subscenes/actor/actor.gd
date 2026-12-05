@@ -145,7 +145,12 @@ func do_movement(coords: Array[Vector2]) -> void:
 	#SignalManager.on_start_camera_follow.emit(self)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	__current_actor_state = ACTOR_STATE.MOVING
-	
+
+
+## each Actor-child should overwrite this with their own unique attack
+func do_attack(target: Mob) -> void:
+	SignalManager.on_fire_projectile.emit(self, target, Statics.PROJECTILES.PLAYER_BALL)
+
 
 func remove_activation_circle() -> void:
 	$ActivationCircleSprite.visible = false
@@ -166,7 +171,7 @@ func activate_me() -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			if GameStateManager.selected_actor == self:
+			if GameStateManager.selected_object == self:
 				activate_me()
 			else:
 				SignalManager.on_object_selected.emit(self)

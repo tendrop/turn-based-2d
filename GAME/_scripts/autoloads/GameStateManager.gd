@@ -4,9 +4,9 @@ enum GAME_STATE {
 	PLAYER_IDLE,  ## it's player's turn and they're not doing anything
 	PLAYER_ACTOR_ACTIVATED, ## PlayerExecutionPanel is shown to player so they can have an actor doing something
 	PLAYER_PLOTTING_MOVEMENT, ## it's player's turn and they're plotting out movement
-	PLAYER_MOVING,
+	PLAYER_MOVING, ## player movement animation is running
 	PLAYER_AIMING, ## player turn and they are picking an attack target
-	PLAYER_ATTACKING,
+	PLAYER_ATTACKING, ## player has selected a target and firing animation is running
 	ENEMY_TURN
 }
 
@@ -89,7 +89,7 @@ var __active_player_task: Statics.PLAYER_TASK = Statics.PLAYER_TASK.NONE
 #var player_task_count: int = 0
 
 var activated_actor: Actor = null
-var selected_actor: Actor = null
+var selected_object: Node2D = null
 
 
 func _ready() -> void:
@@ -101,14 +101,11 @@ func _ready() -> void:
 
 
 func _on_object_selected(n: Node2D) -> void:
-	if n and n is Actor:
-		selected_actor = n
-	else:
-		selected_actor = null
+	selected_object = n
 
 
 func _on_object_selection_cleared() -> void:
-	selected_actor = null
+	selected_object = null
 
 
 func _on_end_enemy_turn() -> void:
@@ -116,7 +113,7 @@ func _on_end_enemy_turn() -> void:
 
 
 func try_activate_actor(actor: Actor) -> void:
-	if actor != selected_actor: return
+	if actor != selected_object: return
 	if current_game_state != GAME_STATE.PLAYER_IDLE: return
 	if current_player_task_count != PLAYER_TASK_COUNT.NOT_ACTIVATED: return
 	
@@ -155,6 +152,15 @@ func _on_return_query_can_move(can_move: bool) -> void:
 			"Please add at least one destination point before initiating movement",
 			Statics.MSG_TYPE.ERROR
 		)
+
+
+func try_start_player_attacking() -> void:
+	if selected_object is Mob:
+		current_game_state = GAME_STATE.PLAYER_ATTACKING
+		activated_actor.do_attack(selected_object)
+	else:
+		SignalManager.on_print_message_to_log.emit("No target selected", Statics.MSG_TYPE.ERROR)
+
 
 func start_player_task(task_type: Statics.PLAYER_TASK) -> void:
 	__active_player_task = task_type

@@ -7,6 +7,8 @@ const UNIT_SCALE: float = 0.5
 
 enum FACING { LEFT, RIGHT }
 
+enum PROJECTILES { PLAYER_BALL }
+
 enum PLAYER_TASK {
 	NONE,
 	MOVE,

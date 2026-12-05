@@ -76,6 +76,10 @@ signal on_update_player_movement_distance(dist: float)
 ############### DooDads
 signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 
+## EMITTED BY: Actor, Mob
+## HEARD BY: DoodadManager
+signal on_fire_projectile(source: Node2D, target: Node2D, type: Statics.PROJECTILES)
+
 
 ################ Actions
 
