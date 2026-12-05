@@ -29,7 +29,7 @@ texture = ExtResource("2_ahpot")
 
 [node name="TargettingCrosshairs" type="Sprite2D" parent="." unique_id=837333873]
 visible = false
-self_modulate = Color(1, 1, 1, 0.49019608)
+self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_7k5mc")
 

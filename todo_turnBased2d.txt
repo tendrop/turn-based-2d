@@ -145,6 +145,7 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* actions X of 3 in banner before starting action
 ~ icon should be a small boom burst in the dark gray
 ~ only can target stuff IN FRONT of me
 ~ collision border should be to end of ring, not interior-end
@@ -154,6 +155,7 @@ Style Box (for panels) resource
 ~ ensure line of sight, not just within max range
 
 ~ draw dim lines to all targets, with stopping short if connects with something else
+
 	* transparent crosshairs above mobs that are targetable, change to opaque when clicked
 
 * func within Mob to make it targetable (make crosshairs appear)

@@ -9,6 +9,12 @@ func _ready() -> void:
 
 func _on_object_selected(n: Node2D) -> void:
 	if n:
+		match GameStateManager.current_game_state:
+			GameStateManager.GAME_STATE.PLAYER_AIMING:
+				self.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			_:
+				self.self_modulate = Color.WHITE
+		
 		self.visible = true
 		self.set_deferred("global_position", n.global_position)
 	else:

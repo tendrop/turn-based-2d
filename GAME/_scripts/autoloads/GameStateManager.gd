@@ -72,9 +72,13 @@ var current_game_state: GAME_STATE:
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 				
+				GAME_STATE.PLAYER_AIMING:
+					SignalManager.on_object_selection_cleared.emit()
+				
 				GAME_STATE.ENEMY_TURN:
 					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
-			
+				
+				
 			___current_game_state = new_state
 			SignalManager.on_game_state_changed.emit(new_state)
 

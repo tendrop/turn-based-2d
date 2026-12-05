@@ -46,6 +46,8 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 func toggle_is_targetable(is_targetable: bool) -> void:
 	$TargettingCrosshairs.visible = is_targetable
 
+func is_targetable() -> bool:
+	return $TargettingCrosshairs.visible
 
 func __task_finished() -> void:
 	current_mobstate = MOBSTATE.IDLE
@@ -54,17 +56,17 @@ func __task_finished() -> void:
 ###########################################################
 
 func _on_mouse_entered() -> void:
-	if Statics.mouse_actions_enabled():
+	if Statics.mouse_actions_enabled() or self.is_targetable():
 		SignalManager.on_move_hover_circle.emit(true, self.global_position)
 
 
 func _on_mouse_exited() -> void:
-	if Statics.mouse_actions_enabled():
+	if Statics.mouse_actions_enabled() or self.is_targetable():
 		SignalManager.on_move_hover_circle.emit(false, self.global_position)
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if Statics.mouse_actions_enabled():
+	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			SignalManager.on_print_message_to_log.emit("%s clicked" % display_name, Statics.MSG_TYPE.INFO)
 			SignalManager.on_object_selected.emit(self)
