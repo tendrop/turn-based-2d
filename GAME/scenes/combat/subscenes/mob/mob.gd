@@ -36,20 +36,6 @@ func do_task(my_task: Statics.ENEMY_TASK, my_target: Node2D) -> void:
 	match my_task:
 		Statics.ENEMY_TASK.MOVE:
 			%Movement.prepare_movement(my_target)
-			#__travelled_pixels = 0
-			#__last_position = self.global_position
-			#$MobNavAgent.target_position = target.global_position
-			#current_mobstate = MOBSTATE.WAITING_FOR_WORLD_REBAKE
-			#SignalManager.on_rebake_world.emit(self)
-			# _world_ready_for_movement will be emitted when rebake is done,
-			#  which will change to MOVING state
-			#current_mobstate = MOBSTATE.MOVING
-
-
-#func _world_ready_for_movement() -> void:
-	#if current_mobstate == MOBSTATE.WAITING_FOR_WORLD_REBAKE:
-		## baked world is availble on next physics frame, so need to defer
-		#set_deferred("current_mobstate", MOBSTATE.MOVING)
 
 
 ## called by PrimaryCombat.WorldNavigation before baking
@@ -57,52 +43,13 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 	$NavigationObstacle2D.affect_navigation_mesh = is_obstacle
 
 
+func toggle_is_targetable(is_targetable: bool) -> void:
+	$TargettingCrosshairs.visible = is_targetable
+
+
 func __task_finished() -> void:
 	current_mobstate = MOBSTATE.IDLE
 	on_task_finished.emit()
-
-
-#func __continue_move() -> void:
-	#if $MobNavAgent.is_target_reached():
-		#__task_finished()
-		#return
-	#
-	#var new_point_direction: Vector2 = self.global_position.direction_to($MobNavAgent.get_next_path_position())
-	#self.velocity = new_point_direction * Statics.MOVEMENT_SPEED
-	#move_and_slide()
-	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
-	# will move_and_slide when _on_velocity_computed is fired
-	#$MobNavAgent.velocity = new_point_direction * Statics.MOVEMENT_SPEED
-		
-
-## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
-#func _on_velocity_computed(safe_velocity: Vector2) -> void:
-	#self.velocity = safe_velocity
-	#move_and_slide()
-
-
-#func __move_towards_target(delta: float) -> void:
-	#var frame_dist: float = self.global_position.distance_to(__last_position)
-	#__travelled_pixels += frame_dist
-	#if __travelled_pixels >= __max_movement_pixels:
-		#print("moved to max pixels")
-		#__task_finished()
-		#return
-	#
-	#__last_position = self.global_position
-	##var direction: Vector2 = self.global_position.direction_to(target.global_position)
-	#var direction: Vector2 = %MobContextBasedSteering.steer(target)
-	#var movement_velocity: Vector2 = direction * Statics.MOVEMENT_SPEED * delta
-	#var collision = move_and_collide(movement_velocity)
-	#if collision:
-		#__task_finished()
-		#return
-	#
-	#var flip_scale : float = Statics.UNIT_SCALE
-	#if direction.x < 0:
-		#flip_scale = -flip_scale
-	#if %MobSprite.scale.x != flip_scale:
-		#%MobSprite.scale.x = flip_scale
 
 ###########################################################
 

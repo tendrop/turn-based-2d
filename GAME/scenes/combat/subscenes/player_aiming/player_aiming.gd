@@ -26,6 +26,7 @@ func _draw() -> void:
 	
 	for mob: Mob in __valid_targets:
 		if __actor_has_line_of_sight(mob, actor_pos):
+			mob.toggle_is_targetable(true)
 			__draw_new_line(actor_pos, mob.position, true)
 			true_valid_targets.append(mob)
 	
@@ -89,6 +90,8 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 		for m: Sprite2D in __used_blocker_sprites:
 			m.queue_free()
 		__used_blocker_sprites = []
+		for m in __valid_targets:
+			m.toggle_is_targetable(false)
 		__valid_targets = []
 		self.queue_redraw()
 

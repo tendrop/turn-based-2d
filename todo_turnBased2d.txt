@@ -145,7 +145,7 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* icon should be a small boom burst in the dark gray
+~ icon should be a small boom burst in the dark gray
 ~ only can target stuff IN FRONT of me
 ~ collision border should be to end of ring, not interior-end
 

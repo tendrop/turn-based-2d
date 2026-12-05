@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bwo50ifn568la" path="res://scenes/combat/subscenes/mob/mob.gd" id="1_whxqe"]
 [ext_resource type="Texture2D" uid="uid://dd2fsuwnfc7g7" path="res://assets/pngs/temp_mob.png" id="2_ahpot"]
 [ext_resource type="Texture2D" uid="uid://cts8ic4xbg17f" path="res://assets/pngs/underdisk.png" id="2_kc4n0"]
+[ext_resource type="Texture2D" uid="uid://2vvwct4kyycr" path="res://assets/pngs/target_crosshairs.png" id="4_7k5mc"]
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
@@ -25,6 +26,12 @@ unique_name_in_owner = true
 self_modulate = Color(0.99607843, 0.38039216, 0, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ahpot")
+
+[node name="TargettingCrosshairs" type="Sprite2D" parent="." unique_id=837333873]
+visible = false
+self_modulate = Color(1, 1, 1, 0.49019608)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7k5mc")
 
 [node name="MobNavAgent" type="NavigationAgent2D" parent="." unique_id=123187590]
 path_desired_distance = 10.0
