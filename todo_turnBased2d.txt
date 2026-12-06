@@ -145,6 +145,7 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
 * actions X of 3 in banner before starting action
 * Doodad manager to launch attack
 

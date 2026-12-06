@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://3ibloxqftuma"]
+
+[ext_resource type="Script" uid="uid://be231r06n1jmn" path="res://scenes/combat/subscenes/doodad_manager/doodads/projectiles/projectile/projectile.gd" id="1_au3ow"]
+[ext_resource type="Texture2D" uid="uid://mclcag10nvjk" path="res://assets/pngs/circle_32.png" id="2_o1g70"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
+radius = 16.0
+
+[node name="Projectile" type="Node2D" unique_id=884354703]
+self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_au3ow")
+
+[node name="BallSprite" type="Sprite2D" parent="." unique_id=1995966091]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_o1g70")
+
+[node name="BallArea" type="Area2D" parent="BallSprite" unique_id=938011844]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BallSprite/BallArea" unique_id=528011324]
+shape = SubResource("CircleShape2D_bm35l")
+
+[connection signal="area_entered" from="BallSprite/BallArea" to="." method="_on_area_entered"]

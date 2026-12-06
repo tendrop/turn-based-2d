@@ -43,11 +43,13 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 	$NavigationObstacle2D.affect_navigation_mesh = is_obstacle
 
 
-func toggle_is_targetable(is_targetable: bool) -> void:
-	$TargettingCrosshairs.visible = is_targetable
+func toggle_is_targetable(can_target: bool) -> void:
+	$TargettingCrosshairs.visible = can_target
+
 
 func is_targetable() -> bool:
 	return $TargettingCrosshairs.visible
+
 
 func __task_finished() -> void:
 	current_mobstate = MOBSTATE.IDLE

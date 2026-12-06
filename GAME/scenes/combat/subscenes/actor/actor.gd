@@ -6,7 +6,7 @@ var __current_actor_state: ACTOR_STATE = ACTOR_STATE.IDLE
 
 @export var display_name: String = "[Actor]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.PLAYER_ACTORS
-
+@export var damage: float = 5.0
 
 var current_integrity: float = 1.2
 var max_movement_distance: float = 8.0
@@ -149,7 +149,8 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Mob) -> void:
-	SignalManager.on_fire_projectile.emit(self, target, Statics.PROJECTILES.PLAYER_BALL)
+	SignalManager.on_fire_projectile.emit(self, target, 
+										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
 
 
 func remove_activation_circle() -> void:

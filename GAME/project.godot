@@ -98,6 +98,8 @@ enter_key={
 [layer_names]
 
 2d_physics/layer_1="wall"
+2d_physics/layer_2="hitbox"
+2d_physics/layer_3="hurtbox"
 
 [physics]
 

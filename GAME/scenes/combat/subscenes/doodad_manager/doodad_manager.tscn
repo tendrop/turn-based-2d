@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cxa1vdfvjadqn" path="res://scenes/combat/subscenes/doodad_manager/doodad_manager.gd" id="1_88tih"]
 [ext_resource type="PackedScene" uid="uid://55e762kn7fo1" path="res://scenes/combat/subscenes/doodad_manager/doodads/hover_circle/hover_circle.tscn" id="2_pj6hf"]
 [ext_resource type="Script" uid="uid://b5rdaivdngbur" path="res://scenes/combat/subscenes/doodad_manager/doodads/hover_circle/selection_circle.gd" id="3_f2t1t"]
+[ext_resource type="Script" uid="uid://f4orgmbs6ohj" path="res://scenes/combat/subscenes/doodad_manager/doodads/projectiles/projectile_manager/projectile_manager.gd" id="4_pw48e"]
 
 [node name="DoodadManager" type="Node" unique_id=2081016043]
 script = ExtResource("1_88tih")
@@ -21,4 +22,6 @@ z_index = 8
 z_as_relative = false
 scale = Vector2(0.39, 0.39)
 
-[node name="Projectiles" type="Node" parent="." unique_id=318025203]
+[node name="ProjectileManager" type="Node" parent="." unique_id=999317680]
+unique_name_in_owner = true
+script = ExtResource("4_pw48e")
