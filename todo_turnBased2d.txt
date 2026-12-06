@@ -145,21 +145,8 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* top bar should be gray with black Text to make look more like a window. Will have X in corner.
-* log text should be one step brighter for text.
-* all borders should be same color as keygrid
-
-
-* tab is being captured by QWER box, it should be for actor switches
-	* selecting in actor table no longer selects on screen
-
-
-?? switch font to JetBrains Mono?
-	-- Courier Prime?
-	-- Old Timey Mono
-
 * actions X of 3 in banner before starting action
-* E button Confirm attack
+* Doodad manager to launch attack
 
 ~ icon should be a small boom burst in the dark gray
 ~ only can target stuff IN FRONT of me
