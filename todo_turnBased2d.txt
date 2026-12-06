@@ -1,4 +1,4 @@
-
+9
 | TODO 2D TURN BASED |
 -- Reclaimer 2828, from Deuteronomy 28:28 
 
@@ -9,10 +9,10 @@ Spacing: 15%
 
 -- Black #000000
 -- 85% Gray: #262626 (for disabled controls)
--- 75% Gray: #404040 (hover; panelContainer borders)
+-- 75% Gray: #404040 (hover)
 -- 66% Gray: #545454 (select)
 -- 50% Gray #808080 (select + hover)
--- 33% Gray #A8A8A8
+-- 33% Gray #A8A8A8  (panelContainer borders)
 -- 25% Gray #C0C0C0
 
 AND THEN ONLY INDIGLO AND IBM COLORBLIND palette
@@ -148,7 +148,6 @@ Style Box (for panels) resource
 * top bar should be gray with black Text to make look more like a window. Will have X in corner.
 * log text should be one step brighter for text.
 * all borders should be same color as keygrid
-* no edge-touching borders on panels, wasted pixels
 
 
 * tab is being captured by QWER box, it should be for actor switches
