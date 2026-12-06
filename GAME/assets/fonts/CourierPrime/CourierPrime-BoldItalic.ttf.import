@@ -2,21 +2,21 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://t0sbffm3damq"
-path="res://.godot/imported/CourierPrime-Regular.ttf-40cd501ef001d1b72cf867eddc653153.fontdata"
+uid="uid://cwqlfka0xco8u"
+path="res://.godot/imported/CourierPrime-BoldItalic.ttf-2bc26299ecc806fc839be0a3446035f6.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/testing/CourierPrime-Regular.ttf"
-dest_files=["res://.godot/imported/CourierPrime-Regular.ttf-40cd501ef001d1b72cf867eddc653153.fontdata"]
+source_file="res://assets/fonts/CourierPrime/CourierPrime-BoldItalic.ttf"
+dest_files=["res://.godot/imported/CourierPrime-BoldItalic.ttf-2bc26299ecc806fc839be0a3446035f6.fontdata"]
 
 [params]
 
 Rendering=null
 antialiasing=1
-generate_mipmaps=true
+generate_mipmaps=false
 disable_embedded_bitmaps=true
-multichannel_signed_distance_field=true
+multichannel_signed_distance_field=false
 msdf_pixel_range=8
 msdf_size=48
 allow_system_fallback=true
