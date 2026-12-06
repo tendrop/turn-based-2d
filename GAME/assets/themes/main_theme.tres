@@ -2,13 +2,16 @@
 
 [ext_resource type="StyleBox" uid="uid://c75dpba4wxn02" path="res://assets/themes/main_theme_sub_themes/button_focused_interior_corners.tres" id="1_4fp8c"]
 [ext_resource type="Texture2D" uid="uid://c3sonsanuitiw" path="res://assets/svgs/circle16.svg" id="1_axncs"]
-[ext_resource type="FontVariation" uid="uid://cq1ew15k2avcl" path="res://assets/fonts/alexandria_v_centered.tres" id="1_etupa"]
+[ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="1_etupa"]
 [ext_resource type="StyleBox" uid="uid://7oas5taxmly6" path="res://assets/themes/main_theme_sub_themes/new_style_box_flat_grabbed.tres" id="3_0f6i3"]
 [ext_resource type="Texture2D" uid="uid://cxyqmkaq7bfdc" path="res://assets/svgs/circle16_indiglo.svg" id="3_y0ixg"]
 [ext_resource type="StyleBox" uid="uid://bu1hhurv82p4r" path="res://assets/themes/main_theme_sub_themes/new_style_box_flat.tres" id="4_y0ixg"]
 [ext_resource type="StyleBox" uid="uid://cafjlvai0yry2" path="res://assets/themes/main_theme_sub_themes/Black_noBorder_StyleBoxFloat.tres" id="6_0f6i3"]
 [ext_resource type="FontFile" uid="uid://synjy6nt3tgu" path="res://assets/fonts/alexandria.ttf" id="7_0f6i3"]
-[ext_resource type="FontVariation" uid="uid://c82e0wt6ach5q" path="res://assets/fonts/alexandria_tight.tres" id="7_etupa"]
+[ext_resource type="FontFile" uid="uid://t0sbffm3damq" path="res://assets/fonts/CourierPrime/CourierPrime-Regular.ttf" id="7_etupa"]
+[ext_resource type="FontFile" uid="uid://cwqlfka0xco8u" path="res://assets/fonts/CourierPrime/CourierPrime-BoldItalic.ttf" id="7_n0pxi"]
+[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="7_nb43s"]
+[ext_resource type="FontFile" uid="uid://c6bj5np3ybbfh" path="res://assets/fonts/CourierPrime/CourierPrime-Italic.ttf" id="8_nb43s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgdp2"]
 content_margin_left = 4.0
@@ -273,7 +276,7 @@ ItemList/colors/font_selected_color = Color(1, 1, 1, 1)
 ItemList/font_sizes/font_size = 12
 ItemList/styles/panel = SubResource("StyleBoxFlat_611f8")
 Label/font_sizes/font_size = 12
-Label/fonts/font = ExtResource("7_etupa")
+Label/fonts/font = ExtResource("7_nb43s")
 MarginContainer/constants/margin_bottom = 8
 MarginContainer/constants/margin_left = 8
 MarginContainer/constants/margin_right = 8
@@ -285,6 +288,16 @@ PopupMenu/colors/font_color = Color(1, 1, 1, 1)
 PopupMenu/font_sizes/font_size = 12
 PopupMenu/styles/hover = SubResource("StyleBoxFlat_0arac")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_hvvpc")
+RichTextLabel/font_sizes/bold_font_size = 12
+RichTextLabel/font_sizes/bold_italics_font_size = 12
+RichTextLabel/font_sizes/italics_font_size = 12
+RichTextLabel/font_sizes/mono_font_size = 12
+RichTextLabel/font_sizes/normal_font_size = 12
+RichTextLabel/fonts/bold_font = ExtResource("1_etupa")
+RichTextLabel/fonts/bold_italics_font = ExtResource("7_n0pxi")
+RichTextLabel/fonts/italics_font = ExtResource("8_nb43s")
+RichTextLabel/fonts/mono_font = ExtResource("7_etupa")
+RichTextLabel/fonts/normal_font = ExtResource("7_etupa")
 TooltipPanel/colors/title_color = Color(0, 1, 0, 1)
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_4fp8c")
 Tree/constants/inner_item_margin_bottom = 4
@@ -295,7 +308,7 @@ Tree/constants/item_margin = 0
 Tree/constants/v_separation = 0
 Tree/font_sizes/font_size = 12
 Tree/fonts/font = ExtResource("7_etupa")
-Tree/fonts/title_button_font = ExtResource("7_etupa")
+Tree/fonts/title_button_font = ExtResource("1_etupa")
 Tree/styles/focus = SubResource("StyleBoxFlat_nb43s")
 Tree/styles/hovered = SubResource("StyleBoxFlat_y0ixg")
 Tree/styles/hovered_dimmed = SubResource("StyleBoxFlat_81epl")

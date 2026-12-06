@@ -4,10 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bs5val2k1emxy" path="res://scenes/combat/subscenes/combat_ui/children_scenes/top_bar/top_bar.tscn" id="2_ogvnd"]
 [ext_resource type="PackedScene" uid="uid://cejd6hkhbjluy" path="res://scenes/combat/subscenes/combat_ui/children_scenes/scrolling_log/scrolling_log.tscn" id="2_vb2sj"]
 [ext_resource type="PackedScene" uid="uid://bvw64k3msl7oq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_actors_table/player_actors_table.tscn" id="3_eljfe"]
-[ext_resource type="FontFile" uid="uid://t0sbffm3damq" path="res://assets/fonts/CourierPrime/CourierPrime-Regular.ttf" id="4_hbpmb"]
 [ext_resource type="PackedScene" uid="uid://dmytrt6xjexjq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_movement_panel/player_movement_panel.tscn" id="5_y6yq1"]
 [ext_resource type="FontVariation" uid="uid://bxqnq1k7ekyqg" path="res://assets/fonts/alexandria_bold.tres" id="7_agp65"]
-[ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="8_hbpmb"]
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
 
 [node name="CombatUi" type="CanvasLayer" unique_id=1977580954]
@@ -61,29 +59,6 @@ unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
 text = "This is size Mono 12"
-
-[node name="SelectionLabel7" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=122237466]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Activate Actor This is size Mono 102 ARE you Really Action Attack damage"
-
-[node name="SelectionLabel8" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=468861704]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_hbpmb")
-theme_override_font_sizes/font_size = 10
-text = "Activate Actor This is size Mono 102 ARE you Really Action Attack damage"
-
-[node name="SelectionLabel2" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=1940807809]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_fonts/font = ExtResource("4_hbpmb")
-theme_override_font_sizes/font_size = 10
-text = "Activate Actor This is size Mono 102 ARE you Really Action Attack damage"
 
 [node name="ScrollingLog" parent="MainUi" unique_id=1600343915 instance=ExtResource("2_vb2sj")]
 layout_mode = 1

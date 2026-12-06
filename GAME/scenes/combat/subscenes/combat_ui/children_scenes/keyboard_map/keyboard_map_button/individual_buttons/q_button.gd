@@ -24,7 +24,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 				toggle_enabled(false)
 				%CurrentAction.text = ""
 			else:
-				%CurrentAction.text = "Deactivate"
+				%CurrentAction.text = "Cancel"
 				toggle_enabled(true)
 		_:
 			%CurrentAction.text = ""

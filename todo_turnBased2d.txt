@@ -145,6 +145,16 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* top bar should be gray with black Text to make look more like a window. Will have X in corner.
+* log text should be one step brighter for text.
+* all borders should be same color as keygrid
+* no edge-touching borders on panels, wasted pixels
+
+
+* tab is being captured by QWER box, it should be for actor switches
+	* selecting in actor table no longer selects on screen
+
+
 ?? switch font to JetBrains Mono?
 	-- Courier Prime?
 	-- Old Timey Mono
