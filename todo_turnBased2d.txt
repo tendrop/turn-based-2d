@@ -146,6 +146,9 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 ?? switch font to JetBrains Mono?
+	-- Courier Prime?
+	-- Old Timey Mono
+
 * actions X of 3 in banner before starting action
 * E button Confirm attack
 

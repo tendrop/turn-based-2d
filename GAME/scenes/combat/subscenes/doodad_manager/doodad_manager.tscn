@@ -20,3 +20,5 @@ visible = false
 z_index = 8
 z_as_relative = false
 scale = Vector2(0.39, 0.39)
+
+[node name="Projectiles" type="Node" parent="." unique_id=318025203]

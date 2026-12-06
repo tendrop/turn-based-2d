@@ -10,3 +10,9 @@ func _on_fire_projectile(source: Node2D, target: Node2D, proj_type: Statics.PROJ
 	print("%s fires %s projectile at %s" % [source.display_name,
 											Statics.PROJECTILES.keys()[proj_type],
 											target.display_name])
+											
+	# TODO: turn on target's collision surface
+	match proj_type:
+		Statics.PROJECTILES.PLAYER_BALL:
+			# Run script for PlayerBall projectile
+			pass
