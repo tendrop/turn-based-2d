@@ -145,40 +145,37 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* cause damage 
+~ move to next game_state
+
+* disk thicker on one side to indicate facing
+
+* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
+
 * double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
-* actions X of 3 in banner before starting action
-* Doodad manager to launch attack
 
-~ icon should be a small boom burst in the dark gray
-~ only can target stuff IN FRONT of me
-~ collision border should be to end of ring, not interior-end
+* bullet should be on upper layer, and be emitted from mouth of robot
 
-~ if no targets in range, then disable attack button
-
-~ ensure line of sight, not just within max range
-
-~ draw dim lines to all targets, with stopping short if connects with something else
-
-	* transparent crosshairs above mobs that are targetable, change to opaque when clicked
-
-* func within Mob to make it targetable (make crosshairs appear)
+* if LoS is blocked (but in range), lead line should go all the way to target,
+	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
 
 * remove PlayerExecutionPanel
-
-* doodad manager -- add bullet doodad
-	* doodad manager -- add explosion
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
 	-- easy, some weapons just fire multiple shots at one in one "attack" i.e., a stream of bullets
 
-* F for attack
-	* show attack info in selection panel
-* separate area2d that corresponds to sprites boundary for bullet to collide with
-* when opponent takes an action inside objs FoV, then it gets a response shot
+* Movment panel text needs downsized
 
+
+`SUGAR`
+	* add explosion when projectile collision occurs
+	* add floating combat text to show damage amount
+	* label on actor/mob that says Current HP
+	* attack lines need transparancy so when they overlap both are visible
 
 `UI DESIGN`
+* actions X of 3 in banner before starting action
 * draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
 	-- can be circle or polygon, just now corner traps
@@ -195,6 +192,18 @@ Style Box (for panels) resource
 
 
 | Future Branch |
+` FREE AIMING`
+	* use light to show targetable region. otherwise draw/make a half-circle
+	* send Marker2D as target (instead of Mob) to fire signal
+	* Hitboxes are never deactivated
+	* extend line from cursor ala movement. have target reticle where Marker2D will be.
+		* line turns yellow when outside of targetable region.
+	* remove "targetable" stuff (and self crosshairs) from Mob
+
+` OPPORTUNITY/OVERWATCH ATTACK `
+	* when opponent actor/mob takes action inside objs FoV, then it gets a response/reaction shot
+		* each actor/mob gets only 1 overwatch per cycle. need to track/show if it still has one remaining
+
 * R for "Run Script" (spells)
 
 * seperate areas for projectiles to impact againstq
@@ -213,16 +222,21 @@ Style Box (for panels) resource
 
 
 
-using a ttf font. when i enable MSDF, the i and j characters have a box artifact where the dot is (above the letter)
+Visual Rendering Methods
 
-This is a known MSDF limitation. The box artifact on the tittle (dot) of i and j is caused by overlapping contours in the font file. The dot is a separate contour from the stem, and MSDF can't correctly render glyphs where contours overlap — a common issue in fonts distributed through Google Fonts or other resellers. ⁠
+    Polygon2D / CollisionPolygon2D: The most common approach involves creating a CollisionPolygon2D shaped like a triangle or arc. ⁠
+    You can dynamically update its points in _process() using vector math or raycasts to reflect the enemy's facing direction and range. ⁠
 
-Fixes, in order of preference:
+    Light2D with Texture: Attach a Light2D node to the entity and apply a cone-shaped texture to the light. This allows the engine to handle the visual shading and occlusion automatically based on light masks and shadow casting.
 
-    Get the font from the original foundry. The Godot docs explicitly note that overlapping shapes are "commonly found in many font files, especially those converted by Google Fonts." Downloading the same font directly from the type foundry often gives you a clean file with no overlapping contours. ⁠
+    Custom Drawing: Use the _draw() function to render lines and arcs directly onto the node, calculating the polygon points via sine and cosine functions based on the entity's rotation and vision angle. ⁠
 
-    Remove overlaps with FontForge. Open the .ttf in FontForge, go to Element → Remove Duplicate Points, then Element → Merge Overlapping Contours (or use the "Remove Overlaps" command), and re-export as TTF. This has been confirmed to fix the artifact.
+Detection and Occlusion Logic
 
-    Skip MSDF for that font. If you can't fix the font file, disable MSDF and use Font Oversampling (Project Settings → Rendering → Textures → Canvas Textures → Default Font Oversampling) instead. You lose the scale-independence benefit but avoid the artifact entirely.
+    Area2D + Raycast2D: Use an Area2D with a triangular collision shape for broad-phase detection (is the player nearby?). ⁠
+    Once a player enters, cast a single RayCast2D from the enemy to the player to verify if walls block the line of sight. ⁠
 
-The root cause is documented in Godot issue #107137 and the FontFile class docs.
+    Vector Dot Product: Calculate the dot product between the enemy's forward vector and the vector to the player. ⁠
+    If the result exceeds the cosine of the desired field-of-view angle, the player is within the cone. ⁠
+
+    Multiple Raycasts: For a more accurate "fan" effect, cast multiple RayCast2D nodes in a spread pattern to detect collisions with walls, updating the visible polygon points where rays hit obstacles.

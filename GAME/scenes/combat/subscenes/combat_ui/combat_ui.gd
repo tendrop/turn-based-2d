@@ -30,7 +30,7 @@ func _on_start_enemy_turn(_number_of_actions: int) -> void:
 
 
 func _on_end_enemy_turn() -> void:
-	%TurnBanner.text = "CONTROL RETURNED"
+	%TurnBanner.text = "CONTROL RESTORED"
 	%TurnBanner.self_modulate = Color.WHITE
 	%TurnBanner.visible = true
 	RenderingServer.set_default_clear_color(Color("#000000"))

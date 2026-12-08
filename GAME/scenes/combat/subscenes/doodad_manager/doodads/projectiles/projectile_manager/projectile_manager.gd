@@ -14,6 +14,7 @@ func _ready() -> void:
 
 func generate_new() -> Projectile:
 	var p: Projectile = PROJECTILE.instantiate()
+	p.on_finished.connect(_on_finished)
 	self.add_child(p)
 	__projectile_pool.append(p)
 	return p
@@ -29,3 +30,10 @@ func _on_fire_projectile(source: Node2D, target: Node2D, damage: float, type: St
 		proj = generate_new()
 	
 	proj.fire(source, target, damage, type)
+	
+
+func _on_finished(group: Statics.GROUPS) -> void:
+	if group == Statics.GROUPS.PLAYER_ACTORS:
+		GameStateManager.handle_player_actor_task_complete()
+	else:
+		push_error("ProjectileManager._on_finished can only handle Actors")

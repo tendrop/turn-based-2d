@@ -1,6 +1,8 @@
 extends Node2D
 class_name Projectile
 
+signal on_finished(sources_group: Statics.GROUPS)
+
 # see missile_base in Drive for homing
 enum PROJECTILE_TYPE { STRAIGHT, HOMING }
 var __current_projectile_type: PROJECTILE_TYPE
@@ -17,6 +19,7 @@ var __active_sprite: Sprite2D
 var __active_area: Area2D
 
 var active: bool = false
+var sources_group: Statics.GROUPS
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,6 +43,11 @@ func _process(delta: float) -> void:
 
 func fire(source: Node2D, target: Node2D, damage: float, projectile: Statics.PROJECTILES) -> void:	
 	self.active = true
+	if source is Actor:
+		sources_group = Statics.GROUPS.PLAYER_ACTORS
+	else:
+		sources_group = Statics.GROUPS.ENEMY_MOBS
+	
 	__source_node = source
 	__damage = damage
 	## TODO change Sprite and active Area based on PROJECTILE_TYPE
@@ -62,6 +70,7 @@ func fire(source: Node2D, target: Node2D, damage: float, projectile: Statics.PRO
 
 
 func __disable() -> void:
+	on_finished.emit(sources_group)
 	set_process(false)
 	__active_sprite.visible = false
 	__active_sprite = null
