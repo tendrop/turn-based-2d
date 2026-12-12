@@ -29,22 +29,20 @@ var current_cycle: int:
 ## EMENY ACTIONS
 var total_enemy_actions: int = 1
 
+
 ## PLAYER ACTIONS
-var max_actions: int = 2
-var ___remaining_actions: int = 0
-var remaining_actions: int:
+var max_actions: int = 1
+var ___current_action_number: int = 1
+var current_action_number: int:
 	get:
-		return ___remaining_actions
+		return ___current_action_number
 	set(value):
-		___remaining_actions = value
+		___current_action_number = value
 		SignalManager.on_action_count_changed.emit(value, max_actions)
-		if ___remaining_actions == 0:
+		if ___current_action_number > max_actions:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 			current_game_state = GAME_STATE.ENEMY_TURN
 
-var current_action_number: int:
-	get:
-		return max_actions - remaining_actions + 1
 
 var ___current_game_state: GAME_STATE = GAME_STATE.PLAYER_IDLE
 var current_game_state: GAME_STATE:
@@ -62,7 +60,7 @@ var current_game_state: GAME_STATE:
 			# EXIT tasks for current state
 			match ___current_game_state:
 				GAME_STATE.ENEMY_TURN:
-					remaining_actions = max_actions
+					current_action_number = 1
 					current_cycle += 1
 			
 			
@@ -101,7 +99,7 @@ func _ready() -> void:
 	SignalManager.on_object_selection_cleared.connect(_on_object_selection_cleared)
 	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
-	remaining_actions = max_actions
+	current_action_number = 1
 
 
 func _on_object_selected(n: Node2D) -> void:
@@ -181,7 +179,7 @@ func handle_player_actor_task_complete() -> void:
 	if current_player_task_count == PLAYER_TASK_COUNT.SECOND:
 		# second task done, always return to idle
 		current_game_state = GAME_STATE.PLAYER_IDLE
-		remaining_actions -= 1
+		current_action_number += 1
 		
 	else:
 		# single task done

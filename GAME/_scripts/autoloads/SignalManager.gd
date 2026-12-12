@@ -38,8 +38,8 @@ signal on_try_remove_movement_pivot_point()
 signal on_cycle_count_changed(cycle: int)
 
 ## emitted by: GameStateManager
-## heard by: CombatUi
-signal on_action_count_changed(current_exe: int, max_exe: int)
+## heard by: CombatUi, KeyboardMap
+signal on_action_count_changed(current_action: int, max_action: int)
 
 ## emitted by: GameStateManager
 ## heard by: PlayerExecutionPanel

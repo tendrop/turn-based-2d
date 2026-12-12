@@ -12,7 +12,17 @@ func _ready() -> void:
 		GameStateManager.max_actions
 	]
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
+	SignalManager.on_action_count_changed.connect(_on_action_count_changed)
 	header_box = %HeaderPanel.get_theme_stylebox("panel")
+
+
+func _on_action_count_changed(current_actions: int, max_actions: int) -> void:
+	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:
+		%KeyboardSetupLabel.text = "Determine Action (%d of %d)" % [
+			current_actions,
+			max_actions
+		]
+
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	header_box.bg_color = default_color

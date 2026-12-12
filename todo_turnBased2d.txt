@@ -149,12 +149,14 @@ Style Box (for panels) resource
 ~ hide keypad while attacking
 ~ red selection circle can persist in world while mob moves
 
+* when plotting movement, if have ! present and hit undo, the ! will persist
+
 ~ actions X of 3 in banner before starting action ("Determine Action" is current)
 	~ on load, keygrid says "CURRENT KEYBOARD SETTING"
 
 * double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
 * bullet should be on upper layer, and be emitted from mouth of robot
-* crosshairs not red until its actually selected, should be same transparent as disk until then
+
 * remove PlayerExecutionPanel
 
 
@@ -165,6 +167,7 @@ Style Box (for panels) resource
 
 
 `SUGAR`
+	* UI banner for Action #1 of X (instead of CONTROL RESTORED)
 	* disk thicker on one side to indicate facing
 	* large explosion should be broken line segments exploding out
 	* label on actor/mob that says Current HP
@@ -177,6 +180,7 @@ Style Box (for panels) resource
 			* change exclamation point to circle
 	
 	` player aiming`
+		* crosshairs not red until its actually selected, should be same transparent as disk until then
 		* if LoS is blocked (but in range), lead line should go all the way to target,
 			-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
 		* attack lines need transparancy so when they overlap both are visible
