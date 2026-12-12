@@ -145,7 +145,13 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* cause damage 
+* mob takes damage
+	* show HP in selection window
+	* show HP below disk
+	* Floating combat text for damage (in red)
+
+* mob dies
+\
 ~ move to next game_state
 
 * disk thicker on one side to indicate facing
@@ -173,6 +179,8 @@ Style Box (for panels) resource
 	* add floating combat text to show damage amount
 	* label on actor/mob that says Current HP
 	* attack lines need transparancy so when they overlap both are visible
+	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
+		-- instead of passing text and a bunch of other variables, will need to pass an object
 
 `UI DESIGN`
 * actions X of 3 in banner before starting action

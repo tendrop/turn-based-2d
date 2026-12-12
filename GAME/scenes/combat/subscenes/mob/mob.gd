@@ -2,14 +2,28 @@ extends CharacterBody2D
 class_name Mob
 
 signal on_task_finished
+signal on_health_changed(new_health: float, max_health: float)
 
 @export var display_name: String = "[Mob]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.ENEMY_MOBS
 @export var max_movement_units: float = 8.0
-
+@export var max_health: float = 2.0
 
 enum MOBSTATE { IDLE,  MOVING }
 var current_mobstate: MOBSTATE = MOBSTATE.IDLE
+
+
+var ___current_health: float = 0.0
+var current_health: float:
+	get:
+		return ___current_health
+	set(value):
+		___current_health = clampf(value, 0.0, max_health)
+		on_health_changed.emit(___current_health, max_health)
+		if ___current_health == 0.0:
+			__die()
+			
+
 
 var target: Node2D = null
 
@@ -18,6 +32,7 @@ var target: Node2D = null
 
 func _ready() -> void:
 	%Movement.setup(self, $MobNavAgent, max_movement_units)
+	___current_health = max_health
 	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
 	#$MobNavAgent.velocity_computed.connect(_on_velocity_computed)
 	#SignalManager.on_world_rebake_complete.connect(_world_ready_for_movement)
@@ -55,6 +70,13 @@ func __task_finished() -> void:
 	current_mobstate = MOBSTATE.IDLE
 	on_task_finished.emit()
 
+
+func __die() -> void:
+	SignalManager.on_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
+	if GameStateManager.selected_object == self:
+		SignalManager.on_object_selection_cleared.emit()
+	queue_free()
+	
 ###########################################################
 
 func _on_mouse_entered() -> void:

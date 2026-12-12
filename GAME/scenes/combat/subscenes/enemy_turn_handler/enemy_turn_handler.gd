@@ -12,7 +12,7 @@ func _on_start_enemy_turn(number_of_actions: int) -> void:
 	var mobs: Array[Mob] = []
 	
 	for n: Node in get_tree().get_nodes_in_group("enemy_mobs"):
-		if n is Mob:
+		if n is Mob and n.current_health > 0:
 			mobs.append(n)
 	
 	if mobs.size() == 0:
