@@ -72,6 +72,7 @@ func __task_finished() -> void:
 
 
 func __die() -> void:
+	SignalManager.on_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
 	SignalManager.on_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
 	if GameStateManager.selected_object == self:
 		SignalManager.on_object_selection_cleared.emit()

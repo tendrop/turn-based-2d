@@ -83,6 +83,7 @@ signal on_fire_projectile(source: Node2D, target: Node2D, damage: int, type: Sta
 ## EMITTED BY: Projectile
 ## HEARD BY: DoodatManager
 signal on_make_small_explosion(global_loc: Vector2, my_color: Statics.COLORS)
+signal on_make_large_explosion(global_loc: Vector2, my_color: Statics.COLORS)
 
 ################ Actions
 

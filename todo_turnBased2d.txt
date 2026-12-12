@@ -203,6 +203,8 @@ Style Box (for panels) resource
 * lock when base-to-base with something
 	* show actor lock icon in player panel
 
+* when actor activated, show icon (faded crosshairs) for mobs in range
+	* when plotting movement, updated faded crosshairs for in-range to the last position
 
 | Future Branch |
 ?? FREE AIMING?

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b5rdaivdngbur" path="res://scenes/combat/subscenes/doodad_manager/doodads/hover_circle/selection_circle.gd" id="3_f2t1t"]
 [ext_resource type="Script" uid="uid://f4orgmbs6ohj" path="res://scenes/combat/subscenes/doodad_manager/doodads/projectiles/projectile_manager/projectile_manager.gd" id="4_pw48e"]
 [ext_resource type="Script" uid="uid://b2mr42qxhp4f8" path="res://scenes/combat/subscenes/doodad_manager/doodads/small_explosion/small_explosion_manager.gd" id="5_toxn4"]
+[ext_resource type="Script" uid="uid://b8e6hv4fhn3gy" path="res://scenes/combat/subscenes/doodad_manager/doodads/large_explosion/large_explosion_manager.gd" id="6_6tsqn"]
 
 [node name="DoodadManager" type="Node" unique_id=2081016043]
 script = ExtResource("1_88tih")
@@ -29,3 +30,8 @@ script = ExtResource("4_pw48e")
 
 [node name="SmallExplosionManager" type="Node" parent="." unique_id=25804418]
 script = ExtResource("5_toxn4")
+
+[node name="LargeExplosionManager" type="Node" parent="." unique_id=1275560899]
+script = ExtResource("6_6tsqn")
+
+[node name="FloatingCombatText" type="Node" parent="." unique_id=1753963363]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d4igrq250jujn"]
+
+[ext_resource type="Script" uid="uid://b8bxu7f4cowly" path="res://scenes/combat/subscenes/doodad_manager/doodads/large_explosion/large_explosion.gd" id="1_4gq0k"]
+
+[sub_resource type="Curve" id="Curve_irl8t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6376812, 0.79569894), 0.0, 0.0, 0, 0, Vector2(1, 0.655914), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4gq0k"]
+colors = PackedColorArray(1, 1, 1, 0.78431374, 1, 1, 1, 0)
+
+[node name="LargeExplosion" type="CPUParticles2D" unique_id=431213713]
+z_index = 12
+z_as_relative = false
+emitting = false
+amount = 40
+lifetime = 2.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+emission_shape = 2
+emission_sphere_radius = 5.0
+spread = 180.0
+gravity = Vector2(0, 0)
+radial_accel_min = 100.0
+radial_accel_max = 150.0
+scale_amount_min = 5.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_irl8t")
+color_ramp = SubResource("Gradient_4gq0k")
+script = ExtResource("1_4gq0k")
+
+[connection signal="finished" from="." to="." method="_on_finished"]
