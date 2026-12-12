@@ -23,6 +23,7 @@ func _on_make_small_explosion(loc: Vector2, my_color: Statics.COLORS) -> void:
 	var small_exp: SmallExplosion
 	for s: SmallExplosion in __pool:
 		if !s.active:
+			s.active = true
 			small_exp = s
 			break
 	if !small_exp:

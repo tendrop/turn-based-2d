@@ -18,8 +18,29 @@ var current_health: int:
 	get:
 		return ___current_health
 	set(value):
+		var prev_health: int = ___current_health
 		___current_health = clampi(value, 0, max_health)
 		on_health_changed.emit(self, ___current_health, max_health)
+		
+		# floating combat text
+		if prev_health == ___current_health:
+			SignalManager.on_make_floating_combat_text.emit(
+				self.global_position,
+				"0", 
+				Statics.COLORS.YELLOW)
+		elif prev_health > ___current_health:
+			SignalManager.on_make_floating_combat_text.emit(
+				self.global_position,
+				"%d" % (___current_health - prev_health),
+				Statics.COLORS.RED
+			)
+		else:
+			SignalManager.on_make_floating_combat_text.emit(
+				self.global_position,
+				"+%d" % (___current_health - prev_health),
+				Statics.COLORS.WHITE
+			)
+		
 		if ___current_health == 0:
 			__die()
 			
@@ -32,7 +53,7 @@ var target: Node2D = null
 
 func _ready() -> void:
 	%Movement.setup(self, $MobNavAgent, max_movement_units)
-	current_health = max_health
+	___current_health = max_health
 	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
 	#$MobNavAgent.velocity_computed.connect(_on_velocity_computed)
 	#SignalManager.on_world_rebake_complete.connect(_world_ready_for_movement)

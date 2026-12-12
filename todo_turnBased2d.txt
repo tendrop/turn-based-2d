@@ -148,53 +148,46 @@ Style Box (for panels) resource
 | THIS BRANCH TODO |
 * hide keypad while attacking
 * red selection circle can persist in world while mob moves
-~ mob takes damage
-	~ show HP in selection window
-	* show HP below disk
-	* Floating combat text for damage (in red)
 
-~ mob dies
-
-\
-~ move to next game_state
-
-* disk thicker on one side to indicate facing
-* crosshairs not red until its actually selected, should be same transparent as disk until then
-
-* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
+* actions X of 3 in banner before starting action ("Determine Action" is current)
+	* on load, keygrid says "CURRENT KEYBOARD SETTING"
 
 * double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
-
 * bullet should be on upper layer, and be emitted from mouth of robot
-
-* if LoS is blocked (but in range), lead line should go all the way to target,
-	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
-
+* crosshairs not red until its actually selected, should be same transparent as disk until then
 * remove PlayerExecutionPanel
+
+
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
 	-- easy, some weapons just fire multiple shots at one in one "attack" i.e., a stream of bullets
 
-* Movment panel text needs downsized
-
 
 `SUGAR`
-	* add explosion when projectile collision occurs
-	* add floating combat text to show damage amount
+	* disk thicker on one side to indicate facing
+	* large explosion should be broken line segments exploding out
 	* label on actor/mob that says Current HP
-	* attack lines need transparancy so when they overlap both are visible
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
+	
+	`player plotting movement`
+		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
+		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
+			* change exclamation point to circle
+	
+	` player aiming`
+		* if LoS is blocked (but in range), lead line should go all the way to target,
+			-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
+		* attack lines need transparancy so when they overlap both are visible
+			-- maybe get rid of attack lines? see freedom force
+
+`END SUGAR`
 
 `UI DESIGN`
-* actions X of 3 in banner before starting action
 * draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
 	-- can be circle or polygon, just now corner traps
-
-* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
-	* change exclamation point to circle
 
 * disable panning when actor is activated
 	* center on activated actor upon activation

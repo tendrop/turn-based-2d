@@ -23,6 +23,7 @@ func _on_make_large_explosion(loc: Vector2, my_color: Statics.COLORS) -> void:
 	var large_exp: LargeExplosion
 	for le: LargeExplosion in __pool:
 		if !le.active:
+			le.active = true
 			large_exp = le
 			break
 	if !large_exp:
