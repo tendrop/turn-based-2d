@@ -1,6 +1,7 @@
 extends CanvasLayer
 class_name CombatUi
 
+var __current_selected: Node2D
 
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
@@ -10,9 +11,13 @@ func _ready() -> void:
 
 
 func _on_object_selected(n: Node2D) -> void:
-	if "display_name" in n:
+	if n is Mob or n is Actor:
 		%SelectedName.text = n.display_name
 		%SelectedIntegrity.text = "%d/%d" % [n.current_health, n.max_health]
+		if is_instance_valid(__current_selected):
+			__current_selected.on_health_changed.disconnect(_on_selection_health_changed)
+		n.on_health_changed.connect(_on_selection_health_changed)
+		__current_selected = n
 		%SelectionInfoContainer.visible = true
 	else:
 		%SelectionInfoContainer.visible = false
@@ -40,3 +45,7 @@ func _on_end_enemy_turn() -> void:
 
 func _on_turn_banner_timer_timeout() -> void:
 	%TurnBanner.visible = false
+	
+
+func _on_selection_health_changed(n: Node2D, current_health: int, max_health: int) -> void:
+	%SelectedIntegrity.text = "%d/%d" % [n.current_health, n.max_health]

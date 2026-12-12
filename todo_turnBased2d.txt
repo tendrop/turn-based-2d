@@ -145,16 +145,18 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* mob takes damage
+~ mob takes damage
 	* show HP in selection window
 	* show HP below disk
 	* Floating combat text for damage (in red)
 
-* mob dies
+~ mob dies
+
 \
 ~ move to next game_state
 
 * disk thicker on one side to indicate facing
+* crosshairs not red until its actually selected, should be same transparent as disk until then
 
 * movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
 

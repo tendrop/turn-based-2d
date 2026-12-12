@@ -19,7 +19,7 @@ var current_health: int:
 		return ___current_health
 	set(value):
 		___current_health = clampi(value, 0, max_health)
-		on_health_changed.emit(___current_health, max_health)
+		on_health_changed.emit(self, ___current_health, max_health)
 		if ___current_health == 0:
 			__die()
 			
