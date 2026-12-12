@@ -1,14 +1,26 @@
 extends CharacterBody2D
 class_name Actor
 
+signal on_health_changed(actor: Actor, current_health: int, max_health: int)
+
 enum ACTOR_STATE { IDLE, MOVING }
 var __current_actor_state: ACTOR_STATE = ACTOR_STATE.IDLE
 
 @export var display_name: String = "[Actor]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.PLAYER_ACTORS
-@export var damage: float = 5.0
+@export var damage: int = 5
+@export var max_health: int = 10
 
-var current_integrity: float = 1.2
+var ___current_health: int = 0
+var current_health: int:
+	get:
+		return ___current_health
+	set(value):
+		___current_health = clampi(value, 0, max_health)
+		on_health_changed.emit(self, ___current_health, max_health)
+		if ___current_health == 0:
+			__die()
+
 var max_movement_distance: float = 8.0
 var max_attack_range: float = 8.0
 
@@ -19,6 +31,11 @@ var __collider_global_pos: Vector2
 
 var __stuck_frames: int = 0
 const MAX_STUCK_FRAMES: int = 10
+
+
+func _ready() -> void:
+	current_health = max_health
+
 
 func _physics_process(_delta: float) -> void:
 	match __current_actor_state:
@@ -168,6 +185,12 @@ func activate_me() -> void:
 	if GameStateManager.activated_actor == self:
 		$ActivationCircleSprite.visible = true
 
+
+func __die() -> void:
+	SignalManager.on_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
+	queue_free()
+
+##########################################
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled():

@@ -37,9 +37,10 @@ func _ready():
 	var root: TreeItem = create_item()
 	
 	for a: Actor in get_tree().get_nodes_in_group("player_actors"):
+		a.on_health_changed.connect(_on_actor_health_changed)
 		var tree_item: TreeItem = create_item(root)
 		tree_item.set_text(__columns[COLS.Actor], a.display_name)
-		tree_item.set_text(__columns[COLS.Intg], str(round(a.current_integrity)))
+		tree_item.set_text(__columns[COLS.Intg], str(round(a.current_health)))
 		#tree_item.set_cell_mode(__columns[COLS.STATE], TreeItem.CELL_MODE_ICON)
 		#tree_item.set_icon_modulate(__columns[COLS.LOCK], Statics.ColorDict[Statics.COLORS.YELLOW])
 		
@@ -91,3 +92,8 @@ func _on_select_next_player_actor() -> void:
 
 func _on_object_selection_cleared() -> void:
 	self.deselect_all()
+	
+
+func _on_actor_health_changed(actor: Actor, current_health: int, _max_health: int) -> void:
+	var tree_item: TreeItem = __player_actors[actor]
+	tree_item.set_text(__columns[COLS.Intg], "%d" % actor.current_health)

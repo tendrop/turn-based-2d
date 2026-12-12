@@ -20,7 +20,7 @@ func generate_new() -> Projectile:
 	return p
 	
 
-func _on_fire_projectile(source: Node2D, target: Node2D, damage: float, type: Statics.PROJECTILES) -> void:
+func _on_fire_projectile(source: Node2D, target: Node2D, damage: int, type: Statics.PROJECTILES) -> void:
 	var proj: Projectile
 	for p: Projectile in __projectile_pool:
 		if !p.active:

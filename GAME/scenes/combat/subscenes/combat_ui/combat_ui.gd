@@ -11,7 +11,8 @@ func _ready() -> void:
 
 func _on_object_selected(n: Node2D) -> void:
 	if "display_name" in n:
-		%SelectionLabel.text = n.display_name
+		%SelectedName.text = n.display_name
+		%SelectedIntegrity.text = "%d/%d" % [n.current_health, n.max_health]
 		%SelectionInfoContainer.visible = true
 	else:
 		%SelectionInfoContainer.visible = false

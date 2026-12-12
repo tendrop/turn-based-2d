@@ -9,7 +9,7 @@ var __current_projectile_type: PROJECTILE_TYPE
 
 const SPEED: float = 150.0
 
-var __damage: float
+var __damage: int
 var __direction: Vector2
 var __source_node: Node2D
 var __start_pos: Vector2
@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 			push_error("missile can't handle %s" % PROJECTILE_TYPE.keys()[PROJECTILE_TYPE.STRAIGHT])
 
 
-func fire(source: Node2D, target: Node2D, damage: float, projectile: Statics.PROJECTILES) -> void:	
+func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJECTILES) -> void:	
 	self.active = true
 	if source is Actor:
 		sources_group = Statics.GROUPS.PLAYER_ACTORS
