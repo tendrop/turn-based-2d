@@ -40,6 +40,7 @@ var remaining_actions: int:
 		SignalManager.on_action_count_changed.emit(value, max_actions)
 		if ___remaining_actions == 0:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
+			await get_tree().create_timer(1.0).timeout
 			current_game_state = GAME_STATE.ENEMY_TURN
 
 

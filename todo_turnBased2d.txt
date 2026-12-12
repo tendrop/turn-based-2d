@@ -59,6 +59,7 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 9 - Activation Circle
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
+12 - Explosions/Projectiles
 
 | Collision Layers|
 1 - Wall (currently being used for actor)
@@ -145,8 +146,10 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* hide keypad while attacking
+* red selection circle can persist in world while mob moves
 ~ mob takes damage
-	* show HP in selection window
+	~ show HP in selection window
 	* show HP below disk
 	* Floating combat text for damage (in red)
 
@@ -202,7 +205,8 @@ Style Box (for panels) resource
 
 
 | Future Branch |
-` FREE AIMING`
+?? FREE AIMING?
+	!! how does freedom force do it? !!
 	* use light to show targetable region. otherwise draw/make a half-circle
 	* send Marker2D as target (instead of Mob) to fire signal
 	* Hitboxes are never deactivated

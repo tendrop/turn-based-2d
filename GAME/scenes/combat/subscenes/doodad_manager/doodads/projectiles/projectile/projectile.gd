@@ -20,6 +20,7 @@ var __active_area: Area2D
 
 var active: bool = false
 var sources_group: Statics.GROUPS
+var my_color: Statics.COLORS
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -45,9 +46,12 @@ func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJE
 	self.active = true
 	if source is Actor:
 		sources_group = Statics.GROUPS.PLAYER_ACTORS
+		my_color = Statics.COLORS.INDIGLO
 	else:
 		sources_group = Statics.GROUPS.ENEMY_MOBS
+		my_color = Statics.COLORS.ORANGE
 	
+	$BallSprite.self_modulate = Statics.ColorDict[my_color]
 	__source_node = source
 	__damage = damage
 	## TODO change Sprite and active Area based on PROJECTILE_TYPE
@@ -70,7 +74,6 @@ func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJE
 
 
 func __disable() -> void:
-	on_finished.emit(sources_group)
 	set_process(false)
 	__active_sprite.visible = false
 	__active_sprite = null
@@ -78,6 +81,7 @@ func __disable() -> void:
 	__active_area.set_deferred("monitoring", false)
 	__active_area = null
 	set_deferred("active", false)
+	on_finished.emit(sources_group)
 
 
 ## should reuse for ALL areas
@@ -88,6 +92,7 @@ func _on_area_entered(area: Area2D) -> void:
 	
 	if "current_health" in collider:
 		collider.current_health -= __damage
+		SignalManager.on_make_small_explosion.emit(self.global_position, self.my_color)
 		SignalManager.on_print_message_to_log.emit(
 			"%s hit %s for %.1f damage" % [
 				__source_node.display_name,

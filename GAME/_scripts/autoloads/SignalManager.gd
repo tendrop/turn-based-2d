@@ -80,6 +80,9 @@ signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 ## HEARD BY: DoodadManager
 signal on_fire_projectile(source: Node2D, target: Node2D, damage: int, type: Statics.PROJECTILES)
 
+## EMITTED BY: Projectile
+## HEARD BY: DoodatManager
+signal on_make_small_explosion(global_loc: Vector2, my_color: Statics.COLORS)
 
 ################ Actions
 
