@@ -146,11 +146,11 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* hide keypad while attacking
-* red selection circle can persist in world while mob moves
+~ hide keypad while attacking
+~ red selection circle can persist in world while mob moves
 
-* actions X of 3 in banner before starting action ("Determine Action" is current)
-	* on load, keygrid says "CURRENT KEYBOARD SETTING"
+~ actions X of 3 in banner before starting action ("Determine Action" is current)
+	~ on load, keygrid says "CURRENT KEYBOARD SETTING"
 
 * double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
 * bullet should be on upper layer, and be emitted from mouth of robot

@@ -6,6 +6,11 @@ var default_color: Color = Statics.ColorDict[Statics.COLORS.GRAY_85]
 
 
 func _ready() -> void:
+	# start with idle text
+	%KeyboardSetupLabel.text = "Determine Action (%d of %d)" % [
+		GameStateManager.current_action_number,
+		GameStateManager.max_actions
+	]
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	header_box = %HeaderPanel.get_theme_stylebox("panel")
 
@@ -14,11 +19,15 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	%KeyboardSetupLabel.self_modulate = Color.WHITE
 	match new_state:
 		GameStateManager.GAME_STATE.PLAYER_MOVING, \
-		GameStateManager.GAME_STATE.ENEMY_TURN:
+		GameStateManager.GAME_STATE.ENEMY_TURN, \
+		GameStateManager.GAME_STATE.PLAYER_ATTACKING:
 			self.visible = false
 			
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
-			%KeyboardSetupLabel.text = "Determine Action"
+			%KeyboardSetupLabel.text = "Determine Action (%d of %d)" % [
+				GameStateManager.current_action_number,
+				GameStateManager.max_actions
+			]
 			self.visible = true
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:

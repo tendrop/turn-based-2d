@@ -30,7 +30,7 @@ var current_cycle: int:
 var total_enemy_actions: int = 1
 
 ## PLAYER ACTIONS
-var max_actions: int = 1
+var max_actions: int = 2
 var ___remaining_actions: int = 0
 var remaining_actions: int:
 	get:
@@ -40,9 +40,11 @@ var remaining_actions: int:
 		SignalManager.on_action_count_changed.emit(value, max_actions)
 		if ___remaining_actions == 0:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
-			await get_tree().create_timer(1.0).timeout
 			current_game_state = GAME_STATE.ENEMY_TURN
 
+var current_action_number: int:
+	get:
+		return max_actions - remaining_actions + 1
 
 var ___current_game_state: GAME_STATE = GAME_STATE.PLAYER_IDLE
 var current_game_state: GAME_STATE:
@@ -77,6 +79,7 @@ var current_game_state: GAME_STATE:
 					SignalManager.on_object_selection_cleared.emit()
 				
 				GAME_STATE.ENEMY_TURN:
+					SignalManager.on_object_selection_cleared.emit()
 					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
 				
 				

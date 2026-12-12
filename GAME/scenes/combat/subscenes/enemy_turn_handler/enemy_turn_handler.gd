@@ -8,6 +8,7 @@ func _ready() -> void:
 
 func _on_start_enemy_turn(number_of_actions: int) -> void:
 	print("ENEMY TURN START")
+	await get_tree().create_timer(1.0).timeout
 	
 	var mobs: Array[Mob] = []
 	
