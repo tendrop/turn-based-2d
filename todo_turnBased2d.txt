@@ -147,6 +147,7 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* tab when in "player aiming" should toggle between potential targets, and not actors
 
 ~ hide keypad while attacking
 ~ red selection circle can persist in world while mob moves

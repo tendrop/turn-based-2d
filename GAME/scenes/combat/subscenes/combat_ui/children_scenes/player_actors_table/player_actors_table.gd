@@ -40,7 +40,7 @@ func _ready():
 		a.on_health_changed.connect(_on_actor_health_changed)
 		var tree_item: TreeItem = create_item(root)
 		tree_item.set_text(__columns[COLS.Actor], a.display_name)
-		tree_item.set_text(__columns[COLS.Intg], str(round(a.current_health)))
+		tree_item.set_text(__columns[COLS.Intg], str(round(a.max_health)))
 		#tree_item.set_cell_mode(__columns[COLS.STATE], TreeItem.CELL_MODE_ICON)
 		#tree_item.set_icon_modulate(__columns[COLS.LOCK], Statics.ColorDict[Statics.COLORS.YELLOW])
 		

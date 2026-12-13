@@ -53,6 +53,19 @@ monitoring = false
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitBox" unique_id=632719204]
 polygon = PackedVector2Array(-6, -13, 1, -5, 10, -8, 14, -7, 10, -2, 9, 2, 12, 6, 10, 9, 6, 12, 9, 14, 9, 15, 1, 15, -2, 10, -6, 14, -14, 13, -13, 11, -6, 12, -5, 8, -6, 6, -11, 6, -13, 3, -12, -2, -9, -7)
 
+[node name="HpLabel" type="Label" parent="." unique_id=2029587162]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 26.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "XX"
+horizontal_alignment = 1
+
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

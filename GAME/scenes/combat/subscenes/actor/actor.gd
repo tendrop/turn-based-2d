@@ -20,6 +20,8 @@ var current_health: int:
 		on_health_changed.emit(self, ___current_health, max_health)
 		if ___current_health == 0:
 			__die()
+		else:
+			$HpLabel.text = "%d" % ___current_health
 
 var max_movement_distance: float = 8.0
 var max_attack_range: float = 8.0
@@ -34,7 +36,8 @@ const MAX_STUCK_FRAMES: int = 10
 
 
 func _ready() -> void:
-	current_health = max_health
+	___current_health = max_health
+	$HpLabel.text = "%d" % max_health
 
 
 func _physics_process(_delta: float) -> void:

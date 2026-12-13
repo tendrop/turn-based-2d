@@ -43,6 +43,8 @@ var current_health: int:
 		
 		if ___current_health == 0:
 			__die()
+		else:
+			$HpLabel.text = "%d" % ___current_health
 			
 
 
@@ -54,6 +56,7 @@ var target: Node2D = null
 func _ready() -> void:
 	%Movement.setup(self, $MobNavAgent, max_movement_units)
 	___current_health = max_health
+	$HpLabel.text = "%d" % max_health
 	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
 	#$MobNavAgent.velocity_computed.connect(_on_velocity_computed)
 	#SignalManager.on_world_rebake_complete.connect(_world_ready_for_movement)
