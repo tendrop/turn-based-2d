@@ -8,6 +8,7 @@ var __valid_targets: Array[Mob] = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
+	SignalManager.on_select_next_aiming_target.connect(_on_select_next_aiming_target)
 
 
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -94,6 +95,19 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			m.toggle_is_targetable(false)
 		__valid_targets = []
 		self.queue_redraw()
+
+
+func _on_select_next_aiming_target() -> void:
+	if __valid_targets.size() == 0: return
+	
+	var selected_index: int = __valid_targets.find(GameStateManager.selected_object)
+	if selected_index == -1:
+		SignalManager.on_object_selected.emit(__valid_targets[0])
+	else:
+		selected_index += 1
+		if selected_index > __valid_targets.size() - 1:
+			selected_index = 0
+		SignalManager.on_object_selected.emit(__valid_targets[selected_index])
 
 
 func __initialize_aiming_mode() -> void:
