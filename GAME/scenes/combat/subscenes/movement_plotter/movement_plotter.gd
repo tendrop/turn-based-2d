@@ -142,10 +142,10 @@ func _on_start_player_movement_plotting(a: Actor) -> void:
 func _on_stop_player_movement_plotting() -> void:
 	__disable_further_mvmt = true
 	__actor = null
+	%ContactPoint.visible = false
 	for marker: MovementPlotMarker in __plot_markers:
 		marker.queue_free()
-	%RayCast.enabled = true
-	%ContactPoint.visible = false
+	%RayCast.enabled = false
 	$UiUpdateTimer.stop()
 	set_deferred("set_process", false)
 
@@ -190,6 +190,7 @@ func __get_total_distance(ignore_current_mouse_pos: bool) -> float:
 
 
 func __check_for_contact_points() -> void:
+	if self.__disable_further_mvmt: return
 	# raycast from origin to mouse point
 	%RayCast.target_position = %RayCast.to_local(get_global_mouse_position())
 	%RayCast.force_raycast_update()

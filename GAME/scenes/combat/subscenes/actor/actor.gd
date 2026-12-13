@@ -102,7 +102,12 @@ func current_facing() -> Statics.FACING:
 		return Statics.FACING.LEFT
 	else:
 		return Statics.FACING.RIGHT	
-	
+
+
+func attack_emission_location() -> Vector2:
+	return %ProjectileEmissionPoint.global_position
+
+
 #func __move_towards_destination(delta: float) -> void:
 	#var movement_velocity: Vector2
 	#var direction: Vector2

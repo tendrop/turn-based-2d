@@ -62,13 +62,17 @@ func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJE
 			__active_area = $BallSprite/BallArea
 	
 	## TODO get offset'd launch position from source if exists
-	__start_pos = source.global_position
+	if source.has_method("attack_emission_location"):
+		__start_pos = source.attack_emission_location()
+	else:
+		__start_pos = source.global_position
+	
 	__direction = (target.global_position - __start_pos).normalized()
 	__max_distance = __start_pos.distance_to(target.global_position)
 	
 	self.global_position = __start_pos
 	__active_sprite.visible = true
-	__active_area.monitorable = true
+	#__active_area.monitorable = true
 	__active_area.monitoring = true
 	set_process(true)
 
@@ -77,7 +81,7 @@ func __disable() -> void:
 	set_process(false)
 	__active_sprite.visible = false
 	__active_sprite = null
-	__active_area.set_deferred("monitorable", false)
+	#__active_area.set_deferred("monitorable", false)
 	__active_area.set_deferred("monitoring", false)
 	__active_area = null
 	set_deferred("active", false)

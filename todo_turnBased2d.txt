@@ -55,7 +55,7 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 | World Layers |
 
 7 - movement plotting line
-8 - Selection/Hover Circle
+8 - Selection/Hover Circle, hp label
 9 - Activation Circle
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
@@ -146,20 +146,20 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+
+
 ~ hide keypad while attacking
 ~ red selection circle can persist in world while mob moves
-
-* when plotting movement, if have ! present and hit undo, the ! will persist
-
+~ when plotting movement, if have ! present and hit undo, the ! will persist
 ~ actions X of 3 in banner before starting action ("Determine Action" is current)
 	~ on load, keygrid says "CURRENT KEYBOARD SETTING"
 
-* double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
-* bullet should be on upper layer, and be emitted from mouth of robot
+~ double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
+~ bullet should be on upper layer, and be emitted from mouth of robot
 
 * remove PlayerExecutionPanel
 
-
+* label below actor/mob that says Current HP
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -167,10 +167,10 @@ Style Box (for panels) resource
 
 
 `SUGAR`
-	* UI banner for Action #1 of X (instead of CONTROL RESTORED)
+	* UI banner for Action #1 of X (in place of CONTROL RESTORED)
 	* disk thicker on one side to indicate facing
 	* large explosion should be broken line segments exploding out
-	* label on actor/mob that says Current HP
+
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
 	

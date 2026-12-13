@@ -8,6 +8,8 @@ radius = 16.0
 
 [node name="Projectile" type="Node2D" unique_id=884354703]
 self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
+z_index = 12
+z_as_relative = false
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_au3ow")
 
