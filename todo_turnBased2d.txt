@@ -146,9 +146,14 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+~ when target is selected during aiming (red), and aiming is cancelled, selection circle should go back to white
+* crosshairs not red until its actually selected, should be same transparent as disk until then
+* if LoS is blocked (but in range), lead line should go all the way to target,
+	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
+* attack lines need transparancy so when they overlap both are visible
+	-- maybe get rid of attack lines? see freedom force. or make thinner
 
-* tab when in "player aiming" should toggle between potential targets, and not actors
-
+~ tab when in "player aiming" should toggle between potential targets, and not actors
 ~ hide keypad while attacking
 ~ red selection circle can persist in world while mob moves
 ~ when plotting movement, if have ! present and hit undo, the ! will persist
@@ -160,7 +165,7 @@ Style Box (for panels) resource
 
 * remove PlayerExecutionPanel
 
-* label below actor/mob that says Current HP
+~ label below actor/mob that says Current HP
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -179,17 +184,15 @@ Style Box (for panels) resource
 		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
 		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
 			* change exclamation point to circle
-	
-	` player aiming`
-		* crosshairs not red until its actually selected, should be same transparent as disk until then
-		* if LoS is blocked (but in range), lead line should go all the way to target,
-			-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
-		* attack lines need transparancy so when they overlap both are visible
-			-- maybe get rid of attack lines? see freedom force
 
 `END SUGAR`
 
 `UI DESIGN`
+* letter doesn't need to be in keygrid, can just appear in hover tooltip
+	* makes room for an icon
+
+* when in aim mode, switch cursor to crosshairs
+
 * draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
 	-- can be circle or polygon, just now corner traps
