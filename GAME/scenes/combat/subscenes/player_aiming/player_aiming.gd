@@ -79,7 +79,7 @@ func __draw_new_line(start_pos: Vector2, end_pos: Vector2, offset_line_end: bool
 			line_start,
 			line_end,
 			line_color,
-			2.0,
+			1.0,
 			true
 		)
 

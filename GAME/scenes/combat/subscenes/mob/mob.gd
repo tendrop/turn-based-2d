@@ -54,6 +54,7 @@ var target: Node2D = null
 
 
 func _ready() -> void:
+	SignalManager.on_object_selected.connect(_on_object_selected)
 	%Movement.setup(self, $MobNavAgent, max_movement_units)
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
@@ -84,6 +85,7 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 
 func toggle_is_targetable(can_target: bool) -> void:
 	$TargettingCrosshairs.visible = can_target
+	$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT]
 
 
 func is_targetable() -> bool:
@@ -101,7 +103,17 @@ func __die() -> void:
 	if GameStateManager.selected_object == self:
 		SignalManager.on_object_selection_cleared.emit()
 	queue_free()
-	
+
+
+func _on_object_selected(n: Node2D) -> void:
+	# change crosshair colors
+	if $TargettingCrosshairs.visible:
+		if n == self:
+			$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+		else:
+			$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT]
+		
+
 ###########################################################
 
 func _on_mouse_entered() -> void:

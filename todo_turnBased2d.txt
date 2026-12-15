@@ -146,8 +146,12 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* UI banner for Action #1 of X (in place of CONTROL RESTORED)
+* disk thicker on one side to indicate facing
+
 ~ when target is selected during aiming (red), and aiming is cancelled, selection circle should go back to white
 * crosshairs not red until its actually selected, should be same transparent as disk until then
+
 * if LoS is blocked (but in range), lead line should go all the way to target,
 	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
 * attack lines need transparancy so when they overlap both are visible
@@ -173,10 +177,7 @@ Style Box (for panels) resource
 
 
 `SUGAR`
-	* UI banner for Action #1 of X (in place of CONTROL RESTORED)
-	* disk thicker on one side to indicate facing
 	* large explosion should be broken line segments exploding out
-
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
 	
@@ -192,6 +193,7 @@ Style Box (for panels) resource
 	* makes room for an icon
 
 * when in aim mode, switch cursor to crosshairs
+	-- note that it'll still need to switch to drag when right-clicked, and then back to crosshairs on release
 
 * draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
@@ -206,6 +208,9 @@ Style Box (for panels) resource
 
 * when actor activated, show icon (faded crosshairs) for mobs in range
 	* when plotting movement, updated faded crosshairs for in-range to the last position
+	* have actor initiate crosshair refreshes on demand and push through to mobs, dont have mobs waiting and watching
+
+
 
 | Future Branch |
 ?? FREE AIMING?
