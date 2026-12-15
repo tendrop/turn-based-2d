@@ -148,6 +148,8 @@ Style Box (for panels) resource
 | THIS BRANCH TODO |
 * UI banner for Action #1 of X (in place of CONTROL RESTORED)
 * disk thicker on one side to indicate facing
+	* underdisk done, need selection disk and activation disk
+		-- activation disk is colored and has black background for line drawing
 
 ~ when target is selected during aiming (red), and aiming is cancelled, selection circle should go back to white
 * crosshairs not red until its actually selected, should be same transparent as disk until then
