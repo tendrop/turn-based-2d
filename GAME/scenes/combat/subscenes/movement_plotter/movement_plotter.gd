@@ -171,7 +171,6 @@ func _on_make_player_move() -> void:
 	var global_coords: Array[Vector2] = []
 	for i in range(__saved_line_coords.size() - 1, 0, -1):
 		global_coords.append(to_global(__saved_line_coords[i]))
-	SignalManager.on_move_hover_circle.emit(false, Vector2.INF)
 	%ContactPoint.visible = false
 	actor.do_movement(global_coords)
 

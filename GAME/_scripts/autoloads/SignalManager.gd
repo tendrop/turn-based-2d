@@ -52,7 +52,7 @@ signal on_object_selected(n: Node2D)
 
 ## emitted by: Q Button
 ## heard by: 
-signal on_object_selection_cleared()
+#signal on_object_selection_cleared()
 
 ### emitted by: Actor
 ### heard by: GameStateManager
@@ -75,9 +75,7 @@ signal on_select_next_aiming_target()
 ## heard by: PlayerMovementPanel
 signal on_update_player_movement_distance(dist: float)
 
-
 ############### DooDads
-signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 
 ## EMITTED BY: Actor, Mob
 ## HEARD BY: DoodadManager

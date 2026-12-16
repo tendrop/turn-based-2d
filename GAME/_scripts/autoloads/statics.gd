@@ -45,7 +45,8 @@ enum COLORS {
 	GRAY_33,
 	GRAY_25,
 	WHITE,
-	WHITE_TRANSPARENT
+	WHITE_TRANSPARENT_50,
+	WHITE_TRANSPARENT_75
 }
 
 const ColorDict: Dictionary[COLORS, Color] = {
@@ -62,7 +63,8 @@ const ColorDict: Dictionary[COLORS, Color] = {
 	COLORS.GRAY_33: Color("A8A8A8"),
 	COLORS.GRAY_25: Color("C0C0C0"),
 	COLORS.WHITE: Color("FFFFFF"),
-	COLORS.WHITE_TRANSPARENT: Color(1, 1, 1, 0.5)
+	COLORS.WHITE_TRANSPARENT_75: Color(1, 1, 1, 0.75),
+	COLORS.WHITE_TRANSPARENT_50: Color(1, 1, 1, 0.5)
 }
 
 

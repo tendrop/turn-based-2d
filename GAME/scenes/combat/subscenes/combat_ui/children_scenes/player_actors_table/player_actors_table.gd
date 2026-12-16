@@ -20,7 +20,6 @@ var __player_actors: Dictionary[Actor, TreeItem] = {}
 
 func _ready():
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_object_selection_cleared.connect(_on_object_selection_cleared)
 	SignalManager.on_select_next_player_actor.connect(_on_select_next_player_actor)
 	
 	for col_name: COLS in __columns.keys():
@@ -90,8 +89,8 @@ func _on_select_next_player_actor() -> void:
 		SignalManager.on_move_camera.emit(actor.global_position)
 
 
-func _on_object_selection_cleared() -> void:
-	self.deselect_all()
+#func _on_object_selection_cleared() -> void:
+	#self.deselect_all()
 	
 
 func _on_actor_health_changed(actor: Actor, current_health: int, _max_health: int) -> void:

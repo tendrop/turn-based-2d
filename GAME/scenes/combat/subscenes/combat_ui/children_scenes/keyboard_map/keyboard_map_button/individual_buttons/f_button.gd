@@ -5,7 +5,6 @@ class_name F_KeyboardMapButton
 func _ready() -> void:
 	super._ready()
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_object_selection_cleared.connect(_on_object_selection_cleared)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -19,12 +18,10 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 
 
 func _on_object_selected(n: Node2D) -> void:
-	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:
+	if n == null:
+		toggle_enabled(false)
+	elif GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:
 		toggle_enabled(n is Actor)
-
-
-func _on_object_selection_cleared() -> void:
-	toggle_enabled(false)
 
 
 func _on_pressed() -> void:

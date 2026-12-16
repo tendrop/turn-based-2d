@@ -74,10 +74,10 @@ var current_game_state: GAME_STATE:
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 				
 				GAME_STATE.PLAYER_AIMING:
-					SignalManager.on_object_selection_cleared.emit()
+					SignalManager.on_object_selected.emit(null)
 				
 				GAME_STATE.ENEMY_TURN:
-					SignalManager.on_object_selection_cleared.emit()
+					SignalManager.on_object_selected.emit(null)
 					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
 				
 				
@@ -96,7 +96,6 @@ var selected_object: Node2D = null
 
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_object_selection_cleared.connect(_on_object_selection_cleared)
 	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
 	current_action_number = 1
@@ -104,10 +103,6 @@ func _ready() -> void:
 
 func _on_object_selected(n: Node2D) -> void:
 	selected_object = n
-
-
-func _on_object_selection_cleared() -> void:
-	selected_object = null
 
 
 func _on_end_enemy_turn() -> void:
@@ -131,7 +126,7 @@ func try_deactivate_actor() -> void:
 	and current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED \
 	and current_player_task_count != PLAYER_TASK_COUNT.SECOND:
 		# cant deactivate on second task
-		SignalManager.on_object_selection_cleared.emit()
+		SignalManager.on_object_selected.emit(null)
 		self.current_game_state = GAME_STATE.PLAYER_IDLE
 
 

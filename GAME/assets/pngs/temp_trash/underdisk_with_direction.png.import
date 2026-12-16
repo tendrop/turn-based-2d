@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6dqdanpwk46s"
-path="res://.godot/imported/underdisk_with_direction.png-16b155601662d9ac6b8272fc1bafc375.ctex"
+path="res://.godot/imported/underdisk_with_direction.png-d920cc2f2a3838f76ba031a14d25e521.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/underdisk_with_direction.png"
-dest_files=["res://.godot/imported/underdisk_with_direction.png-16b155601662d9ac6b8272fc1bafc375.ctex"]
+source_file="res://assets/pngs/temp_trash/underdisk_with_direction.png"
+dest_files=["res://.godot/imported/underdisk_with_direction.png-d920cc2f2a3838f76ba031a14d25e521.ctex"]
 
 [params]
 
