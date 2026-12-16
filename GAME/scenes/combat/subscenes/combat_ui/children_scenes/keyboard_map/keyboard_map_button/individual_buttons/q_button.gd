@@ -43,7 +43,7 @@ func _on_pressed() -> void:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
 			super._on_pressed()
-			SignalManager.on_object_selection_cleared.emit()
+			SignalManager.on_object_selected.emit(null)
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
 			GameStateManager.try_deactivate_actor()

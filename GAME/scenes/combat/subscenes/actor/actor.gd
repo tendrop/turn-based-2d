@@ -150,6 +150,7 @@ func activate_me() -> void:
 	GameStateManager.try_activate_actor(self)
 	if GameStateManager.activated_actor == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		%BlackBacking.visible = true
 
 
 func __die() -> void:
@@ -158,8 +159,9 @@ func __die() -> void:
 
 ##################
 func _on_object_selected(n: Node2D) -> void:
-	# change crosshair colors
+	# underdisk
 	if GameStateManager.activated_actor == self: return
+	%BlackBacking.visible = false
 	if n == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	elif __is_hovered:
@@ -184,10 +186,15 @@ func _on_mouse_entered() -> void:
 		__is_hovered = true
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+		elif GameStateManager.activated_actor != self and GameStateManager.selected_object == self:
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = false
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			

@@ -24,9 +24,11 @@ func toggle_enabled(enabled: bool) -> void:
 	if enabled:
 		self.disabled = false
 		%CurrentAction.self_modulate = Color.WHITE
+		self.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	else:
 		self.disabled = true
 		%CurrentAction.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+		self.mouse_default_cursor_shape = Control.CURSOR_ARROW
 
 
 func set_key_text(letter: String) -> void:

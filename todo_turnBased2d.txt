@@ -55,8 +55,8 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 | World Layers |
 
 7 - movement plotting line
-8 - Selection/Hover Circle, hp label
-9 - Activation Circle
+8 - hp label
+9 - Underdisk
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
 12 - Explosions/Projectiles
@@ -151,24 +151,24 @@ Style Box (for panels) resource
 ~ on object selection cleared --> replace its use with null
 ~ replace hover circle with simply changing transparency (WHITE_TRANSPARENT) of underdisk
 
-?? should underdisks use gray instead of transparency?
+* should underdisks use gray instead of transparency
 
 ~ similarly, activation circle is same. just have one circle period
 	~ remove doodads
 	~ remove unused art assets (move to gitroot folder for safekeeping)
 	
-* mouse cursor turns to hand when over mob/actor
+~ mouse cursor turns to hand when over mob/actor that is selectable
 
-* have a solid black disk appear below actorsprite during mvmt planning state (and aiming) to obscure line below it
-	-- use an SVG, not a PNG!
+~ have a solid black disk appear below actorsprite during mvmt planning state (and aiming) to obscure line below it
+	~-- use an SVG, not a PNG!
 
 * UI banner for Action #1 of X (in place of CONTROL RESTORED)
 ~ disk thicker on one side to indicate facing
 	~ underdisk done, need selection disk and activation disk
-		-- activation disk is colored and has black background for line drawing
+		~-- activation disk is colored and has black background for line drawing
 
 ~ when target is selected during aiming (red), and aiming is cancelled, selection circle should go back to white
-* crosshairs not red until its actually selected, should be same transparent as disk until then
+~ crosshairs not red until its actually selected, should be same transparent as disk until then
 
 * if LoS is blocked (but in range), lead line should go all the way to target,
 	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point

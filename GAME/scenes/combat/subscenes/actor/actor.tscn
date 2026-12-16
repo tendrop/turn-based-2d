@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vqyv3wh7y3sn"]
 
 [ext_resource type="Script" uid="uid://cq4qhjalj6hgt" path="res://scenes/combat/subscenes/actor/actor.gd" id="1_6v7qs"]
+[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circle100.svg" id="3_jqjvy"]
 [ext_resource type="Texture2D" uid="uid://ctyd0no1pj0nx" path="res://assets/pngs/temp_64.png" id="3_p35yq"]
 [ext_resource type="Texture2D" uid="uid://36vwahb1rvwu" path="res://assets/pngs/underdisk_3.png" id="3_x3l5t"]
 
@@ -27,8 +28,19 @@ texture = ExtResource("3_p35yq")
 
 [node name="EverythingThatNeedsFlippedGoHere" type="Node" parent="ActorSprite" unique_id=1100775441]
 
+[node name="BlackBacking" type="Sprite2D" parent="ActorSprite" unique_id=1209986945]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+z_index = 9
+z_as_relative = false
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("3_jqjvy")
+
 [node name="Underdisk" type="Sprite2D" parent="ActorSprite" unique_id=1529388031]
 unique_name_in_owner = true
+z_index = 9
+z_as_relative = false
 scale = Vector2(0.78, 0.78)
 texture = ExtResource("3_x3l5t")
 

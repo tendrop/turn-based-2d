@@ -23,16 +23,16 @@ self_modulate = Color(0.99607843, 0.38039216, 0, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_ahpot")
 
+[node name="TargettingCrosshairs" type="Sprite2D" parent="MobSprite" unique_id=837333873]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
+texture = ExtResource("4_7k5mc")
+
 [node name="Underdisk" type="Sprite2D" parent="MobSprite" unique_id=2126138218]
 unique_name_in_owner = true
 scale = Vector2(0.78, 0.78)
 texture = ExtResource("3_7k5mc")
-
-[node name="TargettingCrosshairs" type="Sprite2D" parent="." unique_id=837333873]
-visible = false
-self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_7k5mc")
 
 [node name="MobNavAgent" type="NavigationAgent2D" parent="." unique_id=123187590]
 path_desired_distance = 10.0

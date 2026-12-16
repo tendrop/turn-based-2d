@@ -86,21 +86,21 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 
 
 func toggle_is_targetable(can_target: bool) -> void:
-	$TargettingCrosshairs.visible = can_target
+	%TargettingCrosshairs.visible = can_target
 	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING \
 	and GameStateManager.selected_object == self:
-		$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 	elif __is_hovered:
-		$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
 	else:
-		$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]	
 
 
 func is_targetable() -> bool:
-	return $TargettingCrosshairs.visible
+	return %TargettingCrosshairs.visible
 
 
 func __task_finished() -> void:
@@ -119,15 +119,15 @@ func __die() -> void:
 
 func _on_object_selected(n: Node2D) -> void:
 	# change crosshair colors
-	if $TargettingCrosshairs.visible:
+	if %TargettingCrosshairs.visible:
 		if n == self:
-			$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		elif __is_hovered:
-			$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
 		else:
-			$TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
 	else:
 		if n == self:
@@ -143,13 +143,17 @@ func _on_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		__is_hovered = true
 		if GameStateManager.selected_object != self:
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		__is_hovered = false
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		if GameStateManager.selected_object != self:
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
 
 
