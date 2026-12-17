@@ -148,6 +148,7 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+
 * UI banner for Action #1 of X (in place of CONTROL RESTORED)
 	-- use transparent text
 
@@ -155,6 +156,9 @@ Style Box (for panels) resource
 
 * player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
 	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
+
+* should recall last activated actor, and start with that actor selected, when entering idle
+	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -183,22 +187,15 @@ Style Box (for panels) resource
 			* so maybe need a mouse-cursor handler as its own Node/Script in primary_combat scene
 		
 		
+	`UI DESIGN`
+		* letter doesn't need to be in keygrid, can just appear in hover tooltip
+			* makes room for an icon
 `END SUGAR`
-
-`UI DESIGN`
-* letter doesn't need to be in keygrid, can just appear in hover tooltip
-	* makes room for an icon
-
-* draw out keymaps for each phase for point of reference
-~ obstacles collisionShape and obstacle2d should not have any cutins
-	-- can be circle or polygon, just now corner traps
-
-* disable panning when actor is activated
-	* center on activated actor upon activation
 
 
 * lock when base-to-base with something ?? we still doing this ?
 	* show actor lock icon in player panel
+
 
 * when actor activated, show icon (faded crosshairs) for mobs in range
 	* when plotting movement, updated faded crosshairs for in-range to the last position
@@ -207,7 +204,15 @@ Style Box (for panels) resource
 
 
 | Future Branch |
+* do we need a "turn around"/"about face" task?
+	* should we only allow forward movement, and require an about face to change directions?
+
 * put at correct resolution, check actor/mob size. make sure can get level of detail i need.
+
+* cursors
+	* busy or wait when enemy turn running (fully hidden is better?)
+	* forbidden when doing something you can't, such as hovering over an untargetable mob
+	* need custom cursors. aiming cursor should be different than plotting movement cursor
 
 * AoE attack
 

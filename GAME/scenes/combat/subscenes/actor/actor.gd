@@ -184,17 +184,16 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 func _on_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = true
-		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
-			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-		elif GameStateManager.activated_actor != self and GameStateManager.selected_object == self:
-			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+		if GameStateManager.activated_actor != self:
+			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
+			if GameStateManager.selected_object != self:
+				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 
 
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = false
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 			

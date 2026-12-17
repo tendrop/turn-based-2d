@@ -115,6 +115,7 @@ func __initialize_aiming_mode() -> void:
 		push_error("PlayerAiming started without an activated actor")
 		return
 	
+	Statics.handle_mouse_cursor(Input.CURSOR_CROSS)
 	__valid_targets = ___get_valid_targets()
 	
 	if __valid_targets.size() == 0:

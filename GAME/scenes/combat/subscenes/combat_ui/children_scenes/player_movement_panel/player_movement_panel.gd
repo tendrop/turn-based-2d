@@ -22,12 +22,12 @@ func _on_start_player_movement_plotting(my_actor: Actor) -> void:
 	self.visible = true
 	# warp mouse to be at actors position
 	#get_viewport().warp_mouse(my_actor.get_global_transform_with_canvas().origin)
-	Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+	Statics.handle_mouse_cursor(Input.CURSOR_CROSS)
 
 
 func _on_stop_player_movement_plotting() -> void:
 	self.visible = false
-	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
 
 
 func _on_update_player_movement_distance(dist: float) -> void:

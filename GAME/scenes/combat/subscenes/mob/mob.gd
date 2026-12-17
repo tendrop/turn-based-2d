@@ -112,7 +112,7 @@ func __die() -> void:
 	SignalManager.on_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
 	SignalManager.on_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
 	if GameStateManager.selected_object == self:
-		SignalManager.on_object_selection_cleared.emit()
+		SignalManager.on_object_selected.emit(null)
 	queue_free()
 
 #######################################
@@ -145,13 +145,13 @@ func _on_mouse_entered() -> void:
 		if GameStateManager.selected_object != self:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
-			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
 
 
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		__is_hovered = false
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
 		if GameStateManager.selected_object != self:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]

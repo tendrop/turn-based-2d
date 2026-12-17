@@ -68,6 +68,21 @@ const ColorDict: Dictionary[COLORS, Color] = {
 }
 
 
+static func handle_mouse_cursor(desired_cursor: Input.CursorShape) -> void:
+	# always allow drag cursor from mouse right-click
+	if desired_cursor == Input.CURSOR_DRAG:
+		Input.set_default_cursor_shape(desired_cursor)
+		return
+	
+	match GameStateManager.current_game_state:
+		GameStateManager.GAME_STATE.PLAYER_AIMING, GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+			# when aiming, only ever show crosshair cursor
+			if desired_cursor in [Input.CURSOR_CROSS, Input.CURSOR_ARROW]:
+				Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+		_:
+			Input.set_default_cursor_shape(desired_cursor)
+
+
 static func mouse_actions_enabled() -> bool:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
