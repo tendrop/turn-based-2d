@@ -155,9 +155,14 @@ Style Box (for panels) resource
 	* offset corner boxes?
 ` end aesthetic `
 
+* "Switch Facing" free-action when actor is selected
+	-- A key?
+
 !! maybe underdisk should be 150, and unit-to-pixel size 150 -- YES !!
 
-* shooting distance not working -- nothing is targetable
+
+
+~ shooting distance not working -- nothing is targetable
 
 ~ spazes out when reaches end of movement after turning movement speed up
 
