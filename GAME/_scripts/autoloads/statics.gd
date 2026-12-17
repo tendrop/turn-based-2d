@@ -5,10 +5,15 @@ const REACHED_DESTINATION_THRESHOLD: float = 1.0
 const MOVEMENT_SPEED: float = 100.0
 const UNIT_SCALE: float = 0.5
 
+enum FACING { LEFT, RIGHT }
+
+enum PROJECTILES { PLAYER_BALL }
+
 enum PLAYER_TASK {
 	NONE,
 	MOVE,
-	INFILTRATE
+	INFILTRATE,
+	ATTACK
 }
 
 enum ENEMY_TASK {
@@ -17,7 +22,7 @@ enum ENEMY_TASK {
 
 enum MSG_TYPE {
 	INFO,
-	WARN
+	ERROR
 }
 
 enum GROUPS {
@@ -38,7 +43,10 @@ enum COLORS {
 	GRAY_66,
 	GRAY_50,
 	GRAY_33,
-	GRAY_25
+	GRAY_25,
+	WHITE,
+	WHITE_TRANSPARENT_50,
+	WHITE_TRANSPARENT_75
 }
 
 const ColorDict: Dictionary[COLORS, Color] = {
@@ -53,8 +61,26 @@ const ColorDict: Dictionary[COLORS, Color] = {
 	COLORS.GRAY_66: Color("545454"),
 	COLORS.GRAY_50: Color("808080"),
 	COLORS.GRAY_33: Color("A8A8A8"),
-	COLORS.GRAY_25: Color("C0C0C0")
+	COLORS.GRAY_25: Color("C0C0C0"),
+	COLORS.WHITE: Color("FFFFFF"),
+	COLORS.WHITE_TRANSPARENT_75: Color(1, 1, 1, 0.75),
+	COLORS.WHITE_TRANSPARENT_50: Color(1, 1, 1, 0.5)
 }
+
+
+static func handle_mouse_cursor(desired_cursor: Input.CursorShape) -> void:
+	# always allow drag cursor from mouse right-click
+	if desired_cursor == Input.CURSOR_DRAG:
+		Input.set_default_cursor_shape(desired_cursor)
+		return
+	
+	match GameStateManager.current_game_state:
+		GameStateManager.GAME_STATE.PLAYER_AIMING, GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+			# when aiming, only ever show crosshair cursor
+			if desired_cursor in [Input.CURSOR_CROSS, Input.CURSOR_ARROW]:
+				Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+		_:
+			Input.set_default_cursor_shape(desired_cursor)
 
 
 static func mouse_actions_enabled() -> bool:

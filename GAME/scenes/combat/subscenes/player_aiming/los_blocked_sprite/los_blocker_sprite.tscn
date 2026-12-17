@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ojxdqcp25wn8"]
+
+[ext_resource type="Texture2D" uid="uid://bnl76putumv53" path="res://scenes/combat/subscenes/player_aiming/los_blocked_sprite/los_blocked.png" id="1_g8exg"]
+
+[node name="LosBlockerSprite" type="Sprite2D" unique_id=1443563868]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_g8exg")

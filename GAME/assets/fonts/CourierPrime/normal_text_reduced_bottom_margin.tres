@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3 uid="uid://cdb2vropvomtf"]
+
+[ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="1_ublap"]
+
+[resource]
+base_font = ExtResource("1_ublap")
+spacing_top = -1
+spacing_bottom = -3

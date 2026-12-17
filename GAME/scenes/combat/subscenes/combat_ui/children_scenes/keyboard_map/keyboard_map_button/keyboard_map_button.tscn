@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://frffsep4wyts"]
 
 [ext_resource type="Script" uid="uid://5p5aeb1s8fx1" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map_button/keyboard_map_button.gd" id="1_cwhon"]
+[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="2_h6x5n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwhon"]
 content_margin_left = 4.0
@@ -74,9 +75,11 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
-theme_override_font_sizes/font_size = 16
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("2_h6x5n")
 text = "Action
 Here"
 horizontal_alignment = 1
+vertical_alignment = 2
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

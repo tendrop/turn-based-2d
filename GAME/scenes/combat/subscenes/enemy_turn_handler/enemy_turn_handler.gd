@@ -8,11 +8,12 @@ func _ready() -> void:
 
 func _on_start_enemy_turn(number_of_actions: int) -> void:
 	print("ENEMY TURN START")
+	await get_tree().create_timer(0.5).timeout
 	
 	var mobs: Array[Mob] = []
 	
 	for n: Node in get_tree().get_nodes_in_group("enemy_mobs"):
-		if n is Mob:
+		if n is Mob and n.current_health > 0:
 			mobs.append(n)
 	
 	if mobs.size() == 0:

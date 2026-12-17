@@ -38,8 +38,8 @@ signal on_try_remove_movement_pivot_point()
 signal on_cycle_count_changed(cycle: int)
 
 ## emitted by: GameStateManager
-## heard by: CombatUi
-signal on_action_count_changed(current_exe: int, max_exe: int)
+## heard by: CombatUi, KeyboardMap
+signal on_action_count_changed(current_action: int, max_action: int)
 
 ## emitted by: GameStateManager
 ## heard by: PlayerExecutionPanel
@@ -52,7 +52,7 @@ signal on_object_selected(n: Node2D)
 
 ## emitted by: Q Button
 ## heard by: 
-signal on_object_selection_cleared()
+#signal on_object_selection_cleared()
 
 ### emitted by: Actor
 ### heard by: GameStateManager
@@ -67,14 +67,25 @@ signal on_print_message_to_log(msg: String, msg_type: Statics.MSG_TYPE)
 ## heard by: PlayerActorsTable
 signal on_select_next_player_actor()
 
+## emitted by: KeyHandler
+## heard by: PlayerAiming
+signal on_select_next_aiming_target()
 
 ## emitted by: MovementPlotter
 ## heard by: PlayerMovementPanel
 signal on_update_player_movement_distance(dist: float)
 
-
 ############### DooDads
-signal on_move_hover_circle(visible: bool, global_loc: Vector2)
+
+## EMITTED BY: Actor, Mob
+## HEARD BY: DoodadManager
+signal on_fire_projectile(source: Node2D, target: Node2D, damage: int, type: Statics.PROJECTILES)
+
+## EMITTED BY: Projectile
+## HEARD BY: DoodatManager
+signal on_make_small_explosion(global_loc: Vector2, my_color: Statics.COLORS)
+signal on_make_large_explosion(global_loc: Vector2, my_color: Statics.COLORS)
+signal on_make_floating_combat_text(global_loc: Vector2, my_text: String, my_color: Statics.COLORS)
 
 
 ################ Actions
@@ -82,7 +93,7 @@ signal on_move_hover_circle(visible: bool, global_loc: Vector2)
 ## emitted by: GameStateManager
 ## heard by: KeyboardMap
 signal on_game_state_changed(new_state: GameStateManager.GAME_STATE)
-signal on_make_movement_plot_marker_doodad(global_pos: Vector2)
+#signal on_make_movement_plot_marker_doodad(global_pos: Vector2)
 
 ## communication between GameStateManager and MovementPlotter
 signal on_query_can_move

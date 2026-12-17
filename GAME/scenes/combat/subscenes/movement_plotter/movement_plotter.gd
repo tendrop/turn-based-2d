@@ -98,7 +98,7 @@ func _on_world_left_clicked() -> void:
 			if remaining_dist == 0:
 				SignalManager.on_print_message_to_log.emit(
 					"Max Distance Exceeded; Cannot plot course.",
-					Statics.MSG_TYPE.WARN
+					Statics.MSG_TYPE.ERROR
 				)
 				return
 			
@@ -142,10 +142,10 @@ func _on_start_player_movement_plotting(a: Actor) -> void:
 func _on_stop_player_movement_plotting() -> void:
 	__disable_further_mvmt = true
 	__actor = null
+	%ContactPoint.visible = false
 	for marker: MovementPlotMarker in __plot_markers:
 		marker.queue_free()
-	%RayCast.enabled = true
-	%ContactPoint.visible = false
+	%RayCast.enabled = false
 	$UiUpdateTimer.stop()
 	set_deferred("set_process", false)
 
@@ -171,7 +171,6 @@ func _on_make_player_move() -> void:
 	var global_coords: Array[Vector2] = []
 	for i in range(__saved_line_coords.size() - 1, 0, -1):
 		global_coords.append(to_global(__saved_line_coords[i]))
-	SignalManager.on_move_hover_circle.emit(false, Vector2.INF)
 	%ContactPoint.visible = false
 	actor.do_movement(global_coords)
 
@@ -190,6 +189,7 @@ func __get_total_distance(ignore_current_mouse_pos: bool) -> float:
 
 
 func __check_for_contact_points() -> void:
+	if self.__disable_further_mvmt: return
 	# raycast from origin to mouse point
 	%RayCast.target_position = %RayCast.to_local(get_global_mouse_position())
 	%RayCast.force_raycast_update()

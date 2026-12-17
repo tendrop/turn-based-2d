@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cik502lu0cubg"
-path="res://.godot/imported/selection_circle.png-222d125861d48fbcb2c54fc1b55cbba7.ctex"
+uid="uid://bnl76putumv53"
+path="res://.godot/imported/los_blocked.png-0c5bd5533a2dd675b35e95a792d9327c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/selection_circle.png"
-dest_files=["res://.godot/imported/selection_circle.png-222d125861d48fbcb2c54fc1b55cbba7.ctex"]
+source_file="res://scenes/combat/subscenes/player_aiming/los_blocked_sprite/los_blocked.png"
+dest_files=["res://.godot/imported/los_blocked.png-0c5bd5533a2dd675b35e95a792d9327c.ctex"]
 
 [params]
 

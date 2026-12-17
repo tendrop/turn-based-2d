@@ -1,32 +1,22 @@
 [gd_scene format=3 uid="uid://vqyv3wh7y3sn"]
 
 [ext_resource type="Script" uid="uid://cq4qhjalj6hgt" path="res://scenes/combat/subscenes/actor/actor.gd" id="1_6v7qs"]
-[ext_resource type="Texture2D" uid="uid://b5k478wspq5a7" path="res://assets/pngs/activation_circle/activation_circle.png" id="2_p35yq"]
-[ext_resource type="Texture2D" uid="uid://cts8ic4xbg17f" path="res://assets/pngs/underdisk.png" id="2_x3l5t"]
+[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circle100.svg" id="3_jqjvy"]
 [ext_resource type="Texture2D" uid="uid://ctyd0no1pj0nx" path="res://assets/pngs/temp_64.png" id="3_p35yq"]
+[ext_resource type="Texture2D" uid="uid://36vwahb1rvwu" path="res://assets/pngs/underdisk_3.png" id="3_x3l5t"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 23.0
+radius = 24.0
 
 [node name="Actor" type="CharacterBody2D" unique_id=265465293 groups=["player_actors"]]
+z_index = 10
+z_as_relative = false
 input_pickable = true
 motion_mode = 1
 script = ExtResource("1_6v7qs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1768934576]
 shape = SubResource("CircleShape2D_bm35l")
-
-[node name="Underdisk" type="Sprite2D" parent="." unique_id=1529388031]
-scale = Vector2(0.39, 0.39)
-texture = ExtResource("2_x3l5t")
-
-[node name="ActivationCircleSprite" type="Sprite2D" parent="." unique_id=1720798688]
-visible = false
-modulate = Color(0, 1, 0.6901961, 1)
-z_index = 9
-z_as_relative = false
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_p35yq")
 
 [node name="ActorSprite" type="Sprite2D" parent="." unique_id=876451860]
 unique_name_in_owner = true
@@ -37,6 +27,39 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_p35yq")
 
 [node name="EverythingThatNeedsFlippedGoHere" type="Node" parent="ActorSprite" unique_id=1100775441]
+
+[node name="BlackBacking" type="Sprite2D" parent="ActorSprite" unique_id=1209986945]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+z_index = 9
+z_as_relative = false
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("3_jqjvy")
+
+[node name="Underdisk" type="Sprite2D" parent="ActorSprite" unique_id=1529388031]
+unique_name_in_owner = true
+z_index = 9
+z_as_relative = false
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_x3l5t")
+
+[node name="ProjectileEmissionPoint" type="Marker2D" parent="ActorSprite" unique_id=1098321657]
+unique_name_in_owner = true
+position = Vector2(30, -12)
+
+[node name="HpLabel" type="Label" parent="." unique_id=1389890528]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 26.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 10
+text = "XX"
+horizontal_alignment = 1
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

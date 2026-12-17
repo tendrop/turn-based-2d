@@ -4,7 +4,9 @@ enum GAME_STATE {
 	PLAYER_IDLE,  ## it's player's turn and they're not doing anything
 	PLAYER_ACTOR_ACTIVATED, ## PlayerExecutionPanel is shown to player so they can have an actor doing something
 	PLAYER_PLOTTING_MOVEMENT, ## it's player's turn and they're plotting out movement
-	PLAYER_MOVING,
+	PLAYER_MOVING, ## player movement animation is running
+	PLAYER_AIMING, ## player turn and they are picking an attack target
+	PLAYER_ATTACKING, ## player has selected a target and firing animation is running
 	ENEMY_TURN
 }
 
@@ -27,16 +29,17 @@ var current_cycle: int:
 ## EMENY ACTIONS
 var total_enemy_actions: int = 1
 
+
 ## PLAYER ACTIONS
 var max_actions: int = 1
-var ___remaining_actions: int = 0
-var remaining_actions: int:
+var ___current_action_number: int = 1
+var current_action_number: int:
 	get:
-		return ___remaining_actions
+		return ___current_action_number
 	set(value):
-		___remaining_actions = value
+		___current_action_number = value
 		SignalManager.on_action_count_changed.emit(value, max_actions)
-		if ___remaining_actions == 0:
+		if ___current_action_number > max_actions:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 			current_game_state = GAME_STATE.ENEMY_TURN
 
@@ -56,20 +59,8 @@ var current_game_state: GAME_STATE:
 			
 			# EXIT tasks for current state
 			match ___current_game_state:
-				GAME_STATE.PLAYER_IDLE:
-					pass
-				
-				GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-					pass
-				
-				GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
-					pass
-				
-				GAME_STATE.PLAYER_MOVING:
-					pass
-				
 				GAME_STATE.ENEMY_TURN:
-					remaining_actions = max_actions
+					current_action_number = 1
 					current_cycle += 1
 			
 			
@@ -81,19 +72,15 @@ var current_game_state: GAME_STATE:
 						activated_actor = null
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
-					
-				GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-					pass
 				
-				GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
-					pass
-				
-				GAME_STATE.PLAYER_MOVING:
-					pass
+				GAME_STATE.PLAYER_AIMING:
+					SignalManager.on_object_selected.emit(null)
 				
 				GAME_STATE.ENEMY_TURN:
+					SignalManager.on_object_selected.emit(null)
 					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
-			
+				
+				
 			___current_game_state = new_state
 			SignalManager.on_game_state_changed.emit(new_state)
 
@@ -104,26 +91,18 @@ var __active_player_task: Statics.PLAYER_TASK = Statics.PLAYER_TASK.NONE
 #var player_task_count: int = 0
 
 var activated_actor: Actor = null
-var selected_actor: Actor = null
+var selected_object: Node2D = null
 
 
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_object_selection_cleared.connect(_on_object_selection_cleared)
 	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
-	remaining_actions = max_actions
+	current_action_number = 1
 
 
 func _on_object_selected(n: Node2D) -> void:
-	if n and n is Actor:
-		selected_actor = n
-	else:
-		selected_actor = null
-
-
-func _on_object_selection_cleared() -> void:
-	selected_actor = null
+	selected_object = n
 
 
 func _on_end_enemy_turn() -> void:
@@ -131,7 +110,7 @@ func _on_end_enemy_turn() -> void:
 
 
 func try_activate_actor(actor: Actor) -> void:
-	if actor != selected_actor: return
+	if actor != selected_object: return
 	if current_game_state != GAME_STATE.PLAYER_IDLE: return
 	if current_player_task_count != PLAYER_TASK_COUNT.NOT_ACTIVATED: return
 	
@@ -147,14 +126,17 @@ func try_deactivate_actor() -> void:
 	and current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED \
 	and current_player_task_count != PLAYER_TASK_COUNT.SECOND:
 		# cant deactivate on second task
-		SignalManager.on_object_selection_cleared.emit()
+		SignalManager.on_object_selected.emit(null)
 		self.current_game_state = GAME_STATE.PLAYER_IDLE
 
 
 func try_return_activated_actor_keymap() -> void:
 	match current_game_state:
-		GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+		GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
+		GAME_STATE.PLAYER_AIMING:
 			self.current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
+		_:
+			push_error("GameStateManager.try_return_activated_actor_keymap() found unknown GameState")
 
 
 func try_start_player_move() -> void:
@@ -165,8 +147,17 @@ func _on_return_query_can_move(can_move: bool) -> void:
 	else:
 		SignalManager.on_print_message_to_log.emit(
 			"Please add at least one destination point before initiating movement",
-			Statics.MSG_TYPE.WARN
+			Statics.MSG_TYPE.ERROR
 		)
+
+
+func try_start_player_attacking() -> void:
+	if selected_object is Mob:
+		current_game_state = GAME_STATE.PLAYER_ATTACKING
+		activated_actor.do_attack(selected_object)
+	else:
+		SignalManager.on_print_message_to_log.emit("No target selected", Statics.MSG_TYPE.ERROR)
+
 
 func start_player_task(task_type: Statics.PLAYER_TASK) -> void:
 	__active_player_task = task_type
@@ -174,6 +165,8 @@ func start_player_task(task_type: Statics.PLAYER_TASK) -> void:
 	match task_type:
 		Statics.PLAYER_TASK.MOVE:
 			GameStateManager.current_game_state = GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT
+		Statics.PLAYER_TASK.ATTACK:
+			GameStateManager.current_game_state = GameStateManager.GAME_STATE.PLAYER_AIMING
 
 
 func handle_player_actor_task_complete() -> void:
@@ -181,7 +174,7 @@ func handle_player_actor_task_complete() -> void:
 	if current_player_task_count == PLAYER_TASK_COUNT.SECOND:
 		# second task done, always return to idle
 		current_game_state = GAME_STATE.PLAYER_IDLE
-		remaining_actions -= 1
+		current_action_number += 1
 		
 	else:
 		# single task done

@@ -1,4 +1,4 @@
-
+9
 | TODO 2D TURN BASED |
 -- Reclaimer 2828, from Deuteronomy 28:28 
 
@@ -9,10 +9,10 @@ Spacing: 15%
 
 -- Black #000000
 -- 85% Gray: #262626 (for disabled controls)
--- 75% Gray: #404040 (hover; panelContainer borders)
+-- 75% Gray: #404040 (hover)
 -- 66% Gray: #545454 (select)
 -- 50% Gray #808080 (select + hover)
--- 33% Gray #A8A8A8
+-- 33% Gray #A8A8A8  (panelContainer borders)
 -- 25% Gray #C0C0C0
 
 AND THEN ONLY INDIGLO AND IBM COLORBLIND palette
@@ -55,10 +55,11 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 | World Layers |
 
 7 - movement plotting line
-8 - Selection/Hover Circle
-9 - Activation Circle
+8 -
+9 - Underdisk
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
+12 - Explosions/Projectiles
 
 | Collision Layers|
 1 - Wall (currently being used for actor)
@@ -67,6 +68,8 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 
 Import Settings: When importing images, ensure Mipmaps are disabled and Filter is turned off.
 
+`Paint.NET uses BoltBait GPU Plugin Pack`
+--https://forums.paint.net/topic/121343-boltbaits-gpu-accelerated-plugin-pack-for-paintnet-v50-updated-2026-04-07/#comment-602775
 
 - Don't use font shadow, it causes performance issues. and is superfluous
 
@@ -146,30 +149,94 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* UI banner for Action #1 of X (in place of CONTROL RESTORED)
+	-- use transparent text
+
 * remove PlayerExecutionPanel
-* F for attack
-	* show attack info in selection panel
-* separate area2d that corresponds to sprites boundary for bullet to collide with
-* when opponent takes an action inside objs FoV, then it gets a response shot
+
+* player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
+	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
+
+* should recall last activated actor, and start with that actor selected, when entering idle
+	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
+
+?? figure out how rate-of-fire can be simulated?
+	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
+	-- easy, some weapons just fire multiple shots at one in one "attack" i.e., a stream of bullets
 
 
-`UI DESIGN`
-* draw out keymaps for each phase for point of reference
-~ obstacles collisionShape and obstacle2d should not have any cutins
-	-- can be circle or polygon, just now corner traps
+`SUGAR`
+	* large explosion should be broken line segments exploding out
+	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
+		-- instead of passing text and a bunch of other variables, will need to pass an object
+	* add "lights" (could just be a sprite, but would be nice to shimmer) underneath selected object, activated actor, target, etc
+	
+	`player plotting movement`
+		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
+		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
+			* change exclamation point to circle
+	
+	`aiming`
+		* if LoS is blocked (but in range), lead line should go all the way to target,
+			-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
+		* attack lines need transparancy so when they overlap both are visible
+			-- maybe get rid of attack lines? see freedom force. or make thinner
+		* when in aim mode, switch cursor to crosshairs
+			-- note that it'll still need to switch to drag when right-clicked, and then back to crosshairs on release
+			-- and mouse_exit will try to turn it back into arrow
+			* so maybe need a mouse-cursor handler as its own Node/Script in primary_combat scene
+		
+		
+	`UI DESIGN`
+		* letter doesn't need to be in keygrid, can just appear in hover tooltip
+			* makes room for an icon
+`END SUGAR`
 
-* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
-	* change exclamation point to circle
 
-* disable panning when actor is activated
-	* center on activated actor upon activation
-
-
-* lock when base-to-base with something
+* lock when base-to-base with something ?? we still doing this ?
 	* show actor lock icon in player panel
 
 
+* when actor activated, show icon (faded crosshairs) for mobs in range
+	* when plotting movement, updated faded crosshairs for in-range to the last position
+	* have actor initiate crosshair refreshes on demand and push through to mobs, dont have mobs waiting and watching
+
+
+
 | Future Branch |
+* put at correct resolution, check actor/mob size. make sure can get level of detail i need.
+	-- 1920 x 1080
+		-- 128px actors/mobs with 1.0
+		-- max zoom = 1 // min zoom  = 0.75
+		-- window stretch to "expand"
+		-- unit size will now be 128
+	-- debug in exclusive full-screen, can make script window and output/debugger floating to put in compainion window
+		
+
+* do we need a "turn around"/"about face" task?
+	* should we only allow forward movement, and require an about face to change directions?
+
+
+* cursors
+	* busy or wait when enemy turn running (fully hidden is better?)
+	* forbidden when doing something you can't, such as hovering over an untargetable mob
+	* need custom cursors. aiming cursor should be different than plotting movement cursor
+
+* AoE attack
+
+?? FREE AIMING?
+	!! how does freedom force do it? !!
+	* use light to show targetable region. otherwise draw/make a half-circle
+	* send Marker2D as target (instead of Mob) to fire signal
+	* Hitboxes are never deactivated
+	* extend line from cursor ala movement. have target reticle where Marker2D will be.
+		* line turns yellow when outside of targetable region.
+	* remove "targetable" stuff (and self crosshairs) from Mob
+
+` OPPORTUNITY/OVERWATCH ATTACK `
+	* when opponent actor/mob takes action inside objs FoV, then it gets a response/reaction shot
+		* each actor/mob gets only 1 overwatch per cycle. need to track/show if it still has one remaining
+
 * R for "Run Script" (spells)
 
 * seperate areas for projectiles to impact againstq
@@ -185,3 +252,24 @@ Style Box (for panels) resource
 	* click on region to move camera
 	
 * custom mouse cursors
+
+
+
+Visual Rendering Methods
+
+    Polygon2D / CollisionPolygon2D: The most common approach involves creating a CollisionPolygon2D shaped like a triangle or arc. ⁠
+    You can dynamically update its points in _process() using vector math or raycasts to reflect the enemy's facing direction and range. ⁠
+
+    Light2D with Texture: Attach a Light2D node to the entity and apply a cone-shaped texture to the light. This allows the engine to handle the visual shading and occlusion automatically based on light masks and shadow casting.
+
+    Custom Drawing: Use the _draw() function to render lines and arcs directly onto the node, calculating the polygon points via sine and cosine functions based on the entity's rotation and vision angle. ⁠
+
+Detection and Occlusion Logic
+
+    Area2D + Raycast2D: Use an Area2D with a triangular collision shape for broad-phase detection (is the player nearby?). ⁠
+    Once a player enters, cast a single RayCast2D from the enemy to the player to verify if walls block the line of sight. ⁠
+
+    Vector Dot Product: Calculate the dot product between the enemy's forward vector and the vector to the player. ⁠
+    If the result exceeds the cosine of the desired field-of-view angle, the player is within the cone. ⁠
+
+    Multiple Raycasts: For a more accurate "fan" effect, cast multiple RayCast2D nodes in a spread pattern to detect collisions with walls, updating the visible polygon points where rays hit obstacles.

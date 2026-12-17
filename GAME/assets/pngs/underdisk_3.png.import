@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cts8ic4xbg17f"
-path="res://.godot/imported/underdisk.png-2fd408b1806a5b8f7f6cd37d43f08f80.ctex"
+uid="uid://36vwahb1rvwu"
+path="res://.godot/imported/underdisk_3.png-546c5ab107077336c20f9a887383e82e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/underdisk.png"
-dest_files=["res://.godot/imported/underdisk.png-2fd408b1806a5b8f7f6cd37d43f08f80.ctex"]
+source_file="res://assets/pngs/underdisk_3.png"
+dest_files=["res://.godot/imported/underdisk_3.png-546c5ab107077336c20f9a887383e82e.ctex"]
 
 [params]
 

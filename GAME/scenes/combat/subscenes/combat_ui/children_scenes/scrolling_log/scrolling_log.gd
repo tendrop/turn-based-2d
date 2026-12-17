@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func _on_print_message_to_log(new_msg: String, msg_type: Statics.MSG_TYPE) -> void:
 	match msg_type:
-		Statics.MSG_TYPE.WARN:
+		Statics.MSG_TYPE.ERROR:
 			%RichTextLabel.push_color(Statics.ColorDict[Statics.COLORS.YELLOW])
 		_:
 			%RichTextLabel.push_color(Statics.ColorDict[Statics.COLORS.GRAY_33])

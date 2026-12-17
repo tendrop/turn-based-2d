@@ -23,7 +23,7 @@ GameStateManager="*uid://r4c1klqth3lb"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep_width"
 
 [file_customization]
 
@@ -98,6 +98,8 @@ enter_key={
 [layer_names]
 
 2d_physics/layer_1="wall"
+2d_physics/layer_2="hitbox"
+2d_physics/layer_3="hurtbox"
 
 [physics]
 
@@ -108,6 +110,4 @@ enter_key={
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0, 0, 0.11764706, 1)
-2d/snap/snap_2d_transforms_to_pixel=true
-2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
