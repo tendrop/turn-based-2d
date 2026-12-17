@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv2lj47m77yan"
-path="res://.godot/imported/pivot_marker.png-eeff2ba96d981309ac4af64d5ec74b7c.ctex"
+uid="uid://dedrhgb2jmn4m"
+path="res://.godot/imported/collision_warning.svg-46a6cf97facfe4c234f1b9fcbbcd17cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/pivot_marker.png"
-dest_files=["res://.godot/imported/pivot_marker.png-eeff2ba96d981309ac4af64d5ec74b7c.ctex"]
+source_file="res://assets/svgs/movement_plotting/collision_warning.svg"
+dest_files=["res://.godot/imported/collision_warning.svg-46a6cf97facfe4c234f1b9fcbbcd17cf.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

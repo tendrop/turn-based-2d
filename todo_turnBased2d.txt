@@ -157,47 +157,25 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-` aesthetic `
-	* underdisk into an svg
-	* sprites are too big, need a little more room inside circle
-	* bigger Fonts
-	* offset corner boxes?
-	* ScrollingLog -- transparent background
-	* convert pngs to svgs where possible
-		-- organize svgs folder
-` end aesthetic `
+
+* player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
+	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
+	* if "stuck" have it move to next plotted point (if more exist) instead of just giving up
+
 
 * "Switch Facing" free-action when actor is selected
 	-- A key?
 
-* remove unused assets
-
-!! maybe underdisk should be 150, and unit-to-pixel size 150 -- YES !!
-
-
-
-~ shooting distance not working -- nothing is targetable
-
-~ spazes out when reaches end of movement after turning movement speed up
-
-~ enemy doesn't roll along edge of partner, gets stuck
-
-~ put at correct resolution, check actor/mob size. make sure can get level of detail i need.
-	-- 1920 x 1080
-		-- 128px actors/mobs with 1.0
-		-- max zoom = 1 // min zoom  = 0.75
-		-- window stretch to "expand"
-		-- unit size will now be 128
-	-- debug in exclusive full-screen, can make script window and output/debugger floating to put in compainion window
-
-
-* remove PlayerExecutionPanel
-
-* player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
-	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
-
 * should recall last activated actor, and start with that actor selected, when entering idle
 	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
+
+
+* when activate actor is "canceled", it should go back to being selected
+
+
+* remove aiming lead lines
+	* whenever an actor is activated, you always see its potential targets.
+		* needs to update while moves, and when "switch facing" is toggled
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -212,8 +190,8 @@ Style Box (for panels) resource
 	
 	`player plotting movement`
 		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
-		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
-			* change exclamation point to circle
+		* when player movement is beyond max, show plot-dot where max would be placed on line (in yellow/indiglo)
+			
 	
 	`aiming`
 		* if LoS is blocked (but in range), lead line should go all the way to target,
