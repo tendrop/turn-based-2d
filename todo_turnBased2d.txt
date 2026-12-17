@@ -158,13 +158,13 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
-	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
-	* if "stuck" have it move to next plotted point (if more exist) instead of just giving up
+~ player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
+~	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
+	~ if "stuck" have it move to next plotted point (if more exist) instead of just giving up
 
 
-* "Switch Facing" free-action when actor is selected
-	-- A key?
+~ "Switch Facing" free-action when actor is selected
+~	-- A key?
 
 * should recall last activated actor, and start with that actor selected, when entering idle
 	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated

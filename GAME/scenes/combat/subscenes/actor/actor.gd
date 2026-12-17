@@ -32,7 +32,7 @@ var __knockback_direction: Vector2
 var __collider_global_pos: Vector2
 
 var __stuck_frames: int = 0
-const MAX_STUCK_FRAMES: int = 10
+const MAX_STUCK_FRAMES: int = 5
 
 var __is_hovered: bool = false
 
@@ -74,11 +74,11 @@ func __move_towards_destination() -> void:
 	var last_collision: KinematicCollision2D = null
 	for i: int in get_slide_collision_count():
 		last_collision = get_slide_collision(i)
-		var collider: Node2D = last_collision.get_collider()
-		if "display_name" in collider:
-			print("%s collided with %s" % [self.display_name, collider.display_name])
-		else:
-			print("%s collided with UNKNOWN" % self.display_name)
+		#var collider: Node2D = last_collision.get_collider()
+		#if "display_name" in collider:
+			#print("%s collided with %s" % [self.display_name, collider.display_name])
+		#else:
+			#print("%s collided with UNKNOWN" % self.display_name)
 	
 	# track stuck-age
 	if last_collision:
@@ -91,7 +91,14 @@ func __move_towards_destination() -> void:
 			print("frame %d: %.6f" % [__stuck_frames, dist_squared])
 			if __stuck_frames > MAX_STUCK_FRAMES:
 				print("STUCK!!!!!!")
-				__stop_movement()
+				if __movement_coords.size() > 0:
+					print("advancing to next destination; resetting stuck frames")
+					__stuck_frames = 0
+					__movement_destination = __movement_coords.pop_back()
+				else:
+					print("stopping movement because stuck")
+					__stop_movement()
+					
 		elif dist_squared > 1:
 			__stuck_frames = 0
 	
@@ -108,6 +115,10 @@ func current_facing() -> Statics.FACING:
 		return Statics.FACING.LEFT
 	else:
 		return Statics.FACING.RIGHT	
+
+
+func switch_facing() -> void:
+	%ActorSprite.scale.x = -%ActorSprite.scale.x
 
 
 func attack_emission_location() -> Vector2:
