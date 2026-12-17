@@ -55,5 +55,5 @@ display_name = "Act2"
 position = Vector2(-139, 184)
 
 [node name="Mob2" parent="WorldNavigation" unique_id=1320896995 instance=ExtResource("8_7tpiq")]
-position = Vector2(-69, 167)
+position = Vector2(10, 138)
 display_name = "MOB2"

@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://vqyv3wh7y3sn"]
 
 [ext_resource type="Script" uid="uid://cq4qhjalj6hgt" path="res://scenes/combat/subscenes/actor/actor.gd" id="1_6v7qs"]
-[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circle100.svg" id="3_jqjvy"]
-[ext_resource type="Texture2D" uid="uid://ctyd0no1pj0nx" path="res://assets/pngs/temp_64.png" id="3_p35yq"]
+[ext_resource type="Texture2D" uid="uid://bxprrsb7nyyl0" path="res://assets/pngs/robot_128/robot_128.png" id="2_x3l5t"]
+[ext_resource type="Texture2D" uid="uid://byt0issdh5xqg" path="res://assets/svgs/circle128.svg" id="3_jqjvy"]
 [ext_resource type="Texture2D" uid="uid://36vwahb1rvwu" path="res://assets/pngs/underdisk_3.png" id="3_x3l5t"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 24.0
+radius = 64.0
 
 [node name="Actor" type="CharacterBody2D" unique_id=265465293 groups=["player_actors"]]
 z_index = 10
@@ -23,8 +23,7 @@ unique_name_in_owner = true
 self_modulate = Color(0, 1, 0.6901961, 1)
 z_index = 10
 z_as_relative = false
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("3_p35yq")
+texture = ExtResource("2_x3l5t")
 
 [node name="EverythingThatNeedsFlippedGoHere" type="Node" parent="ActorSprite" unique_id=1100775441]
 
@@ -34,30 +33,28 @@ visible = false
 self_modulate = Color(0, 0, 0, 1)
 z_index = 9
 z_as_relative = false
-scale = Vector2(1.05, 1.05)
+scale = Vector2(0.95, 0.95)
 texture = ExtResource("3_jqjvy")
 
 [node name="Underdisk" type="Sprite2D" parent="ActorSprite" unique_id=1529388031]
 unique_name_in_owner = true
 z_index = 9
 z_as_relative = false
-scale = Vector2(0.78, 0.78)
 texture = ExtResource("3_x3l5t")
 
 [node name="ProjectileEmissionPoint" type="Marker2D" parent="ActorSprite" unique_id=1098321657]
 unique_name_in_owner = true
-position = Vector2(30, -12)
+position = Vector2(51, -27)
 
 [node name="HpLabel" type="Label" parent="." unique_id=1389890528]
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -20.0
-offset_top = 26.0
+offset_top = 70.0
 offset_right = 20.0
 offset_bottom = 11.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 10
 text = "XX"
 horizontal_alignment = 1
 
