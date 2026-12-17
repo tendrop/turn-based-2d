@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3ibloxqftuma"]
 
 [ext_resource type="Script" uid="uid://be231r06n1jmn" path="res://scenes/combat/subscenes/doodad_manager/doodads/projectiles/projectile/projectile.gd" id="1_au3ow"]
-[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circle100.svg" id="2_au3ow"]
+[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circles/circle100.svg" id="2_au3ow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
 radius = 32.0
@@ -14,6 +14,7 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("1_au3ow")
 
 [node name="BallSprite" type="Sprite2D" parent="." unique_id=1995966091]
+visible = false
 scale = Vector2(0.29, 0.29)
 texture = ExtResource("2_au3ow")
 

@@ -2,6 +2,14 @@
 | TODO 2D TURN BASED |
 -- Reclaimer 2828, from Deuteronomy 28:28 
 
+` https://graphite.art/ for svgs `
+` or https://yqnn.github.io/svg-path-editor/  https://editor.method.ac/ svgedit.netlify.app`
+
+` https://www.beepbox.co/ for music `
+
+
+
+
 Brush size: 2
 Hardness: 75%
 Spacing: 15%

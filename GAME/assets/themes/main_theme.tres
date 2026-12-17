@@ -1,13 +1,12 @@
 [gd_resource type="Theme" format=3 uid="uid://c1ub1c2nv27f7"]
 
 [ext_resource type="StyleBox" uid="uid://c75dpba4wxn02" path="res://assets/themes/main_theme_sub_themes/button_focused_interior_corners.tres" id="1_4fp8c"]
-[ext_resource type="Texture2D" uid="uid://c3sonsanuitiw" path="res://assets/svgs/circle16.svg" id="1_axncs"]
+[ext_resource type="Texture2D" uid="uid://c3sonsanuitiw" path="res://assets/svgs/circles/circle16.svg" id="1_axncs"]
 [ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="1_etupa"]
 [ext_resource type="StyleBox" uid="uid://7oas5taxmly6" path="res://assets/themes/main_theme_sub_themes/new_style_box_flat_grabbed.tres" id="3_0f6i3"]
-[ext_resource type="Texture2D" uid="uid://cxyqmkaq7bfdc" path="res://assets/svgs/circle16_indiglo.svg" id="3_y0ixg"]
+[ext_resource type="Texture2D" uid="uid://cxyqmkaq7bfdc" path="res://assets/svgs/circles/circle16_indiglo.svg" id="3_y0ixg"]
 [ext_resource type="StyleBox" uid="uid://bu1hhurv82p4r" path="res://assets/themes/main_theme_sub_themes/new_style_box_flat.tres" id="4_y0ixg"]
 [ext_resource type="StyleBox" uid="uid://cafjlvai0yry2" path="res://assets/themes/main_theme_sub_themes/Black_noBorder_StyleBoxFloat.tres" id="6_0f6i3"]
-[ext_resource type="FontFile" uid="uid://synjy6nt3tgu" path="res://assets/fonts/alexandria.ttf" id="7_0f6i3"]
 [ext_resource type="FontFile" uid="uid://t0sbffm3damq" path="res://assets/fonts/CourierPrime/CourierPrime-Regular.ttf" id="7_etupa"]
 [ext_resource type="FontFile" uid="uid://cwqlfka0xco8u" path="res://assets/fonts/CourierPrime/CourierPrime-BoldItalic.ttf" id="7_n0pxi"]
 [ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="7_nb43s"]
@@ -250,8 +249,8 @@ expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
 [resource]
-default_font = ExtResource("7_0f6i3")
-default_font_size = 12
+default_font = ExtResource("1_etupa")
+default_font_size = 20
 Button/colors/font_disabled_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0, 0, 0, 1)

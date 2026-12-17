@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bwo50ifn568la" path="res://scenes/combat/subscenes/mob/mob.gd" id="1_whxqe"]
 [ext_resource type="Texture2D" uid="uid://edykagswaw2d" path="res://assets/pngs/wilson_128/wilson_128.png" id="2_7k5mc"]
-[ext_resource type="Texture2D" uid="uid://buhx7ewh0uf4p" path="res://assets/svgs/underdisk_crosshair_overlay.svg" id="3_7k5mc"]
+[ext_resource type="Texture2D" uid="uid://buhx7ewh0uf4p" path="res://assets/svgs/underdisk_related/underdisk_crosshair_overlay.svg" id="3_7k5mc"]
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
-[ext_resource type="Texture2D" uid="uid://r4h3vwdvjcc8" path="res://assets/svgs/underdisk.svg" id="4_vxnun"]
+[ext_resource type="Texture2D" uid="uid://r4h3vwdvjcc8" path="res://assets/svgs/underdisk_related/underdisk.svg" id="4_vxnun"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
 radius = 75.0

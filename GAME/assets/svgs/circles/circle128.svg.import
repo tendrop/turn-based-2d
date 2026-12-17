@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buhx7ewh0uf4p"
-path="res://.godot/imported/underdisk_crosshair_overlay.svg-8add1304ed2656fc8e40b4d7f76f7e1f.ctex"
+uid="uid://byt0issdh5xqg"
+path="res://.godot/imported/circle128.svg-5402f14dc093d5b74c3572c660825856.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svgs/underdisk_crosshair_overlay.svg"
-dest_files=["res://.godot/imported/underdisk_crosshair_overlay.svg-8add1304ed2656fc8e40b4d7f76f7e1f.ctex"]
+source_file="res://assets/svgs/circles/circle128.svg"
+dest_files=["res://.godot/imported/circle128.svg-5402f14dc093d5b74c3572c660825856.ctex"]
 
 [params]
 
