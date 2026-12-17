@@ -60,6 +60,7 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
 12 - Explosions/Projectiles
+13 - floating combat text
 
 | Collision Layers|
 1 - Wall (currently being used for actor)
@@ -154,6 +155,8 @@ Style Box (for panels) resource
 	* bigger Fonts
 	* offset corner boxes?
 	* ScrollingLog -- transparent background
+	* convert pngs to svgs where possible
+		-- organize svgs folder
 ` end aesthetic `
 
 * "Switch Facing" free-action when actor is selected

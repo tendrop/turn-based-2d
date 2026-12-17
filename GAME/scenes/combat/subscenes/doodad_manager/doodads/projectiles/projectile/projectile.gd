@@ -7,7 +7,7 @@ signal on_finished(sources_group: Statics.GROUPS)
 enum PROJECTILE_TYPE { STRAIGHT, HOMING }
 var __current_projectile_type: PROJECTILE_TYPE
 
-const SPEED: float = 150.0
+const SPEED: float = 275.0
 
 var __damage: int
 var __direction: Vector2

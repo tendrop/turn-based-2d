@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://3ibloxqftuma"]
 
 [ext_resource type="Script" uid="uid://be231r06n1jmn" path="res://scenes/combat/subscenes/doodad_manager/doodads/projectiles/projectile/projectile.gd" id="1_au3ow"]
-[ext_resource type="Texture2D" uid="uid://mclcag10nvjk" path="res://assets/pngs/circle_32.png" id="2_o1g70"]
+[ext_resource type="Texture2D" uid="uid://b4j1dsrxnww2t" path="res://assets/svgs/circle100.svg" id="2_au3ow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 16.0
+radius = 32.0
 
 [node name="Projectile" type="Node2D" unique_id=884354703]
 self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
@@ -14,11 +14,11 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("1_au3ow")
 
 [node name="BallSprite" type="Sprite2D" parent="." unique_id=1995966091]
-visible = false
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_o1g70")
+scale = Vector2(0.29, 0.29)
+texture = ExtResource("2_au3ow")
 
 [node name="BallArea" type="Area2D" parent="BallSprite" unique_id=938011844]
+scale = Vector2(1.3793105, 1.3793105)
 collision_layer = 4
 collision_mask = 2
 monitoring = false
