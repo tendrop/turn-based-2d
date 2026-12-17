@@ -55,7 +55,7 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 | World Layers |
 
 7 - movement plotting line
-8 - hp label
+8 -
 9 - Underdisk
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
@@ -148,46 +148,13 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-~ on object selection cleared --> replace its use with null
-~ replace hover circle with simply changing transparency (WHITE_TRANSPARENT) of underdisk
-
-* should underdisks use gray instead of transparency
-
-~ similarly, activation circle is same. just have one circle period
-	~ remove doodads
-	~ remove unused art assets (move to gitroot folder for safekeeping)
-	
-~ mouse cursor turns to hand when over mob/actor that is selectable
-
-~ have a solid black disk appear below actorsprite during mvmt planning state (and aiming) to obscure line below it
-	~-- use an SVG, not a PNG!
-
 * UI banner for Action #1 of X (in place of CONTROL RESTORED)
-~ disk thicker on one side to indicate facing
-	~ underdisk done, need selection disk and activation disk
-		~-- activation disk is colored and has black background for line drawing
-
-~ when target is selected during aiming (red), and aiming is cancelled, selection circle should go back to white
-~ crosshairs not red until its actually selected, should be same transparent as disk until then
-
-* if LoS is blocked (but in range), lead line should go all the way to target,
-	-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
-* attack lines need transparancy so when they overlap both are visible
-	-- maybe get rid of attack lines? see freedom force. or make thinner
-
-~ tab when in "player aiming" should toggle between potential targets, and not actors
-~ hide keypad while attacking
-~ red selection circle can persist in world while mob moves
-~ when plotting movement, if have ! present and hit undo, the ! will persist
-~ actions X of 3 in banner before starting action ("Determine Action" is current)
-	~ on load, keygrid says "CURRENT KEYBOARD SETTING"
-
-~ double check if hitbox really needs "monitoring" enabled, and hurtbox needs "monitorable"
-~ bullet should be on upper layer, and be emitted from mouth of robot
+	-- use transparent text
 
 * remove PlayerExecutionPanel
 
-~ label below actor/mob that says Current HP
+* player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
+	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -199,21 +166,28 @@ Style Box (for panels) resource
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
 	* add "lights" (could just be a sprite, but would be nice to shimmer) underneath selected object, activated actor, target, etc
-	* can underdisk be svg instead of png?
 	
 	`player plotting movement`
 		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
 		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
 			* change exclamation point to circle
-
+	
+	`aiming`
+		* if LoS is blocked (but in range), lead line should go all the way to target,
+			-- but should be yellow (and thinner?) and have crash symbol (instead of X) at collision point
+		* attack lines need transparancy so when they overlap both are visible
+			-- maybe get rid of attack lines? see freedom force. or make thinner
+		* when in aim mode, switch cursor to crosshairs
+			-- note that it'll still need to switch to drag when right-clicked, and then back to crosshairs on release
+			-- and mouse_exit will try to turn it back into arrow
+			* so maybe need a mouse-cursor handler as its own Node/Script in primary_combat scene
+		
+		
 `END SUGAR`
 
 `UI DESIGN`
 * letter doesn't need to be in keygrid, can just appear in hover tooltip
 	* makes room for an icon
-
-* when in aim mode, switch cursor to crosshairs
-	-- note that it'll still need to switch to drag when right-clicked, and then back to crosshairs on release
 
 * draw out keymaps for each phase for point of reference
 ~ obstacles collisionShape and obstacle2d should not have any cutins
@@ -223,7 +197,7 @@ Style Box (for panels) resource
 	* center on activated actor upon activation
 
 
-* lock when base-to-base with something
+* lock when base-to-base with something ?? we still doing this ?
 	* show actor lock icon in player panel
 
 * when actor activated, show icon (faded crosshairs) for mobs in range

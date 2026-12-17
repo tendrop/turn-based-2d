@@ -59,7 +59,7 @@ func _ready() -> void:
 	%Movement.setup(self, $MobNavAgent, max_movement_units)
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
-	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
 	#$MobNavAgent.velocity_computed.connect(_on_velocity_computed)
 	#SignalManager.on_world_rebake_complete.connect(_world_ready_for_movement)
@@ -92,11 +92,11 @@ func toggle_is_targetable(can_target: bool) -> void:
 		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 	elif __is_hovered:
-		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 	else:
-		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]	
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]	
 
 
 func is_targetable() -> bool:
@@ -124,18 +124,18 @@ func _on_object_selected(n: Node2D) -> void:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		elif __is_hovered:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 		else:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 	else:
 		if n == self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 		elif __is_hovered:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 		else:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 
 ###########################################################
 
@@ -143,8 +143,8 @@ func _on_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		__is_hovered = true
 		if GameStateManager.selected_object != self:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
 
@@ -153,8 +153,8 @@ func _on_mouse_exited() -> void:
 		__is_hovered = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		if GameStateManager.selected_object != self:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

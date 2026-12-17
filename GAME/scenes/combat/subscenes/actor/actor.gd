@@ -39,7 +39,7 @@ var __is_hovered: bool = false
 func _ready() -> void:
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
-	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
@@ -137,7 +137,7 @@ func remove_activation_circle() -> void:
 	if GameStateManager.selected_object == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 
 
 func __stop_movement() -> void:
@@ -165,9 +165,9 @@ func _on_object_selected(n: Node2D) -> void:
 	if n == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	elif __is_hovered:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 
 
 ##########################################
@@ -185,7 +185,7 @@ func _on_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = true
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_75]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
 			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 		elif GameStateManager.activated_actor != self and GameStateManager.selected_object == self:
 			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
@@ -196,5 +196,5 @@ func _on_mouse_exited() -> void:
 		__is_hovered = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE_TRANSPARENT_50]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 			
