@@ -204,10 +204,18 @@ Style Box (for panels) resource
 
 
 | Future Branch |
+* put at correct resolution, check actor/mob size. make sure can get level of detail i need.
+	-- 1920 x 1080
+		-- 128px actors/mobs with 1.0
+		-- max zoom = 1 // min zoom  = 0.75
+		-- window stretch to "expand"
+		-- unit size will now be 128
+	-- debug in exclusive full-screen, can make script window and output/debugger floating to put in compainion window
+		
+
 * do we need a "turn around"/"about face" task?
 	* should we only allow forward movement, and require an about face to change directions?
 
-* put at correct resolution, check actor/mob size. make sure can get level of detail i need.
 
 * cursors
 	* busy or wait when enemy turn running (fully hidden is better?)
