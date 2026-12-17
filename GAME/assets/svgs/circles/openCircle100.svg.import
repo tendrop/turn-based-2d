@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctyd0no1pj0nx"
-path="res://.godot/imported/temp_64.png-7086c0c1dfbbe19fbe311ed46d73d927.ctex"
+uid="uid://cax6h3jf21p1g"
+path="res://.godot/imported/openCircle100.svg-f0282d13695c9b5e84138842f04b622c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/temp_64.png"
-dest_files=["res://.godot/imported/temp_64.png-7086c0c1dfbbe19fbe311ed46d73d927.ctex"]
+source_file="res://assets/svgs/circles/openCircle100.svg"
+dest_files=["res://.godot/imported/openCircle100.svg-f0282d13695c9b5e84138842f04b622c.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

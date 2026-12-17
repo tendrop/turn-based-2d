@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpmn1tj82vhle"]
 
 [ext_resource type="Script" uid="uid://4mpdc6b3ahie" path="res://scenes/combat/subscenes/movement_plotter/movement_plotter.gd" id="1_otmdd"]
-[ext_resource type="Texture2D" uid="uid://clfsbu88lhtpd" path="res://assets/pngs/exclamation_point.png" id="2_x2h10"]
+[ext_resource type="Texture2D" uid="uid://dedrhgb2jmn4m" path="res://assets/svgs/movement_plotting/collision_warning.svg" id="2_x2h10"]
 
 [node name="MovementPlotter" type="Node2D" unique_id=1240884466]
 z_index = 7

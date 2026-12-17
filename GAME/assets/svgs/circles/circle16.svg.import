@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://36vwahb1rvwu"
-path="res://.godot/imported/underdisk_3.png-546c5ab107077336c20f9a887383e82e.ctex"
+uid="uid://c3sonsanuitiw"
+path="res://.godot/imported/circle16.svg-ec465e5e85d5ec4b63753959ead41040.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/underdisk_3.png"
-dest_files=["res://.godot/imported/underdisk_3.png-546c5ab107077336c20f9a887383e82e.ctex"]
+source_file="res://assets/svgs/circles/circle16.svg"
+dest_files=["res://.godot/imported/circle16.svg-ec465e5e85d5ec4b63753959ead41040.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

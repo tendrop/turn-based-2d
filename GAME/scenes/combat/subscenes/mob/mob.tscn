@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://jlekxyyaxb5"]
 
 [ext_resource type="Script" uid="uid://bwo50ifn568la" path="res://scenes/combat/subscenes/mob/mob.gd" id="1_whxqe"]
-[ext_resource type="Texture2D" uid="uid://dd2fsuwnfc7g7" path="res://assets/pngs/temp_mob.png" id="2_ahpot"]
-[ext_resource type="Texture2D" uid="uid://36vwahb1rvwu" path="res://assets/pngs/underdisk_3.png" id="3_7k5mc"]
-[ext_resource type="Texture2D" uid="uid://2vvwct4kyycr" path="res://assets/pngs/target_crosshairs.png" id="4_7k5mc"]
+[ext_resource type="Texture2D" uid="uid://edykagswaw2d" path="res://assets/pngs/wilson_128/wilson_128.png" id="2_7k5mc"]
+[ext_resource type="Texture2D" uid="uid://buhx7ewh0uf4p" path="res://assets/svgs/underdisk_related/underdisk_crosshair_overlay.svg" id="3_7k5mc"]
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
+[ext_resource type="Texture2D" uid="uid://r4h3vwdvjcc8" path="res://assets/svgs/underdisk_related/underdisk.svg" id="4_vxnun"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 24.0
+radius = 75.0
 
 [node name="Mob" type="CharacterBody2D" unique_id=81382257 groups=["enemy_mobs"]]
 input_pickable = true
 motion_mode = 1
+safe_margin = 0.1
 script = ExtResource("1_whxqe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=103794573]
@@ -20,19 +21,17 @@ shape = SubResource("CircleShape2D_bm35l")
 [node name="MobSprite" type="Sprite2D" parent="." unique_id=1064774876]
 unique_name_in_owner = true
 self_modulate = Color(0.99607843, 0.38039216, 0, 1)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_ahpot")
+texture = ExtResource("2_7k5mc")
 
 [node name="TargettingCrosshairs" type="Sprite2D" parent="MobSprite" unique_id=837333873]
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
-texture = ExtResource("4_7k5mc")
+texture = ExtResource("3_7k5mc")
 
 [node name="Underdisk" type="Sprite2D" parent="MobSprite" unique_id=2126138218]
 unique_name_in_owner = true
-scale = Vector2(0.78, 0.78)
-texture = ExtResource("3_7k5mc")
+texture = ExtResource("4_vxnun")
 
 [node name="MobNavAgent" type="NavigationAgent2D" parent="." unique_id=123187590]
 path_desired_distance = 10.0
@@ -40,7 +39,7 @@ radius = 23.0
 debug_enabled = true
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1970513275]
-vertices = PackedVector2Array(0, -23, 17, -15, 23, 0, 17, 16, 0, 23, -17, 15, -23, 0, -15, -17)
+vertices = PackedVector2Array(0, -85, 60, -60, 85, 1, 60, 60, 0, 85, -60, 60, -85, 0, -60, -60)
 
 [node name="Movement" type="Node" parent="." unique_id=173990390]
 unique_name_in_owner = true
@@ -52,7 +51,7 @@ collision_mask = 0
 monitoring = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HitBox" unique_id=632719204]
-polygon = PackedVector2Array(-6, -13, 1, -5, 10, -8, 14, -7, 10, -2, 9, 2, 12, 6, 10, 9, 6, 12, 9, 14, 9, 15, 1, 15, -2, 10, -6, 14, -14, 13, -13, 11, -6, 12, -5, 8, -6, 6, -11, 6, -13, 3, -12, -2, -9, -7)
+polygon = PackedVector2Array(24, -40, 27, -27, 35, -30, 45, -28, 50, -14, 53, 1, 53, 11, 47, 28, 38, 36, 33, 43, 21, 44, 18, 37, 4, 34, 2, 43, -12, 42, -16, 34, -38, 30, -46, 18, -55, 10, -54, -8, -49, -17, -50, -26, -44, -30, -28, -23, -26, -40, -18, -36, -10, -25, 12, -25)
 
 [node name="HpLabel" type="Label" parent="." unique_id=2029587162]
 z_index = 11
@@ -61,11 +60,11 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -20.0
-offset_top = 26.0
+offset_top = 80.0
 offset_right = 20.0
-offset_bottom = 11.0
+offset_bottom = 95.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 16
 text = "XX"
 horizontal_alignment = 1
 

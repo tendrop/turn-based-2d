@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cax6h3jf21p1g"
-path="res://.godot/imported/openCircle100.svg-208f2c3494c92e38c40a496e03f55890.ctex"
+uid="uid://cxyqmkaq7bfdc"
+path="res://.godot/imported/circle16_indiglo.svg-a249a9f351fcec18b80e4dda909eedfc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svgs/openCircle100.svg"
-dest_files=["res://.godot/imported/openCircle100.svg-208f2c3494c92e38c40a496e03f55890.ctex"]
+source_file="res://assets/svgs/circles/circle16_indiglo.svg"
+dest_files=["res://.godot/imported/circle16_indiglo.svg-a249a9f351fcec18b80e4dda909eedfc.ctex"]
 
 [params]
 

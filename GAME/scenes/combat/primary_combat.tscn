@@ -14,10 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://cvdxkkex1mrj3" path="res://scenes/combat/subscenes/obstacle/obstacle.tscn" id="9_8vbkd"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_bm35l"]
-vertices = PackedVector2Array(-563.0469, -314, 557, -314, 89.53906, -73.96094, 24.476563, -77.9375, 15.109375, -79.92969, -13.640625, -81.078125, -16.296875, -80.453125, -59.132813, -83.09375, 557, 305.97656, 84.49219, 78.84375, -564.9375, 305.0078, -57.867188, 89.28125)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(0, 4, 5), PackedInt32Array(0, 5, 6, 7), PackedInt32Array(2, 1, 8, 9), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(10, 0, 7, 11)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-580, -331, 574, -331, 574, 323, -582, 322)])
-agent_radius = 17.0
+vertices = PackedVector2Array(-1263.2109, -699.9531, 1271.7578, -697.03906, 108.14844, -90.85156, 26.9375, -95.82031, 17.351563, -97.85156, -15.3828125, -99.15625, -17.84375, -98.57031, -77.27344, -102.24219, 1262.2266, 704.9531, 101.9375, 89.203125, -1271.7813, 702.03906, -75.71094, 110.390625)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(0, 4, 5), PackedInt32Array(0, 5, 6, 7), PackedInt32Array(2, 1, 8, 9), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(11, 10, 0, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-1298, -735, 1307, -732, 1297, 740, -1307, 737)])
+agent_radius = 35.0
 
 [node name="PrimaryCombat" type="Node2D" unique_id=384078481]
 script = ExtResource("1_nf71s")
@@ -44,16 +44,16 @@ script = ExtResource("8_xb72r")
 position = Vector2(13, -1)
 
 [node name="Actor" parent="WorldNavigation" unique_id=440467227 instance=ExtResource("3_n426y")]
-position = Vector2(147, 6)
+position = Vector2(345, 58)
 display_name = "Onzer"
 
 [node name="Actor2" parent="WorldNavigation" unique_id=265465293 instance=ExtResource("3_n426y")]
-position = Vector2(360, 4)
+position = Vector2(674, -64)
 display_name = "Act2"
 
 [node name="Mob" parent="WorldNavigation" unique_id=81382257 instance=ExtResource("8_7tpiq")]
-position = Vector2(-139, 184)
+position = Vector2(-134, 290)
 
 [node name="Mob2" parent="WorldNavigation" unique_id=1320896995 instance=ExtResource("8_7tpiq")]
-position = Vector2(-69, 167)
+position = Vector2(593, 179)
 display_name = "MOB2"

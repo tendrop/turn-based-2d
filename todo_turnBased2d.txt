@@ -2,6 +2,14 @@
 | TODO 2D TURN BASED |
 -- Reclaimer 2828, from Deuteronomy 28:28 
 
+` https://graphite.art/ for svgs `
+` or https://yqnn.github.io/svg-path-editor/  https://editor.method.ac/ svgedit.netlify.app`
+
+` https://www.beepbox.co/ for music `
+
+
+
+
 Brush size: 2
 Hardness: 75%
 Spacing: 15%
@@ -60,6 +68,7 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 10 - Actor
 11 - Icons ([!] collision icon; lock icon)
 12 - Explosions/Projectiles
+13 - floating combat text
 
 | Collision Layers|
 1 - Wall (currently being used for actor)
@@ -149,16 +158,24 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* UI banner for Action #1 of X (in place of CONTROL RESTORED)
-	-- use transparent text
-
-* remove PlayerExecutionPanel
-
 * player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
 	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
+	* if "stuck" have it move to next plotted point (if more exist) instead of just giving up
+
+
+* "Switch Facing" free-action when actor is selected
+	-- A key?
 
 * should recall last activated actor, and start with that actor selected, when entering idle
 	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
+
+
+* when activate actor is "canceled", it should go back to being selected
+
+
+* remove aiming lead lines
+	* whenever an actor is activated, you always see its potential targets.
+		* needs to update while moves, and when "switch facing" is toggled
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -173,8 +190,8 @@ Style Box (for panels) resource
 	
 	`player plotting movement`
 		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
-		* when player movement is beyond max, show dot where max would be placed on line (in yellow/indiglo)
-			* change exclamation point to circle
+		* when player movement is beyond max, show plot-dot where max would be placed on line (in yellow/indiglo)
+			
 	
 	`aiming`
 		* if LoS is blocked (but in range), lead line should go all the way to target,
@@ -190,6 +207,8 @@ Style Box (for panels) resource
 	`UI DESIGN`
 		* letter doesn't need to be in keygrid, can just appear in hover tooltip
 			* makes room for an icon
+		* UI banner for Action #1 of X (in place of CONTROL RESTORED)
+			-- use transparent text
 `END SUGAR`
 
 
@@ -204,13 +223,7 @@ Style Box (for panels) resource
 
 
 | Future Branch |
-* put at correct resolution, check actor/mob size. make sure can get level of detail i need.
-	-- 1920 x 1080
-		-- 128px actors/mobs with 1.0
-		-- max zoom = 1 // min zoom  = 0.75
-		-- window stretch to "expand"
-		-- unit size will now be 128
-	-- debug in exclusive full-screen, can make script window and output/debugger floating to put in compainion window
+
 		
 
 * do we need a "turn around"/"about face" task?

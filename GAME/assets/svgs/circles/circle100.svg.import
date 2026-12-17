@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3sonsanuitiw"
-path="res://.godot/imported/circle16.svg-18a13ae3294135c996f09c65af652ff5.ctex"
+uid="uid://b4j1dsrxnww2t"
+path="res://.godot/imported/circle100.svg-dc6f9766ff964488be311086bac81930.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svgs/circle16.svg"
-dest_files=["res://.godot/imported/circle16.svg-18a13ae3294135c996f09c65af652ff5.ctex"]
+source_file="res://assets/svgs/circles/circle100.svg"
+dest_files=["res://.godot/imported/circle100.svg-dc6f9766ff964488be311086bac81930.ctex"]
 
 [params]
 

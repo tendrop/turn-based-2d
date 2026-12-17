@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxyqmkaq7bfdc"
-path="res://.godot/imported/circle16_indiglo.svg-62be5234aa0851ba8810eb29581921af.ctex"
+uid="uid://dedrhgb2jmn4m"
+path="res://.godot/imported/collision_warning.svg-46a6cf97facfe4c234f1b9fcbbcd17cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/svgs/circle16_indiglo.svg"
-dest_files=["res://.godot/imported/circle16_indiglo.svg-62be5234aa0851ba8810eb29581921af.ctex"]
+source_file="res://assets/svgs/movement_plotting/collision_warning.svg"
+dest_files=["res://.godot/imported/collision_warning.svg-46a6cf97facfe4c234f1b9fcbbcd17cf.ctex"]
 
 [params]
 

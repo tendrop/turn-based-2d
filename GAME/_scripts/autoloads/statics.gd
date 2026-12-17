@@ -1,9 +1,9 @@
 class_name Statics
 
-const PIXELS_TO_UNITS_CONVERSION: float = 32
-const REACHED_DESTINATION_THRESHOLD: float = 1.0
-const MOVEMENT_SPEED: float = 100.0
-const UNIT_SCALE: float = 0.5
+const PIXELS_TO_UNITS_CONVERSION: float = 150.0
+const REACHED_DESTINATION_THRESHOLD: float = 5.0
+const MOVEMENT_SPEED: float = 200.0
+const UNIT_SCALE: float = 1.0
 
 enum FACING { LEFT, RIGHT }
 
@@ -91,4 +91,5 @@ static func mouse_actions_enabled() -> bool:
 			return false
 			
 static func has_reached_current_destination(my_global_pos: Vector2, destination_pos: Vector2) -> bool:
+	#print(my_global_pos.distance_to(destination_pos))
 	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://clfsbu88lhtpd"
-path="res://.godot/imported/exclamation_point.png-e989e785516690468a35f4aa88d33371.ctex"
+uid="uid://bxprrsb7nyyl0"
+path="res://.godot/imported/robot_128.png-44ac5e51c963fb5fb6f6043fc56a217d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/exclamation_point.png"
-dest_files=["res://.godot/imported/exclamation_point.png-e989e785516690468a35f4aa88d33371.ctex"]
+source_file="res://assets/pngs/robot_128/robot_128.png"
+dest_files=["res://.godot/imported/robot_128.png-44ac5e51c963fb5fb6f6043fc56a217d.ctex"]
 
 [params]
 

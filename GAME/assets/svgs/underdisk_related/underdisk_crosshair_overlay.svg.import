@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mclcag10nvjk"
-path="res://.godot/imported/circle_32.png-005f1df8af10a5241ddc94dc65c96f3f.ctex"
+uid="uid://buhx7ewh0uf4p"
+path="res://.godot/imported/underdisk_crosshair_overlay.svg-d7ccff289bb1f88034053efdc4cf10ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/circle_32.png"
-dest_files=["res://.godot/imported/circle_32.png-005f1df8af10a5241ddc94dc65c96f3f.ctex"]
+source_file="res://assets/svgs/underdisk_related/underdisk_crosshair_overlay.svg"
+dest_files=["res://.godot/imported/underdisk_crosshair_overlay.svg-d7ccff289bb1f88034053efdc4cf10ae.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
