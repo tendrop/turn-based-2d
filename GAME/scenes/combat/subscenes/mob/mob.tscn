@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwo50ifn568la" path="res://scenes/combat/subscenes/mob/mob.gd" id="1_whxqe"]
 [ext_resource type="Texture2D" uid="uid://edykagswaw2d" path="res://assets/pngs/wilson_128/wilson_128.png" id="2_7k5mc"]
-[ext_resource type="Texture2D" uid="uid://2vvwct4kyycr" path="res://assets/pngs/target_crosshairs.png" id="4_7k5mc"]
+[ext_resource type="Texture2D" uid="uid://buhx7ewh0uf4p" path="res://assets/svgs/underdisk_crosshair_overlay.svg" id="3_7k5mc"]
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
 [ext_resource type="Texture2D" uid="uid://r4h3vwdvjcc8" path="res://assets/svgs/underdisk.svg" id="4_vxnun"]
 
@@ -27,7 +27,7 @@ texture = ExtResource("2_7k5mc")
 unique_name_in_owner = true
 visible = false
 self_modulate = Color(0.8627451, 0.14901961, 0.49803922, 1)
-texture = ExtResource("4_7k5mc")
+texture = ExtResource("3_7k5mc")
 
 [node name="Underdisk" type="Sprite2D" parent="MobSprite" unique_id=2126138218]
 unique_name_in_owner = true
