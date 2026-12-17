@@ -39,7 +39,7 @@ bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 border_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
 
 [node name="KeyboardMapButton" type="Button" unique_id=1803774164]
-custom_minimum_size = Vector2(70, 50)
+custom_minimum_size = Vector2(115, 75)
 offset_right = 65.0
 offset_bottom = 45.0
 size_flags_vertical = 3
@@ -68,6 +68,7 @@ modulate = Color(0.5019608, 0.5019608, 0.5019608, 1)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_font_sizes/font_size = 14
 text = "k"
 
 [node name="CurrentAction" type="Label" parent="MarginContainer" unique_id=10224551]
@@ -77,6 +78,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/line_spacing = -1
 theme_override_fonts/font = ExtResource("2_h6x5n")
+theme_override_font_sizes/font_size = 18
 text = "Action
 Here"
 horizontal_alignment = 1

@@ -153,10 +153,13 @@ Style Box (for panels) resource
 	* sprites are too big, need a little more room inside circle
 	* bigger Fonts
 	* offset corner boxes?
+	* ScrollingLog -- transparent background
 ` end aesthetic `
 
 * "Switch Facing" free-action when actor is selected
 	-- A key?
+
+* remove unused assets
 
 !! maybe underdisk should be 150, and unit-to-pixel size 150 -- YES !!
 

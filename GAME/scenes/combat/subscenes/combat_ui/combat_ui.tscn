@@ -10,9 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agp65"]
-bg_color = Color(0, 0, 0, 1)
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
 border_width_left = 1
 border_width_top = 1
+border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
 corner_detail = 1
@@ -38,7 +39,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_top = 13.0
+offset_top = 21.0
 offset_right = 32.0
 offset_bottom = 12.0
 grow_horizontal = 1
@@ -52,7 +53,7 @@ anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -170.0
-offset_top = 13.0
+offset_top = 21.0
 offset_bottom = 40.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_agp65")
@@ -81,15 +82,15 @@ text = "This is size Mono 12"
 
 [node name="ScrollingLog" parent="MainUi" unique_id=1600343915 instance=ExtResource("2_vb2sj")]
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = -1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -360.0
 offset_top = -120.0
-offset_right = 0.0
-offset_bottom = 0.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -103,7 +104,7 @@ anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -120.5
 offset_right = 120.5
-offset_bottom = 0.0
+offset_bottom = -50.0
 grow_horizontal = 2
 grow_vertical = 0
 offset_transform_enabled = true
@@ -112,15 +113,15 @@ offset_transform_enabled = true
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -126.5
+offset_top = 100.0
 offset_right = 126.5
 offset_bottom = 33.0
 grow_horizontal = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 50)
 theme_override_fonts/font = ExtResource("7_agp65")
 theme_override_font_sizes/font_size = 48
 text = "OPPOSITION RESPONSE"
@@ -132,12 +133,13 @@ one_shot = true
 
 [node name="KeyboardMap" parent="MainUi" unique_id=73729806 instance=ExtResource("8_oy1u4")]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = -1
 anchor_top = 1.0
 anchor_bottom = 1.0
+offset_left = 10.0
 offset_top = -164.0
 offset_right = 263.0
-offset_bottom = 0.0
+offset_bottom = -10.0
 grow_vertical = 0
 
 [connection signal="timeout" from="MainUi/TurnBanner/TurnBannerTimer" to="." method="_on_turn_banner_timer_timeout"]
