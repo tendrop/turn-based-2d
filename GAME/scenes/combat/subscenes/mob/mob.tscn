@@ -2,16 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bwo50ifn568la" path="res://scenes/combat/subscenes/mob/mob.gd" id="1_whxqe"]
 [ext_resource type="Texture2D" uid="uid://edykagswaw2d" path="res://assets/pngs/wilson_128/wilson_128.png" id="2_7k5mc"]
-[ext_resource type="Texture2D" uid="uid://36vwahb1rvwu" path="res://assets/pngs/underdisk_3.png" id="3_7k5mc"]
 [ext_resource type="Texture2D" uid="uid://2vvwct4kyycr" path="res://assets/pngs/target_crosshairs.png" id="4_7k5mc"]
 [ext_resource type="Script" uid="uid://cajfypcut6c2u" path="res://scenes/combat/subscenes/mob/mob_movement.gd" id="4_kc4n0"]
+[ext_resource type="Texture2D" uid="uid://r4h3vwdvjcc8" path="res://assets/svgs/underdisk.svg" id="4_vxnun"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
-radius = 64.0
+radius = 75.0
 
 [node name="Mob" type="CharacterBody2D" unique_id=81382257 groups=["enemy_mobs"]]
 input_pickable = true
 motion_mode = 1
+safe_margin = 0.1
 script = ExtResource("1_whxqe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=103794573]
@@ -30,7 +31,7 @@ texture = ExtResource("4_7k5mc")
 
 [node name="Underdisk" type="Sprite2D" parent="MobSprite" unique_id=2126138218]
 unique_name_in_owner = true
-texture = ExtResource("3_7k5mc")
+texture = ExtResource("4_vxnun")
 
 [node name="MobNavAgent" type="NavigationAgent2D" parent="." unique_id=123187590]
 path_desired_distance = 10.0
@@ -38,7 +39,7 @@ radius = 23.0
 debug_enabled = true
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=1970513275]
-vertices = PackedVector2Array(0, -65, 45, -46, 65, 0, 50, 42, 0, 65, -46, 46, -65, 0, -46, -46)
+vertices = PackedVector2Array(0, -85, 60, -60, 85, 1, 60, 60, 0, 85, -60, 60, -85, 0, -60, -60)
 
 [node name="Movement" type="Node" parent="." unique_id=173990390]
 unique_name_in_owner = true
@@ -59,10 +60,11 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -20.0
-offset_top = 70.0
+offset_top = 80.0
 offset_right = 20.0
-offset_bottom = 11.0
+offset_bottom = 95.0
 grow_horizontal = 2
+theme_override_font_sizes/font_size = 16
 text = "XX"
 horizontal_alignment = 1
 

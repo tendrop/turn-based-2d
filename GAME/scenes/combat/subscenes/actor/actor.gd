@@ -23,8 +23,8 @@ var current_health: int:
 		else:
 			$HpLabel.text = "%d" % ___current_health
 
-var max_movement_distance: float = 8.0
-var max_attack_range: float = 8.0
+var max_movement_distance: float = 5.0
+var max_attack_range: float = 5.0
 
 var __movement_coords: Array[Vector2] = []
 var __movement_destination: Vector2 = Vector2.INF

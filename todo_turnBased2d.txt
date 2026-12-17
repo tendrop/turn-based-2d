@@ -155,13 +155,15 @@ Style Box (for panels) resource
 	* offset corner boxes?
 ` end aesthetic `
 
+!! maybe underdisk should be 150, and unit-to-pixel size 150 -- YES !!
+
 * shooting distance not working -- nothing is targetable
 
 ~ spazes out when reaches end of movement after turning movement speed up
 
-* enemy doesn't roll along edge of partner, gets stuck
+~ enemy doesn't roll along edge of partner, gets stuck
 
-* put at correct resolution, check actor/mob size. make sure can get level of detail i need.
+~ put at correct resolution, check actor/mob size. make sure can get level of detail i need.
 	-- 1920 x 1080
 		-- 128px actors/mobs with 1.0
 		-- max zoom = 1 // min zoom  = 0.75

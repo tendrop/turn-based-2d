@@ -5,10 +5,10 @@ class_name CombatCamera
 var __is_panning : bool = false
 
 # for zooming
-@export var MIN_ZOOM: float = 0.75
+@export var MIN_ZOOM: float = 0.5
 @export var MAX_ZOOM: float = 1.00
-@export var ZOOM_STEP: float = 0.05
-@export var ZOOM_SPEED: float = 5.0
+@export var ZOOM_STEP: float = 0.2
+@export var ZOOM_SPEED: float = 30.0
 var __target_zoom: Vector2 = Vector2.ONE
 
 var __following: Node2D = null

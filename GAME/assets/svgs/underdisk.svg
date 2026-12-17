@@ -1,0 +1,8 @@
+<svg viewBox="-3 -3 106 106" width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outer half-ring (right side only) -->
+  <path d="M 50 0 A 50 50 0 0 1 50 100"
+        fill="none" stroke="white" stroke-width="4" />
+  <!-- Inner full ring -->
+  <circle cx="50" cy="50" r="48"
+          fill="none" stroke="white" stroke-width="3" />
+</svg>
