@@ -158,39 +158,18 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-~ player can plot movement that results in getting stuck on another disk (ie, try to move tightly around)
-~	-- can expand the region where it says "close enough" and continues on its path to next point instead of trying to get to current destination point
-	~ if "stuck" have it move to next plotted point (if more exist) instead of just giving up
-
-
-~ "Switch Facing" free-action when actor is selected
-~	-- A key?
-
-
-~ should recall last activated actor, and start with that actor selected, when entering idle
-~	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
-
-
-~ when activate actor is "canceled", it should go back to being selected
-
-
-~ remove aiming lead lines
-	~ whenever an actor is activated, you always see its potential targets. Both range and LineOfSite
-		~ needs to update while moves, and when "switch facing" is toggled
-	~ remove targets while moving, then readd at end of moving
-	
-	* clear unused code from PlayerAiming
-
-~ switch facing button becomes deactivated when cancelling out of move/action
-
-* if in activated with mob selected, then hit attack, don't unselect the mob
+* clear unused code from PlayerAiming
 
 * when plotting movement, switch plot marker facing based on direction will face
 
-~ black border around hp
-
-* activated actor, selected mob (that is not targetable) --> selected gets cleared; it should stay
-	* hit undo, stays red
+* align with RTS
+	* remove double click to activate actor (and keygrid button). one click is enough to put in activate state.
+		-- q still return to idle
+		-- actor is both selected and activated upon entering activation. clicking a mob will deactivate it, and make mob selected.
+	* change cursor when in aiming mode to crosshairs (and moving) within GameStateManager
+	
+* obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
+	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
