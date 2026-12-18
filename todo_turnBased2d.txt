@@ -158,32 +158,36 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* does tab still WORK
-	* toggle ACTORS
-	* toggle targets during aiming
+~ does tab still WORK
+	~ toggle ACTORS
+	~ toggle targets during aiming
 
-* remove F "activate actor"
+~ remove F "activate actor"
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
+	* double check not allowing tab to switch actors when in task #2
 
 * change "on" to "do" when its not a response
 
-* GameStateManager should be the only thing emitting on_object_selected, and only when selected_object is changed
-fa
-* clear unused code from PlayerAiming
+~ GameStateManager should be the only thing emitting on_object_selected, and only when selected_object is changed
+
+~ clear unused code from PlayerAiming
 
 * when plotting movement, switch plot marker facing based on direction will face
 
-* align with RTS
-	* remove double click to activate actor (and keygrid button). one click is enough to put in activate state.
+~ align with RTS
+	! remove double click to activate actor (and keygrid button). one click is enough to put in activate state.
 		-- q still return to idle
 		-- actor is both selected and activated upon entering activation. clicking a mob will deactivate it, and make mob selected.
-	* change cursor when in aiming mode to crosshairs (and moving) within GameStateManager
-	
+
+			
+* doublecheck change cursor when in aiming mode to crosshairs (and moving) within GameStateManager
+	-- use statics handle_mouse_cursor()
+
+
 * obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
 	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
 
-* when hovering actor/mob, show name pop-up at cursor
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor
@@ -191,6 +195,8 @@ fa
 
 
 `SUGAR`
+	* when user wants it to go through narrow gap, it can "go around" gap instead of through. print message here "actor unable to follow plotted course and has gone rogue. please report this to your supervisor"
+	* when hovering actor/mob, show name pop-up at cursor
 	* large explosion should be broken line segments exploding out
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
