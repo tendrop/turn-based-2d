@@ -117,7 +117,7 @@ func _on_refresh_potential_targets(a: Actor) -> void:
 	else:
 		for m: Mob in __valid_targets:
 			m.toggle_is_targetable(false)
-
+		SignalManager.on_potential_targets_refesh_finished.emit()
 
 #func __initialize_aiming_mode() -> void:
 	#if not GameStateManager.activated_actor:
@@ -167,6 +167,8 @@ func __reset_valid_targets(actor_override: Actor) -> void:
 				n.toggle_is_targetable(true)
 			else:
 				n.toggle_is_targetable(false)
+	
+	SignalManager.on_potential_targets_refesh_finished.emit()
 
 
 func ___player_is_facing_mob(actor_pos: Vector2, actor_facing: Statics.FACING, mob_pos: Vector2) -> bool:

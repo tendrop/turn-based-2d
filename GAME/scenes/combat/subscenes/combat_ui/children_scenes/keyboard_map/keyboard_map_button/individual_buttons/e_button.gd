@@ -4,6 +4,7 @@ class_name E_KeyboardMapButton
 func _ready() -> void:
 	super._ready()
 	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_potential_targets_refesh_finished.connect(_on_potential_targets_refresh_finished)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -14,7 +15,10 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
 			await get_tree().create_timer(0.2).timeout
 			%CurrentAction.text = "Confirm\nAttack"
-			toggle_enabled(false)
+			toggle_enabled(
+				GameStateManager.selected_object is Mob
+				and GameStateManager.selected_object.is_targetable()
+			)
 		_:
 			%CurrentAction.text = ""
 			self.disabled = true
@@ -23,6 +27,14 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 func _on_object_selected(n: Node2D) -> void:
 	if n and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
 		toggle_enabled(true)
+
+
+func _on_potential_targets_refresh_finished() -> void:
+	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
+		toggle_enabled(
+			GameStateManager.selected_object is Mob
+			and GameStateManager.selected_object.is_targetable()
+		)
 
 
 func _on_pressed() -> void:

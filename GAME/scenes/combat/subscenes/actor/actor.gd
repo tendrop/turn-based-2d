@@ -39,7 +39,7 @@ var __is_hovered: bool = false
 func _ready() -> void:
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
-	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
@@ -151,7 +151,7 @@ func remove_activation_circle() -> void:
 	if GameStateManager.selected_object == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func __stop_movement() -> void:
@@ -180,9 +180,9 @@ func _on_object_selected(n: Node2D) -> void:
 	if n == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	elif __is_hovered:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 ##########################################
@@ -202,7 +202,7 @@ func _on_mouse_entered() -> void:
 		if GameStateManager.activated_actor != self:
 			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
 			if GameStateManager.selected_object != self:
-				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 
 
 func _on_mouse_exited() -> void:
@@ -210,5 +210,5 @@ func _on_mouse_exited() -> void:
 		__is_hovered = false
 		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 			

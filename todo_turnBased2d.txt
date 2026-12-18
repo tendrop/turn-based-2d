@@ -187,7 +187,10 @@ Style Box (for panels) resource
 
 * when plotting movement, switch plot marker facing based on direction will face
 
-* black border around hp
+~ black border around hp
+
+* activated actor, selected mob (that is not targetable) --> selected gets cleared; it should stay
+	* hit undo, stays red
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor

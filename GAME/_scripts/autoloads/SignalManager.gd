@@ -59,6 +59,9 @@ signal on_select_next_aiming_target()
 ## emitted by: Actor
 ## heard by: PlayerAiming 
 signal on_refresh_potential_targets(my_actor: Actor)
+## emitted by: PlayerAiming
+## heard by: e_button
+signal on_potential_targets_refesh_finished()
 
 
 ## emitted by: MovementPlotter
