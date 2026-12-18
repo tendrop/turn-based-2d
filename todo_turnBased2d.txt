@@ -158,6 +158,9 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* does tab still WORK
+	* toggle ACTORS
+	* toggle targets during aiming
 
 * remove F "activate actor"
 

@@ -62,10 +62,6 @@ func _physics_process(_delta: float) -> void:
 			__move_towards_destination()
 
 
-#func __has_reached_current_destination() -> bool:
-	##print("%0.1f" % self.global_position.distance_to(__movement_destination))
-	#return self.global_position.distance_to(__movement_destination) <= Statics.REACHED_DESTINATION_THRESHOLD
-
 func __move_towards_destination() -> void:
 	var direction: Vector2 = self.global_position.direction_to(__movement_destination)
 	self.velocity = direction * Statics.MOVEMENT_SPEED
@@ -74,11 +70,6 @@ func __move_towards_destination() -> void:
 	var last_collision: KinematicCollision2D = null
 	for i: int in get_slide_collision_count():
 		last_collision = get_slide_collision(i)
-		#var collider: Node2D = last_collision.get_collider()
-		#if "display_name" in collider:
-			#print("%s collided with %s" % [self.display_name, collider.display_name])
-		#else:
-			#print("%s collided with UNKNOWN" % self.display_name)
 	
 	# track stuck-age
 	if last_collision:
@@ -147,13 +138,6 @@ func do_attack(target: Mob) -> void:
 										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
 
 
-#func remove_activation_circle() -> void:
-	#if GameStateManager.selected_object == self:
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-	#else:
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
-
-
 func __stop_movement() -> void:
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -161,16 +145,10 @@ func __stop_movement() -> void:
 	GameStateManager.handle_player_actor_task_complete()
 
 
-#func activate_me() -> void:
-	#GameStateManager.try_activate_actor(self)
-	#if GameStateManager.activated_actor == self:
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
-		#%BlackBacking.visible = true
-
-
 func __die() -> void:
 	SignalManager.on_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
 	queue_free()
+
 
 ##################
 func _on_actor_activated(a: Actor) -> void:

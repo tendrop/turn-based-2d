@@ -96,18 +96,6 @@ func toggle_is_targetable(can_target: bool) -> void:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 	else:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]	
-		
-	#if can_target \
-	#and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING \
-	#and GameStateManager.selected_object == self:
-		#%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-	#elif __is_hovered:
-		#%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-	#else:
-		#%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
-		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]	
 
 
 func is_targetable() -> bool:
@@ -123,7 +111,7 @@ func __die() -> void:
 	SignalManager.on_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
 	SignalManager.on_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
 	if GameStateManager.selected_object == self:
-		SignalManager.on_object_selected.emit(null)
+		GameStateManager.try_select_object(null)
 	queue_free()
 
 #######################################

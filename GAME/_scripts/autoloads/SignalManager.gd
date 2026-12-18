@@ -50,11 +50,11 @@ signal on_print_message_to_log(msg: String, msg_type: Statics.MSG_TYPE)
 
 ## emitted by: KeyHandler
 ## heard by: PlayerActorsTable
-signal on_select_next_player_actor()
+signal do_select_next_player_actor()
 
 ## emitted by: KeyHandler
 ## heard by: PlayerAiming
-signal on_select_next_aiming_target()
+signal do_select_next_aiming_target()
 
 
 ## emitted by: Actor
