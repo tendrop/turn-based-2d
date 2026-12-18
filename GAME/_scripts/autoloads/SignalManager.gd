@@ -27,10 +27,6 @@ signal on_world_left_clicked()
 ## heard by MovementPlotter
 signal on_try_remove_movement_pivot_point()
 
-### emitted by r_button
-### heard by MovementPlotter
-#signal on_start_player_movement_pressed()
-
 
 ############## update CombatUI elements
 ## emitted by: gameStateManager
@@ -41,22 +37,10 @@ signal on_cycle_count_changed(cycle: int)
 ## heard by: CombatUi, KeyboardMap
 signal on_action_count_changed(current_action: int, max_action: int)
 
-## emitted by: GameStateManager
-## heard by: PlayerExecutionPanel
-#signal on_show_player_task_two(a: Actor)
-
 
 ## emitted by: GameStateManager
 ## heard by: CombatUi
 signal on_object_selected(n: Node2D)
-
-## emitted by: Q Button
-## heard by: 
-#signal on_object_selection_cleared()
-
-### emitted by: Actor
-### heard by: GameStateManager
-#signal on_actor_activated(a: Actor)
 
 
 ## emitted by: lots
@@ -70,6 +54,15 @@ signal on_select_next_player_actor()
 ## emitted by: KeyHandler
 ## heard by: PlayerAiming
 signal on_select_next_aiming_target()
+
+
+## emitted by: Actor
+## heard by: PlayerAiming 
+signal on_refresh_potential_targets(my_actor: Actor)
+## emitted by: PlayerAiming
+## heard by: e_button
+signal on_potential_targets_refesh_finished()
+
 
 ## emitted by: MovementPlotter
 ## heard by: PlayerMovementPanel

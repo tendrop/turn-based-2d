@@ -68,13 +68,15 @@ var current_game_state: GAME_STATE:
 			match new_state:
 				GAME_STATE.PLAYER_IDLE:
 					if activated_actor:
+						var a: Actor = activated_actor
 						activated_actor.remove_activation_circle()
 						activated_actor = null
+						SignalManager.on_object_selected.emit(a)
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 				
-				GAME_STATE.PLAYER_AIMING:
-					SignalManager.on_object_selected.emit(null)
+				#GAME_STATE.PLAYER_AIMING:
+					#SignalManager.on_object_selected.emit(null)
 				
 				GAME_STATE.ENEMY_TURN:
 					SignalManager.on_object_selected.emit(null)
@@ -126,7 +128,7 @@ func try_deactivate_actor() -> void:
 	and current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED \
 	and current_player_task_count != PLAYER_TASK_COUNT.SECOND:
 		# cant deactivate on second task
-		SignalManager.on_object_selected.emit(null)
+		SignalManager.on_object_selected.emit(activated_actor)
 		self.current_game_state = GAME_STATE.PLAYER_IDLE
 
 
@@ -135,6 +137,8 @@ func try_return_activated_actor_keymap() -> void:
 		GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
 		GAME_STATE.PLAYER_AIMING:
 			self.current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
+			# if target was selected, need to change back to white circle
+			SignalManager.on_object_selected.emit(selected_object)
 		_:
 			push_error("GameStateManager.try_return_activated_actor_keymap() found unknown GameState")
 

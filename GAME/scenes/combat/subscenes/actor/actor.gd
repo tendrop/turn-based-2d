@@ -32,14 +32,14 @@ var __knockback_direction: Vector2
 var __collider_global_pos: Vector2
 
 var __stuck_frames: int = 0
-const MAX_STUCK_FRAMES: int = 10
+const MAX_STUCK_FRAMES: int = 5
 
 var __is_hovered: bool = false
 
 func _ready() -> void:
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
-	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
@@ -74,11 +74,11 @@ func __move_towards_destination() -> void:
 	var last_collision: KinematicCollision2D = null
 	for i: int in get_slide_collision_count():
 		last_collision = get_slide_collision(i)
-		var collider: Node2D = last_collision.get_collider()
-		if "display_name" in collider:
-			print("%s collided with %s" % [self.display_name, collider.display_name])
-		else:
-			print("%s collided with UNKNOWN" % self.display_name)
+		#var collider: Node2D = last_collision.get_collider()
+		#if "display_name" in collider:
+			#print("%s collided with %s" % [self.display_name, collider.display_name])
+		#else:
+			#print("%s collided with UNKNOWN" % self.display_name)
 	
 	# track stuck-age
 	if last_collision:
@@ -91,7 +91,14 @@ func __move_towards_destination() -> void:
 			print("frame %d: %.6f" % [__stuck_frames, dist_squared])
 			if __stuck_frames > MAX_STUCK_FRAMES:
 				print("STUCK!!!!!!")
-				__stop_movement()
+				if __movement_coords.size() > 0:
+					print("advancing to next destination; resetting stuck frames")
+					__stuck_frames = 0
+					__movement_destination = __movement_coords.pop_back()
+				else:
+					print("stopping movement because stuck")
+					__stop_movement()
+					
 		elif dist_squared > 1:
 			__stuck_frames = 0
 	
@@ -110,6 +117,11 @@ func current_facing() -> Statics.FACING:
 		return Statics.FACING.RIGHT	
 
 
+func switch_facing() -> void:
+	%ActorSprite.scale.x = -%ActorSprite.scale.x
+	SignalManager.on_refresh_potential_targets.emit(self)
+
+
 func attack_emission_location() -> Vector2:
 	return %ProjectileEmissionPoint.global_position
 
@@ -120,6 +132,8 @@ func do_movement(coords: Array[Vector2]) -> void:
 	__collider_global_pos = Vector2.INF
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
+	# clear targets
+	SignalManager.on_refresh_potential_targets.emit(null)
 	# lock camera to me
 	SignalManager.on_move_camera.emit(self.global_position)
 	#SignalManager.on_start_camera_follow.emit(self)
@@ -137,12 +151,13 @@ func remove_activation_circle() -> void:
 	if GameStateManager.selected_object == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func __stop_movement() -> void:
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	SignalManager.on_refresh_potential_targets.emit(self)
 	GameStateManager.handle_player_actor_task_complete()
 
 
@@ -165,9 +180,9 @@ func _on_object_selected(n: Node2D) -> void:
 	if n == self:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	elif __is_hovered:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 ##########################################
@@ -187,7 +202,7 @@ func _on_mouse_entered() -> void:
 		if GameStateManager.activated_actor != self:
 			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
 			if GameStateManager.selected_object != self:
-				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 
 
 func _on_mouse_exited() -> void:
@@ -195,5 +210,5 @@ func _on_mouse_exited() -> void:
 		__is_hovered = false
 		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 			
