@@ -7,7 +7,7 @@
 
 ` https://www.beepbox.co/ for music `
 
-
+Ctrl-Shift-F search all
 
 
 Brush size: 2
@@ -158,11 +158,9 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-~ does tab still WORK
-	~ toggle ACTORS
-	~ toggle targets during aiming
+* does on_start_enemy turn need to exist? can it just be game_state changed?
+	* also on_end_enemy_turn
 
-~ remove F "activate actor"
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
 	* double check not allowing tab to switch actors when in task #2

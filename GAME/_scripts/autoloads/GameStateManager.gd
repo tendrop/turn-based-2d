@@ -125,7 +125,7 @@ func try_select_object(n: Node2D) -> void:
 	else:
 		print("selecting null")
 	
-	SignalManager.on_object_selectedo.emit(n)
+	SignalManager.on_object_selected.emit(n)
 	
 	if n is Actor:
 		if current_game_state == GAME_STATE.PLAYER_IDLE \
@@ -188,12 +188,12 @@ func try_return_activated_actor_keymap() -> void:
 
 
 func try_start_player_move() -> void:
-	SignalManager.on_query_can_move.emit()
+	SignalManager.do_query_can_move_check.emit()
 func _on_return_query_can_move(can_move: bool) -> void:
 	if can_move:
 		current_game_state = GAME_STATE.PLAYER_MOVING
 	else:
-		SignalManager.on_print_message_to_log.emit(
+		SignalManager.do_print_message_to_log.emit(
 			"Please add at least one destination point before initiating movement",
 			Statics.MSG_TYPE.ERROR
 		)
@@ -204,7 +204,7 @@ func try_start_player_attacking() -> void:
 		current_game_state = GAME_STATE.PLAYER_ATTACKING
 		activated_actor.do_attack(selected_object)
 	else:
-		SignalManager.on_print_message_to_log.emit("No target selected", Statics.MSG_TYPE.ERROR)
+		SignalManager.do_print_message_to_log.emit("No target selected", Statics.MSG_TYPE.ERROR)
 
 
 func start_player_task(task_type: Statics.PLAYER_TASK) -> void:

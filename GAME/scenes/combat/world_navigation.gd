@@ -3,7 +3,7 @@ extends NavigationRegion2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	SignalManager.on_rebake_world.connect(_rebake_world_navigation)
+	SignalManager.do_rebake_world.connect(_rebake_world_navigation)
 
 
 func _rebake_world_navigation(moving_mob: Mob) -> void:

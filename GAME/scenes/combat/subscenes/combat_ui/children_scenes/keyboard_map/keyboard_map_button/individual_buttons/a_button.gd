@@ -4,7 +4,7 @@ class_name A_KeyboardMapButton
 
 func _ready() -> void:
 	super._ready()
-	SignalManager.on_object_selectedo.connect(_on_object_selected)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 	%CurrentAction.text = "Switch\nFacing"
 	toggle_enabled(false)
 

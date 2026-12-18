@@ -124,9 +124,9 @@ func do_movement(coords: Array[Vector2]) -> void:
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
 	# clear targets
-	SignalManager.on_refresh_potential_targets.emit(null)
+	SignalManager.do_refresh_potential_targets.emit(null)
 	# lock camera to me
-	SignalManager.on_move_camera.emit(self.global_position)
+	SignalManager.do_move_camera.emit(self.global_position)
 	#SignalManager.on_start_camera_follow.emit(self)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	__current_actor_state = ACTOR_STATE.MOVING
@@ -134,19 +134,19 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Mob) -> void:
-	SignalManager.on_fire_projectile.emit(self, target, 
+	SignalManager.do_fire_projectile.emit(self, target, 
 										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
 
 
 func __stop_movement() -> void:
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	SignalManager.on_refresh_potential_targets.emit(self)
+	SignalManager.do_refresh_potential_targets.emit(self)
 	GameStateManager.handle_player_actor_task_complete()
 
 
 func __die() -> void:
-	SignalManager.on_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
+	SignalManager.do_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
 	queue_free()
 
 

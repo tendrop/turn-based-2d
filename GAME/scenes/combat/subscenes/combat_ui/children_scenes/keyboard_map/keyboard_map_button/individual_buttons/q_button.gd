@@ -4,7 +4,7 @@ class_name Q_KeyboardMapButton
 
 func _ready() -> void:
 	super._ready()
-	SignalManager.on_object_selectedo.connect(_on_object_selected)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -52,7 +52,7 @@ func _on_pressed() -> void:
 			# will try to remove movement point. if no movement points,
 			#  then listener will try to bring back activated-actor keypad
 			super._on_pressed()
-			SignalManager.on_try_remove_movement_pivot_point.emit()
+			SignalManager.do_try_remove_movement_pivot_point.emit()
 		
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
 			super._on_pressed()

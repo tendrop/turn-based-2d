@@ -96,8 +96,8 @@ func _on_area_entered(area: Area2D) -> void:
 	
 	if "current_health" in collider:
 		collider.current_health -= __damage
-		SignalManager.on_make_small_explosion.emit(self.global_position, self.my_color)
-		SignalManager.on_print_message_to_log.emit(
+		SignalManager.do_make_small_explosion.emit(self.global_position, self.my_color)
+		SignalManager.do_print_message_to_log.emit(
 			"%s hit %s for %.1f damage" % [
 				__source_node.display_name,
 				collider.display_name,

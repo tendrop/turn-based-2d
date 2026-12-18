@@ -8,7 +8,7 @@ func _ready() -> void:
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.do_select_next_aiming_target.connect(_on_select_next_aiming_target)
 	SignalManager.do_refresh_potential_targets.connect(_do_refresh_potential_targets)
-	SignalManager.on_object_selectedo.connect(_on_object_selected)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
 func _on_object_selected(n: Node2D) -> void:
@@ -30,7 +30,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			__reset_valid_targets(GameStateManager.activated_actor)
 			
 			if __valid_targets.size() == 0:
-				SignalManager.on_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
+				SignalManager.do_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
 				return
 
 

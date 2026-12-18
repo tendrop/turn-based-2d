@@ -19,7 +19,7 @@ var __player_actors: Dictionary[Actor, TreeItem] = {}
 
 
 func _ready():
-	SignalManager.on_object_selectedo.connect(_on_object_selected)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.do_select_next_player_actor.connect(_do_select_next_player_actor)
 	
 	for col_name: COLS in __columns.keys():
@@ -79,14 +79,14 @@ func _do_select_next_player_actor() -> void:
 		var actor: Actor = __player_actors.keys()[index]
 		__player_actors[actor].select(0)
 		GameStateManager.try_select_object(actor)
-		SignalManager.on_move_camera.emit(actor.global_position)
+		SignalManager.do_move_camera.emit(actor.global_position)
 		
 	else:
 		# select first entry if nothing is selected
 		var actor: Actor = __player_actors.keys()[0]
 		__player_actors[actor].select(0)
 		GameStateManager.try_select_object(actor)
-		SignalManager.on_move_camera.emit(actor.global_position)
+		SignalManager.do_move_camera.emit(actor.global_position)
 
 
 func _on_actor_health_changed(actor: Actor, current_health: int, _max_health: int) -> void:

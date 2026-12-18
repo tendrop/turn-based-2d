@@ -32,7 +32,7 @@ func prepare_movement(target: Node2D) -> void:
 	__target = target
 	__mvmt_agent.target_position = target.global_position
 	__waiting_for_rebake = true
-	SignalManager.on_rebake_world.emit(__mob)
+	SignalManager.do_rebake_world.emit(__mob)
 
 
 func _world_ready_for_movement() -> void:

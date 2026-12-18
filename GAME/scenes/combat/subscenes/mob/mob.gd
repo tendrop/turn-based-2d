@@ -24,18 +24,18 @@ var current_health: int:
 		
 		# floating combat text
 		if prev_health == ___current_health:
-			SignalManager.on_make_floating_combat_text.emit(
+			SignalManager.do_make_floating_combat_text.emit(
 				self.global_position,
 				"0", 
 				Statics.COLORS.YELLOW)
 		elif prev_health > ___current_health:
-			SignalManager.on_make_floating_combat_text.emit(
+			SignalManager.do_make_floating_combat_text.emit(
 				self.global_position,
 				"%d" % (___current_health - prev_health),
 				Statics.COLORS.RED
 			)
 		else:
-			SignalManager.on_make_floating_combat_text.emit(
+			SignalManager.do_make_floating_combat_text.emit(
 				self.global_position,
 				"+%d" % (___current_health - prev_health),
 				Statics.COLORS.WHITE
@@ -55,7 +55,7 @@ var __is_hovered: bool = false
 
 
 func _ready() -> void:
-	SignalManager.on_object_selectedo.connect(_on_object_selected)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 	%Movement.setup(self, $MobNavAgent, max_movement_distance)
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
@@ -108,8 +108,8 @@ func __task_finished() -> void:
 
 
 func __die() -> void:
-	SignalManager.on_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
-	SignalManager.on_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
+	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
+	SignalManager.do_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
 	if GameStateManager.selected_object == self:
 		GameStateManager.try_select_object(null)
 	queue_free()
@@ -163,5 +163,5 @@ func _on_mouse_exited() -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			SignalManager.on_print_message_to_log.emit("%s clicked" % display_name, Statics.MSG_TYPE.INFO)
+			SignalManager.do_print_message_to_log.emit("%s clicked" % display_name, Statics.MSG_TYPE.INFO)
 			GameStateManager.try_select_object(self)

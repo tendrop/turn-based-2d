@@ -6,11 +6,11 @@ const MAX_MESSAGES: int = 30
 
 
 func _ready() -> void:
-	SignalManager.on_print_message_to_log.connect(_on_print_message_to_log)
+	SignalManager.do_print_message_to_log.connect(_do_print_message_to_log)
 	%RichTextLabel.text = ">> Interdiction initiated. Happy hacking, Reclaimer 2828." + "\n"
 	
 
-func _on_print_message_to_log(new_msg: String, msg_type: Statics.MSG_TYPE) -> void:
+func _do_print_message_to_log(new_msg: String, msg_type: Statics.MSG_TYPE) -> void:
 	match msg_type:
 		Statics.MSG_TYPE.ERROR:
 			%RichTextLabel.push_color(Statics.ColorDict[Statics.COLORS.YELLOW])
