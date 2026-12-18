@@ -40,7 +40,7 @@ func _ready() -> void:
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
 	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_actor_activated.connect(_on_actor_activated)
 
 
 func _physics_process(_delta: float) -> void:
@@ -119,7 +119,7 @@ func current_facing() -> Statics.FACING:
 
 func switch_facing() -> void:
 	%ActorSprite.scale.x = -%ActorSprite.scale.x
-	SignalManager.on_refresh_potential_targets.emit(self)
+	SignalManager.do_refresh_potential_targets.emit(self)
 
 
 func attack_emission_location() -> Vector2:
@@ -147,11 +147,11 @@ func do_attack(target: Mob) -> void:
 										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
 
 
-func remove_activation_circle() -> void:
-	if GameStateManager.selected_object == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+#func remove_activation_circle() -> void:
+	#if GameStateManager.selected_object == self:
+		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+	#else:
+		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func __stop_movement() -> void:
@@ -161,11 +161,11 @@ func __stop_movement() -> void:
 	GameStateManager.handle_player_actor_task_complete()
 
 
-func activate_me() -> void:
-	GameStateManager.try_activate_actor(self)
-	if GameStateManager.activated_actor == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
-		%BlackBacking.visible = true
+#func activate_me() -> void:
+	#GameStateManager.try_activate_actor(self)
+	#if GameStateManager.activated_actor == self:
+		#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		#%BlackBacking.visible = true
 
 
 func __die() -> void:
@@ -173,16 +173,21 @@ func __die() -> void:
 	queue_free()
 
 ##################
-func _on_object_selected(n: Node2D) -> void:
+func _on_actor_activated(a: Actor) -> void:
 	# underdisk
-	if GameStateManager.activated_actor == self: return
-	%BlackBacking.visible = false
-	if n == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+	if a == self:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		%BlackBacking.visible = true
+		SignalManager.do_refresh_potential_targets.emit(self)
 	elif __is_hovered:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		%BlackBacking.visible = false
 	else:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+		%BlackBacking.visible = false
+	
+	if not is_instance_valid(a):
+		SignalManager.do_refresh_potential_targets.emit(null)
 
 
 ##########################################
@@ -190,10 +195,7 @@ func _on_object_selected(n: Node2D) -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			if GameStateManager.selected_object == self:
-				activate_me()
-			else:
-				SignalManager.on_object_selected.emit(self)
+			GameStateManager.try_select_object(self)
 
 
 func _on_mouse_entered() -> void:

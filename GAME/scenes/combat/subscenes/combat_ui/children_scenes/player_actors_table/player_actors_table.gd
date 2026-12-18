@@ -19,7 +19,7 @@ var __player_actors: Dictionary[Actor, TreeItem] = {}
 
 
 func _ready():
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 	SignalManager.on_select_next_player_actor.connect(_on_select_next_player_actor)
 	
 	for col_name: COLS in __columns.keys():

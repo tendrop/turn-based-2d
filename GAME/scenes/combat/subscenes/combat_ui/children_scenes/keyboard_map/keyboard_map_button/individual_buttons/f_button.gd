@@ -4,7 +4,7 @@ class_name F_KeyboardMapButton
 
 func _ready() -> void:
 	super._ready()
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:

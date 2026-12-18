@@ -9,8 +9,8 @@ var __valid_targets: Array[Mob] = []
 func _ready() -> void:
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_select_next_aiming_target.connect(_on_select_next_aiming_target)
-	SignalManager.on_refresh_potential_targets.connect(_on_refresh_potential_targets)
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.do_refresh_potential_targets.connect(_do_refresh_potential_targets)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 
 
 #func _draw() -> void:
@@ -111,7 +111,7 @@ func _on_select_next_aiming_target() -> void:
 		SignalManager.on_object_selected.emit(__valid_targets[selected_index])
 
 
-func _on_refresh_potential_targets(a: Actor) -> void:
+func _do_refresh_potential_targets(a: Actor) -> void:
 	if is_instance_valid(a):
 		__reset_valid_targets(a)
 	else:

@@ -4,7 +4,7 @@ class_name CombatUi
 var __current_selected: Node2D
 
 func _ready() -> void:
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 	SignalManager.on_start_enemy_turn.connect(_on_start_enemy_turn)
 	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
 

@@ -158,6 +158,15 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+
+* remove F "activate actor"
+
+* prohibited mouse cursor when in Task #2 and hovering another actor
+
+* change "on" to "do" when its not a response
+
+* GameStateManager should be the only thing emitting on_object_selected, and only when selected_object is changed
+fa
 * clear unused code from PlayerAiming
 
 * when plotting movement, switch plot marker facing based on direction will face
@@ -170,6 +179,8 @@ Style Box (for panels) resource
 	
 * obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
 	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
+
+* when hovering actor/mob, show name pop-up at cursor
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor

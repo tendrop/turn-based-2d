@@ -4,14 +4,14 @@ class_name Q_KeyboardMapButton
 
 func _ready() -> void:
 	super._ready()
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	match new_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
 			%CurrentAction.text = "Clear"
-			toggle_enabled(GameStateManager.selected_object is Actor)
+			toggle_enabled(is_instance_valid(GameStateManager.selected_object))
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
@@ -23,7 +23,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 				toggle_enabled(false)
 				%CurrentAction.text = ""
 			else:
-				%CurrentAction.text = "Cancel"
+				%CurrentAction.text = "Clear"
 				toggle_enabled(true)
 		_:
 			%CurrentAction.text = ""
@@ -43,10 +43,10 @@ func _on_pressed() -> void:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
 			super._on_pressed()
-			SignalManager.on_object_selected.emit(null)
+			GameStateManager.try_select_object(null)
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-			GameStateManager.try_deactivate_actor()
+			GameStateManager.deactivate_actor()
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
 			# will try to remove movement point. if no movement points,

@@ -3,7 +3,7 @@ class_name E_KeyboardMapButton
 
 func _ready() -> void:
 	super._ready()
-	SignalManager.on_object_selected.connect(_on_object_selected)
+	SignalManager.on_object_selectedo.connect(_on_object_selected)
 	SignalManager.on_potential_targets_refesh_finished.connect(_on_potential_targets_refresh_finished)
 
 

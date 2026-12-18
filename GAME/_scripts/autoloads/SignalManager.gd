@@ -40,8 +40,9 @@ signal on_action_count_changed(current_action: int, max_action: int)
 
 ## emitted by: GameStateManager
 ## heard by: CombatUi
-signal on_object_selected(n: Node2D)
-
+signal on_object_selectedo(n: Node2D)
+## emitted by: GameStateManager
+signal on_actor_activated(a: Actor)
 
 ## emitted by: lots
 ## heard by: ScrollingLog (in CombatUi)
@@ -58,7 +59,7 @@ signal on_select_next_aiming_target()
 
 ## emitted by: Actor
 ## heard by: PlayerAiming 
-signal on_refresh_potential_targets(my_actor: Actor)
+signal do_refresh_potential_targets(my_actor: Actor)
 ## emitted by: PlayerAiming
 ## heard by: e_button
 signal on_potential_targets_refesh_finished()
