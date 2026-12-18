@@ -117,25 +117,23 @@ func __die() -> void:
 
 #######################################
 
+
 func _on_object_selected(n: Node2D) -> void:
 	# change crosshair colors
-	if %TargettingCrosshairs.visible:
-		if n == self:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+	if n == self:
+		if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-		elif __is_hovered:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
-	else:
-		if n == self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-		elif __is_hovered:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
-		else:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+	elif __is_hovered:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_33]
+	else:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
+
 
 ###########################################################
 

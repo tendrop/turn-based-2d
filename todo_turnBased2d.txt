@@ -174,10 +174,20 @@ Style Box (for panels) resource
 ~ when activate actor is "canceled", it should go back to being selected
 
 
-* remove aiming lead lines
-	* whenever an actor is activated, you always see its potential targets. Both range and LineOfSite
-		* needs to update while moves, and when "switch facing" is toggled
+~ remove aiming lead lines
+	~ whenever an actor is activated, you always see its potential targets. Both range and LineOfSite
+		~ needs to update while moves, and when "switch facing" is toggled
+	~ remove targets while moving, then readd at end of moving
+	
+	* clear unused code from PlayerAiming
 
+~ switch facing button becomes deactivated when cancelling out of move/action
+
+* if in activated with mob selected, then hit attack, don't unselect the mob
+
+* when plotting movement, switch plot marker facing based on direction will face
+
+* black border around hp
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor

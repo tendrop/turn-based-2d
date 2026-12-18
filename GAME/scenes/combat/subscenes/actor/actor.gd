@@ -119,6 +119,7 @@ func current_facing() -> Statics.FACING:
 
 func switch_facing() -> void:
 	%ActorSprite.scale.x = -%ActorSprite.scale.x
+	SignalManager.on_refresh_potential_targets.emit(self)
 
 
 func attack_emission_location() -> Vector2:
@@ -131,6 +132,8 @@ func do_movement(coords: Array[Vector2]) -> void:
 	__collider_global_pos = Vector2.INF
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
+	# clear targets
+	SignalManager.on_refresh_potential_targets.emit(null)
 	# lock camera to me
 	SignalManager.on_move_camera.emit(self.global_position)
 	#SignalManager.on_start_camera_follow.emit(self)
@@ -154,6 +157,7 @@ func remove_activation_circle() -> void:
 func __stop_movement() -> void:
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	SignalManager.on_refresh_potential_targets.emit(self)
 	GameStateManager.handle_player_actor_task_complete()
 
 
