@@ -6,7 +6,7 @@ signal on_health_changed(mob: Mob, current_health: int, max_health: int)
 
 @export var display_name: String = "[Mob]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.ENEMY_MOBS
-@export var max_movement_units: float = 8.0
+@export var max_movement_distance: float = 5.0
 @export var max_health: int = 10
 
 enum MOBSTATE { IDLE,  MOVING }
@@ -56,7 +56,7 @@ var __is_hovered: bool = false
 
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	%Movement.setup(self, $MobNavAgent, max_movement_units)
+	%Movement.setup(self, $MobNavAgent, max_movement_distance)
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
 	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]

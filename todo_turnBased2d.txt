@@ -166,16 +166,18 @@ Style Box (for panels) resource
 ~ "Switch Facing" free-action when actor is selected
 ~	-- A key?
 
-* should recall last activated actor, and start with that actor selected, when entering idle
-	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
+
+~ should recall last activated actor, and start with that actor selected, when entering idle
+~	-- actor_to_be_selected_upon_new_cycle -- leave null until action is fully complete, clear it out whenever new action initiated
 
 
-* when activate actor is "canceled", it should go back to being selected
+~ when activate actor is "canceled", it should go back to being selected
 
 
 * remove aiming lead lines
-	* whenever an actor is activated, you always see its potential targets.
+	* whenever an actor is activated, you always see its potential targets. Both range and LineOfSite
 		* needs to update while moves, and when "switch facing" is toggled
+
 
 ?? figure out how rate-of-fire can be simulated?
 	-- high RoF low damage is devestating vs low armor, but meaningless to high armor

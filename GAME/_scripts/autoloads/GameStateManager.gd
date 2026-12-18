@@ -68,8 +68,10 @@ var current_game_state: GAME_STATE:
 			match new_state:
 				GAME_STATE.PLAYER_IDLE:
 					if activated_actor:
+						var a: Actor = activated_actor
 						activated_actor.remove_activation_circle()
 						activated_actor = null
+						SignalManager.on_object_selected.emit(a)
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 				
@@ -126,7 +128,7 @@ func try_deactivate_actor() -> void:
 	and current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED \
 	and current_player_task_count != PLAYER_TASK_COUNT.SECOND:
 		# cant deactivate on second task
-		SignalManager.on_object_selected.emit(null)
+		SignalManager.on_object_selected.emit(activated_actor)
 		self.current_game_state = GAME_STATE.PLAYER_IDLE
 
 

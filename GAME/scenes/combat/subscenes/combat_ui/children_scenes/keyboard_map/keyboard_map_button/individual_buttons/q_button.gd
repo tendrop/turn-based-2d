@@ -11,7 +11,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	match new_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
 			%CurrentAction.text = "Clear"
-			toggle_enabled(false)
+			toggle_enabled(GameStateManager.selected_object is Actor)
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
