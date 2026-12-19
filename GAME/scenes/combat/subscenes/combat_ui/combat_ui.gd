@@ -6,6 +6,7 @@ var __current_selected: Node2D
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
+	SignalManager.on_action_count_changed.connect(_on_action_count_changed)
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -16,21 +17,15 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			%TurnBanner.visible = true
 			RenderingServer.set_default_clear_color(Color("#0f0000"))
 			%TurnBannerTimer.start()
-			
-		GameStateManager.GAME_STATE.PLAYER_IDLE:
-			if GameStateManager.previous_game_state in [
-				GameStateManager.GAME_STATE.PLAYER_MOVING,
-				GameStateManager.GAME_STATE.PLAYER_ATTACKING,
-				GameStateManager.GAME_STATE.ENEMY_TURN
-			]:
-				%TurnBanner.text = "ACTION #%d OF %d" % [
-					GameStateManager.current_action_number + 1,
-					GameStateManager.max_actions
-				]
-				%TurnBanner.self_modulate = Color.WHITE
-				%TurnBanner.visible = true
-				RenderingServer.set_default_clear_color(Color("#000000"))
-				%TurnBannerTimer.start()
+
+
+func _on_action_count_changed(current_actions: int, max_actions: int) -> void:
+	if GameStateManager.current_game_state != GameStateManager.GAME_STATE.ENEMY_TURN:
+		%TurnBanner.text = "Begin Action #%d of %d" % [current_actions, max_actions]
+		%TurnBanner.self_modulate = Color.WHITE
+		%TurnBanner.visible = true
+		RenderingServer.set_default_clear_color(Color("#000000"))
+		%TurnBannerTimer.start()
 
 
 func _on_object_selected(n: Node2D) -> void:

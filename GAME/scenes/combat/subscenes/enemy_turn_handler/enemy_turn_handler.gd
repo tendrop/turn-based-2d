@@ -26,6 +26,7 @@ func __start_enemy_turn(number_of_actions: int) -> void:
 		return
 	
 	for i_loop: int in range(number_of_actions):
+		SignalManager.on_action_count_changed.emit(i_loop + 1, number_of_actions)
 		## remove dead mobs
 		for i_mob: int in range(mobs.size()):
 			if not is_instance_valid(mobs[i_mob]):
@@ -52,8 +53,8 @@ func __start_enemy_turn(number_of_actions: int) -> void:
 			
 			## tell mob to do the task
 			SignalManager.do_print_message_to_log.emit(
-				"%s Task #%d: %s" % [
-					mob.display_name, task_count, Statics.ENEMY_TASK.keys()[task]
+				"[Enemy Action #%d]: %s Task #%d => %s" % [
+					i_loop + 1, mob.display_name, task_count, Statics.ENEMY_TASK.keys()[task]
 				], Statics.MSG_TYPE.INFO
 			)
 

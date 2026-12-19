@@ -27,7 +27,7 @@ var current_cycle: int:
 		SignalManager.on_cycle_count_changed.emit(value)
 
 ## EMENY ACTIONS
-var total_enemy_actions: int = 1
+var total_enemy_actions: int = 2
 
 
 ## PLAYER ACTIONS
@@ -42,6 +42,12 @@ var current_action_number: int:
 		if ___current_action_number > max_actions:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 			current_game_state = GAME_STATE.ENEMY_TURN
+		elif is_instance_valid(activated_actor):
+			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
+			current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
+		else:
+			current_game_state = GAME_STATE.PLAYER_IDLE
+
 
 var previous_game_state: GAME_STATE = GAME_STATE.PLAYER_IDLE
 
@@ -61,7 +67,8 @@ var current_game_state: GAME_STATE:
 			# EXIT tasks for current state
 			match ___current_game_state:
 				GAME_STATE.ENEMY_TURN:
-					current_action_number = 1
+					___current_action_number = 1
+					SignalManager.on_action_count_changed.emit(1, max_actions)
 					current_cycle += 1
 			
 			
@@ -71,6 +78,12 @@ var current_game_state: GAME_STATE:
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 			
+				GAME_STATE.PLAYER_ACTOR_ACTIVATED:
+					match current_player_task_count:
+						PLAYER_TASK_COUNT.NOT_ACTIVATED:
+							current_player_task_count = PLAYER_TASK_COUNT.FIRST
+						PLAYER_TASK_COUNT.FIRST:
+							current_player_task_count = PLAYER_TASK_COUNT.SECOND
 			
 			previous_game_state = ___current_game_state
 			___current_game_state = new_state
@@ -101,10 +114,6 @@ var selected_object: Node2D:
 func _ready() -> void:
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
 	current_action_number = 1
-
-
-func enemy_turn_finished() -> void:
-	current_game_state = GAME_STATE.PLAYER_IDLE
 
 
 func try_select_object(n: Node2D) -> void:
@@ -211,8 +220,7 @@ func start_player_task(task_type: Statics.PLAYER_TASK) -> void:
 func handle_player_actor_task_complete() -> void:
 	#  if player has another action, show player execution panel again. 
 	if current_player_task_count == PLAYER_TASK_COUNT.SECOND:
-		# second task done, always return to idle
-		current_game_state = GAME_STATE.PLAYER_IDLE
+		# increasing action number will change the game_state
 		current_action_number += 1
 		
 	else:
@@ -220,7 +228,7 @@ func handle_player_actor_task_complete() -> void:
 		match __active_player_task:
 			Statics.PLAYER_TASK.INFILTRATE:
 				# no follow-up task allowed, return to IDLE
-				current_game_state = GAME_STATE.PLAYER_IDLE
+				#current_game_state = GAME_STATE.PLAYER_IDLE
 				return
 			
 			#Statics.PLAYER_TASK.MOVE:
@@ -228,3 +236,7 @@ func handle_player_actor_task_complete() -> void:
 		
 		current_player_task_count = PLAYER_TASK_COUNT.SECOND
 		current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
+
+
+func enemy_turn_finished() -> void:
+	current_game_state = GAME_STATE.PLAYER_IDLE
