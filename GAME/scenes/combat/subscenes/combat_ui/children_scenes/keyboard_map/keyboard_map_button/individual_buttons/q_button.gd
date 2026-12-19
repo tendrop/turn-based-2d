@@ -10,12 +10,12 @@ func _ready() -> void:
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	match new_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
-			%CurrentAction.text = "Clear"
+			%CurrentAction.text = "Clear\nSelection"
 			toggle_enabled(is_instance_valid(GameStateManager.selected_object))
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
-			%CurrentAction.text = "Undo"
+			%CurrentAction.text = "Exit"
 			toggle_enabled(true)
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
@@ -23,11 +23,12 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 				toggle_enabled(false)
 				%CurrentAction.text = ""
 			else:
-				%CurrentAction.text = "Clear"
+				%CurrentAction.text = "Deactivate"
 				toggle_enabled(true)
 		_:
 			%CurrentAction.text = ""
 			toggle_enabled(false)
+
 
 func _on_object_selected(n: Node2D) -> void:
 	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:

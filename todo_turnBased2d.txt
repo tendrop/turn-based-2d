@@ -157,12 +157,20 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* print Action X: [actor] task 1 => Task to game log
+* do we really need 10px padding on bottom ui elements?
 
-* coming back from enemy turn, activated actor doesn't have full keygrid
-	-- should have no activated actor and empty keygrid
+~ exiting out of aim_state should bring back to activation, not idle
+~	-- only does it when have something selected
+	
+~ hiting attack when no targets in range uses up a task
 
-* mob turning red when not in aiming phase
+~ print Cycle X begins to game log
+~ print Action X: [actor] task 1 => Task to game log
+
+~ coming back from enemy turn, activated actor doesn't have full keygrid
+~	-- should have no activated actor and empty keygrid
+
+~ mob turning red when not in aiming phase
 
 ~ actor turning white when in second task of activated
 

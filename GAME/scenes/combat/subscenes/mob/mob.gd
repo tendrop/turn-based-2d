@@ -90,7 +90,7 @@ func toggle_is_targetable(can_target: bool) -> void:
 	%TargettingCrosshairs.visible = can_target
 	if GameStateManager.selected_object == self:
 		if can_target and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
-			print("%s is now red from toggle_is_targetable")
+			print("%s is now red from toggle_is_targetable" % self.display_name)
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:

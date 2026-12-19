@@ -119,6 +119,14 @@ func attack_emission_location() -> Vector2:
 
 
 func do_movement(coords: Array[Vector2]) -> void:
+	SignalManager.do_print_message_to_log.emit(
+		"[Action #%d]: %s Task #%d => MOVE" % [
+			GameStateManager.current_action_number,
+			self.display_name,
+			GameStateManager.current_player_task_count
+		],
+		Statics.MSG_TYPE.INFO
+	)
 	__movement_coords = coords
 	__movement_destination = Vector2.INF
 	__collider_global_pos = Vector2.INF
@@ -135,6 +143,14 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Mob) -> void:
+	SignalManager.do_print_message_to_log.emit(
+		"[Action #%d]: %s Task #%d => ATTACK" % [
+			GameStateManager.current_action_number,
+			self.display_name,
+			GameStateManager.current_player_task_count
+		],
+		Statics.MSG_TYPE.INFO
+	)
 	SignalManager.do_fire_projectile.emit(self, target, 
 										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
 
@@ -154,10 +170,9 @@ func __die() -> void:
 ##################
 
 
-func _on_object_selected(n: Node2D) -> void:
-	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED \
-	and GameStateManager.activated_actor != self:
-		if n == self:
+func _on_object_selected(selected_node: Node2D) -> void:
+	if GameStateManager.activated_actor != self:
+		if selected_node == self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 		elif __is_hovered:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
@@ -177,9 +192,6 @@ func _on_actor_activated(a: Actor) -> void:
 	else:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 		%BlackBacking.visible = false
-	
-	#if not is_instance_valid(a):
-		#SignalManager.do_refresh_potential_targets.emit(null)
 
 
 ##########################################
