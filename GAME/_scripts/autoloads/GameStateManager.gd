@@ -43,6 +43,7 @@ var current_action_number: int:
 			current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
 			current_game_state = GAME_STATE.ENEMY_TURN
 
+var previous_game_state: GAME_STATE = GAME_STATE.PLAYER_IDLE
 
 var ___current_game_state: GAME_STATE = GAME_STATE.PLAYER_IDLE
 var current_game_state: GAME_STATE:
@@ -67,22 +68,11 @@ var current_game_state: GAME_STATE:
 			# ENTER tasks for new state
 			match new_state:
 				GAME_STATE.PLAYER_IDLE:
-					#if activated_actor:
-						#var a: Actor = activated_actor
-						#activated_actor.remove_activation_circle()
-						#activated_actor = null
-						#SignalManager.on_object_selected.emit(a)
 					__active_player_task = Statics.PLAYER_TASK.NONE
 					current_player_task_count = PLAYER_TASK_COUNT.NOT_ACTIVATED
-				
-				#GAME_STATE.PLAYER_AIMING:
-					#SignalManager.on_object_selected.emit(null)
-				
-				GAME_STATE.ENEMY_TURN:
-					#SignalManager.on_object_selected.emit(null)
-					SignalManager.on_start_enemy_turn.emit(total_enemy_actions)
-				
-				
+			
+			
+			previous_game_state = ___current_game_state
 			___current_game_state = new_state
 			SignalManager.on_game_state_changed.emit(new_state)
 
@@ -109,12 +99,11 @@ var selected_object: Node2D:
 
 
 func _ready() -> void:
-	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
 	current_action_number = 1
 
 
-func _on_end_enemy_turn() -> void:
+func enemy_turn_finished() -> void:
 	current_game_state = GAME_STATE.PLAYER_IDLE
 
 

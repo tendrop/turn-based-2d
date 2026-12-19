@@ -5,8 +5,24 @@ var __current_selected: Node2D
 
 func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_start_enemy_turn.connect(_on_start_enemy_turn)
-	SignalManager.on_end_enemy_turn.connect(_on_end_enemy_turn)
+	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
+
+
+func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
+	match new_state:
+		GameStateManager.GAME_STATE.ENEMY_TURN:
+			%TurnBanner.text = "OPPOSITION RESPONSE"
+			%TurnBanner.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			%TurnBanner.visible = true
+			RenderingServer.set_default_clear_color(Color("#0f0000"))
+			%TurnBannerTimer.start()
+		_:
+			if GameStateManager.previous_game_state == GameStateManager.GAME_STATE.ENEMY_TURN:
+				%TurnBanner.text = "CONTROL RESTORED"
+				%TurnBanner.self_modulate = Color.WHITE
+				%TurnBanner.visible = true
+				RenderingServer.set_default_clear_color(Color("#000000"))
+				%TurnBannerTimer.start()
 
 
 func _on_object_selected(n: Node2D) -> void:
@@ -20,22 +36,6 @@ func _on_object_selected(n: Node2D) -> void:
 		%SelectionInfoContainer.visible = true
 	else:
 		%SelectionInfoContainer.visible = false
-
-
-func _on_start_enemy_turn(_number_of_actions: int) -> void:
-	%TurnBanner.text = "OPPOSITION RESPONSE"
-	%TurnBanner.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-	%TurnBanner.visible = true
-	RenderingServer.set_default_clear_color(Color("#0f0000"))
-	%TurnBannerTimer.start()
-
-
-func _on_end_enemy_turn() -> void:
-	%TurnBanner.text = "CONTROL RESTORED"
-	%TurnBanner.self_modulate = Color.WHITE
-	%TurnBanner.visible = true
-	RenderingServer.set_default_clear_color(Color("#000000"))
-	%TurnBannerTimer.start()
 
 
 func _on_turn_banner_timer_timeout() -> void:

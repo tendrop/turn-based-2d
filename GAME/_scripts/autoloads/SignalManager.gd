@@ -99,5 +99,5 @@ signal on_return_query_can_move(can_move: bool)
 
 ## EMITTED by: GameStateManager
 ## HEARD BY: EnemyTurnHandler
-signal on_start_enemy_turn(number_of_actions: int)
-signal on_end_enemy_turn
+#signal on_start_enemy_turn(number_of_actions: int)
+#signal on_end_enemy_turn

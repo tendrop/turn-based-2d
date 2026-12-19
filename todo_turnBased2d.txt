@@ -158,6 +158,8 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* select actor, fire, change target -- actor no longer activated, goes back to idle
+
 * does on_start_enemy turn need to exist? can it just be game_state changed?
 	* also on_end_enemy_turn
 
@@ -165,26 +167,14 @@ Style Box (for panels) resource
 * prohibited mouse cursor when in Task #2 and hovering another actor
 	* double check not allowing tab to switch actors when in task #2
 
-* change "on" to "do" when its not a response
-
-~ GameStateManager should be the only thing emitting on_object_selected, and only when selected_object is changed
-
-~ clear unused code from PlayerAiming
 
 * when plotting movement, switch plot marker facing based on direction will face
 
-~ align with RTS
-	! remove double click to activate actor (and keygrid button). one click is enough to put in activate state.
-		-- q still return to idle
-		-- actor is both selected and activated upon entering activation. clicking a mob will deactivate it, and make mob selected.
 
-			
 * doublecheck change cursor when in aiming mode to crosshairs (and moving) within GameStateManager
 	-- use statics handle_mouse_cursor()
 
 
-* obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
-	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
 
 
 ?? figure out how rate-of-fire can be simulated?
@@ -236,10 +226,8 @@ Style Box (for panels) resource
 
 | Future Branch |
 
-		
-
-* do we need a "turn around"/"about face" task?
-	* should we only allow forward movement, and require an about face to change directions?
+* obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
+	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
 
 
 * cursors

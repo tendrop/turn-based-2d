@@ -3,10 +3,15 @@ class_name EnemyTurnHandler
 
 
 func _ready() -> void:
-	SignalManager.on_start_enemy_turn.connect(_on_start_enemy_turn)
-	
+	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 
-func _on_start_enemy_turn(number_of_actions: int) -> void:
+
+func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
+	if new_state == GameStateManager.GAME_STATE.ENEMY_TURN:
+		__start_enemy_turn(GameStateManager.total_enemy_actions)
+
+
+func __start_enemy_turn(number_of_actions: int) -> void:
 	print("ENEMY TURN START")
 	await get_tree().create_timer(0.5).timeout
 	
@@ -17,7 +22,7 @@ func _on_start_enemy_turn(number_of_actions: int) -> void:
 			mobs.append(n)
 	
 	if mobs.size() == 0:
-		push_error("EnemyTurnHandler._on_start_enemy_turn did not find any enemies")
+		push_error("EnemyTurnHandler.__start_enemy_turn did not find any enemies")
 		return
 	
 	for i_loop: int in range(number_of_actions):
@@ -61,4 +66,4 @@ func _on_start_enemy_turn(number_of_actions: int) -> void:
 
 func enemy_turn_complete() -> void:
 	print("ENEMY TURN DONE")
-	SignalManager.on_end_enemy_turn.emit()
+	GameStateManager.enemy_turn_finished()
