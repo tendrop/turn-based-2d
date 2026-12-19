@@ -157,6 +157,12 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* second action -- playergird is broke
+	-- select actor task saying 0 of 2
+
+
+* avoidance should be larger? need to test with single mob advancing towards player
+
 * control returned into action count 
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
