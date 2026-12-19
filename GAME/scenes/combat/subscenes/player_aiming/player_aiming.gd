@@ -55,7 +55,8 @@ func _do_refresh_potential_targets(a: Actor) -> void:
 		__reset_valid_targets(a)
 	else:
 		for m: Mob in __valid_targets:
-			m.toggle_is_targetable(false)
+			if is_instance_valid(m):
+				m.toggle_is_targetable(false)
 		SignalManager.on_potential_targets_refesh_finished.emit()
 
 

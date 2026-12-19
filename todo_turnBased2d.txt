@@ -160,11 +160,12 @@ Style Box (for panels) resource
 
 * when on second task, can click and select another actor but it will be med gray, not white
 
-* switch actors does not update name in keygrid header
+~ switch actors does not update name in keygrid header
 
 * avoidance should be larger? need to test with single mob advancing towards player
+	should be 80? little bigger than radius of disk
 
-* control returned into action count 
+~ control returned into action count 
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
 	* double check not allowing tab to switch actors when in task #2
