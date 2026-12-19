@@ -55,6 +55,7 @@ var __is_hovered: bool = false
 
 
 func _ready() -> void:
+	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	%Movement.setup(self, $MobNavAgent, max_movement_distance)
 	___current_health = max_health
@@ -90,6 +91,7 @@ func toggle_is_targetable(can_target: bool) -> void:
 	if GameStateManager.selected_object == self:
 		if can_target:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 	elif __is_hovered:
@@ -117,11 +119,22 @@ func __die() -> void:
 #######################################
 
 
+func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
+	if GameStateManager.current_player_task_count == GameStateManager.PLAYER_TASK_COUNT.SECOND \
+	and new_state == GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
+		# post-attack from first task, needs to redo color
+		if GameStateManager.selected_object == self:
+			_on_object_selected(self)
+		else:
+			_on_object_selected(null)
+
+
 func _on_object_selected(n: Node2D) -> void:
 	# change crosshair colors
 	if n == self:
 		if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING\
 		and is_targetable():
+			print("objsel -- %s is now red" % self.display_name)
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:

@@ -157,12 +157,7 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-
-* select actor, fire, change target -- actor no longer activated, goes back to idle
-
-* does on_start_enemy turn need to exist? can it just be game_state changed?
-	* also on_end_enemy_turn
-
+* control returned into action count 
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
 	* double check not allowing tab to switch actors when in task #2

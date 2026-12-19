@@ -124,8 +124,10 @@ func try_select_object(n: Node2D) -> void:
 			print("activating %s"  % n.display_name)
 			SignalManager.on_actor_activated.emit(n)
 			current_game_state = GAME_STATE.PLAYER_ACTOR_ACTIVATED
-	elif current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-		# something other than actor being selected when in activated state
+	elif current_game_state == GAME_STATE.PLAYER_ACTOR_ACTIVATED \
+	and current_player_task_count != PLAYER_TASK_COUNT.SECOND:
+		# something other than actor being selected when in activated state;
+		#  remove activated state
 		__activated_actor = null
 		SignalManager.on_actor_activated.emit(null)
 		current_game_state = GAME_STATE.PLAYER_IDLE
