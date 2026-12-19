@@ -41,6 +41,7 @@ func _ready() -> void:
 	$HpLabel.text = "%d" % max_health
 	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 	SignalManager.on_actor_activated.connect(_on_actor_activated)
+	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
 func _physics_process(_delta: float) -> void:
@@ -151,6 +152,19 @@ func __die() -> void:
 
 
 ##################
+
+
+func _on_object_selected(n: Node2D) -> void:
+	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED \
+	and GameStateManager.activated_actor != self:
+		if n == self:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+		elif __is_hovered:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		else:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+
+
 func _on_actor_activated(a: Actor) -> void:
 	# underdisk
 	if a == self:
@@ -164,11 +178,12 @@ func _on_actor_activated(a: Actor) -> void:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 		%BlackBacking.visible = false
 	
-	if not is_instance_valid(a):
-		SignalManager.do_refresh_potential_targets.emit(null)
+	#if not is_instance_valid(a):
+		#SignalManager.do_refresh_potential_targets.emit(null)
 
 
 ##########################################
+
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled():

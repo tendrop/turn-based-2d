@@ -89,7 +89,8 @@ func toggle_is_obstacle(is_obstacle: bool) -> void:
 func toggle_is_targetable(can_target: bool) -> void:
 	%TargettingCrosshairs.visible = can_target
 	if GameStateManager.selected_object == self:
-		if can_target:
+		if can_target and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
+			print("%s is now red from toggle_is_targetable")
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:
@@ -176,5 +177,5 @@ func _on_mouse_exited() -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			SignalManager.do_print_message_to_log.emit("%s clicked" % display_name, Statics.MSG_TYPE.INFO)
+			#SignalManager.do_print_message_to_log.emit("%s clicked" % display_name, Statics.MSG_TYPE.INFO)
 			GameStateManager.try_select_object(self)

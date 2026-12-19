@@ -139,6 +139,7 @@ func try_select_object(n: Node2D) -> void:
 		#  remove activated state
 		__activated_actor = null
 		SignalManager.on_actor_activated.emit(null)
+		SignalManager.do_refresh_potential_targets.emit(null)
 		current_game_state = GAME_STATE.PLAYER_IDLE
 
 
