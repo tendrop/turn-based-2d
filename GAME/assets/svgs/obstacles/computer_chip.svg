@@ -1,23 +1,14 @@
-<!-- sample rectangle -->
-<svg width="128" height="128" viewBox="40 20 120 140" xmlns="http://www.w3.org/2000/svg">
-	<path d="m65,40l25,0l0,10l20,0l0,-10l25,0l0,100l-70,0l0,-100z"
-		stroke="white"
-		stroke-width="4"
-		fill="transparent"/>
-  
-	<!-- left-hand rectangles -->
-	<rect stroke-width="4" height="10" width="15" y="60" x="50" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="80" x="50" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="100" x="50" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="120" x="50" stroke="white" fill="transparent"/>
-	
-	<!-- left-hand rectangles -->
-	<rect stroke-width="4" height="10" width="15" y="60" x="135" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="80" x="135" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="100" x="135" stroke="white" fill="transparent"/>
-	<rect stroke-width="4" height="10" width="15" y="120" x="135" stroke="white" fill="transparent"/>
-
-	<!-- inner rectangle -->
-	<rect stroke-width="2" height="60" width="40" y="65" x="80" stroke="white" fill="transparent"/>
-	
+<svg viewBox="0 0 250 300" xmlns="http://www.w3.org/2000/svg">
+	<path d="M40 30V270H70V290H180V270H210V30H190V10H160L140 30H110L90 10H60V30Z" stroke="white" stroke-width="5" fill="none" />
+	<!--left-hand nodes-->
+	<rect width="120" height="171.5" fill="none" stroke="white" stroke-width="5" x="65" y="65" />
+	<line x1="20" x2="40" y1="70" y2="70" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="120" y2="120" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="170" y2="170" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="220" y2="220" stroke="white" stroke-width="25" />
+	<!--right-hand nodes -->
+	<line x1="210" x2="230" y1="70" y2="70" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="120" y2="120" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="170" y2="170" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="220" y2="220" stroke="white" stroke-width="25" />
 </svg>

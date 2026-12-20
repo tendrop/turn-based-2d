@@ -56,10 +56,10 @@ var current_cycle: int:
 		SignalManager.on_cycle_count_changed.emit(value)
 
 ## EMENY ACTIONS
-var total_enemy_actions: int = 2
+var total_enemy_actions: int = 1
 
 ## PLAYER ACTIONS
-var max_actions: int = 2
+var max_actions: int = 1
 var ___current_action_number: int = 1
 var current_action_number: int:
 	get:

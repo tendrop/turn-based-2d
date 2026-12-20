@@ -173,14 +173,14 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* remove height/width from underdisk, viewbox should set size
-	-- check all svgs are same
+* obstacle will be the root parent. make more with different imgs/shapes via inherit from parent + editable children
+
+~ remove height/width from underdisk, viewbox should set size
+	* check all svgs are same
 
 * obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
 	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
-	* avoidance should be larger? need to test with single mob advancing towards player
-			should be 80? little bigger than radius of disk
-			-- wait until obsticle improvement branch?
+	~ avoidance should be larger
 
 
 

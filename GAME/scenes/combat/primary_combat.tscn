@@ -12,13 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://bhn1r8eu0axmo" path="res://scenes/combat/subscenes/player_aiming/player_aiming.tscn" id="8_ne8bf"]
 [ext_resource type="Script" uid="uid://c1cq4lcs1mulh" path="res://scenes/combat/world_navigation.gd" id="8_xb72r"]
 [ext_resource type="PackedScene" uid="uid://cvdxkkex1mrj3" path="res://scenes/combat/subscenes/obstacle/obstacle.tscn" id="9_8vbkd"]
-[ext_resource type="Texture2D" uid="uid://dxpabm8n5xixp" path="res://assets/svgs/obstacles/computer_chip.svg" id="13_3phb2"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_bm35l"]
-vertices = PackedVector2Array(-1263.2109, -699.9531, 1271.7578, -697.03906, 108.14844, -90.85156, 26.9375, -95.82031, 17.351563, -97.85156, -15.3828125, -99.15625, -17.84375, -98.57031, -77.27344, -102.24219, 1262.2266, 704.9531, 101.9375, 89.203125, -1271.7813, 702.03906, -75.71094, 110.390625)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(0, 4, 5), PackedInt32Array(0, 5, 6, 7), PackedInt32Array(2, 1, 8, 9), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(11, 10, 0, 7)])
+vertices = PackedVector2Array(193, 85.71875, 201, 55.882813, 1231.4766, -657.0781, 1222.5, 664.90625, 193, 180.6875, 201, -57.882813, 193, -87.71875, 193, -182.6875, 13, 249.25781, -1231.5313, 662.0781, -167, 180.6875, -167, 85.71875, -1223.4531, -659.90625, -175, 55.882813, -175, -57.882813, -167, -87.71875, -167, -182.6875, 13, -251.25781)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(2, 1, 5), PackedInt32Array(2, 5, 6, 7), PackedInt32Array(8, 4, 3), PackedInt32Array(8, 3, 9), PackedInt32Array(10, 8, 9), PackedInt32Array(11, 10, 9, 12, 13), PackedInt32Array(14, 13, 12), PackedInt32Array(15, 14, 12, 16), PackedInt32Array(2, 7, 17), PackedInt32Array(12, 2, 17), PackedInt32Array(12, 17, 16)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-1298, -735, 1307, -732, 1297, 740, -1307, 737)])
-agent_radius = 35.0
+agent_radius = 75.0
 
 [node name="PrimaryCombat" type="Node2D" unique_id=384078481]
 script = ExtResource("1_nf71s")
@@ -45,20 +44,8 @@ script = ExtResource("8_xb72r")
 position = Vector2(13, -1)
 
 [node name="Actor" parent="WorldNavigation" unique_id=440467227 instance=ExtResource("3_n426y")]
-position = Vector2(163, 344)
+position = Vector2(414, 5)
 display_name = "Onzer"
 
-[node name="Actor2" parent="WorldNavigation" unique_id=265465293 instance=ExtResource("3_n426y")]
-position = Vector2(674, -64)
-display_name = "Act2"
-
 [node name="Mob" parent="WorldNavigation" unique_id=81382257 instance=ExtResource("8_7tpiq")]
-position = Vector2(-184, 255)
-
-[node name="Mob2" parent="WorldNavigation" unique_id=1320896995 instance=ExtResource("8_7tpiq")]
-position = Vector2(-186, 455)
-display_name = "MOB2"
-
-[node name="Sprite2D" type="Sprite2D" parent="WorldNavigation" unique_id=498127402]
-position = Vector2(-381, 333)
-texture = ExtResource("13_3phb2")
+position = Vector2(-480, -19)

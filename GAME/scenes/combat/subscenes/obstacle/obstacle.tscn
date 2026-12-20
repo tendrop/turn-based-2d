@@ -1,20 +1,23 @@
 [gd_scene format=3 uid="uid://cvdxkkex1mrj3"]
 
-[ext_resource type="Texture2D" uid="uid://cyrffxtp002o3" path="res://assets/pngs/temp_obstacle_128.png" id="1_l8lo5"]
+[ext_resource type="Texture2D" uid="uid://dxpabm8n5xixp" path="res://assets/svgs/obstacles/computer_chip.svg" id="1_l8lo5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bm35l"]
+radius = 113.0
+height = 320.0
 
 [node name="Obstacle" type="Node2D" unique_id=1431285537]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=744231662]
 self_modulate = Color(0.39215687, 0.56078434, 1, 1)
-position = Vector2(8, 0)
 texture = ExtResource("1_l8lo5")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=513886196]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=269740291]
-polygon = PackedVector2Array(-8, -62, 11, -58, 43, -29, 49, -15, 36, 10, 31, 27, 26, 52, 6, 60, -18, 65, -36, 63, -60, 39, -58, 16, -56, -7, -58, -33, -50, -59, -33, -63)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2072210499]
+shape = SubResource("CapsuleShape2D_bm35l")
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=493854949]
-vertices = PackedVector2Array(-55, -64, 59, -57, 55, 59, -54, 72)
+vertices = PackedVector2Array(0, -170, 105, -130, 105, 130, 0, 170, -105, 130, -105, -130)
 affect_navigation_mesh = true
 avoidance_enabled = false
