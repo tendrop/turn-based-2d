@@ -157,33 +157,18 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* do we really need 10px padding on bottom ui elements?
-
-~ exiting out of aim_state should bring back to activation, not idle
-~	-- only does it when have something selected
-	
-~ hiting attack when no targets in range uses up a task
-
-~ print Cycle X begins to game log
-~ print Action X: [actor] task 1 => Task to game log
-
-~ coming back from enemy turn, activated actor doesn't have full keygrid
-~	-- should have no activated actor and empty keygrid
-
-~ mob turning red when not in aiming phase
-
-~ actor turning white when in second task of activated
 
 * when on second task, can click and select another actor but it will be med gray, not white
 	-- should be able to select, but not activate, another actor during task 2
 
 
-~ switch actors does not update name in keygrid header
+* switch actors does not update name in keygrid header
+	-- removed actor name, but can re-add and hook up to actor_activated signal to swap it out
 
 * avoidance should be larger? need to test with single mob advancing towards player
 	should be 80? little bigger than radius of disk
+	-- wait until obsticle improvement branch?
 
-~ control returned into action count 
 
 * prohibited mouse cursor when in Task #2 and hovering another actor
 	* double check not allowing tab to switch actors when in task #2
