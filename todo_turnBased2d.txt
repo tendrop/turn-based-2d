@@ -158,27 +158,11 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* when on second task, can click and select another actor but it will be med gray, not white
-	-- should be able to select, but not activate, another actor during task 2
-
-
-* switch actors does not update name in keygrid header
-	-- removed actor name, but can re-add and hook up to actor_activated signal to swap it out
-
-* avoidance should be larger? need to test with single mob advancing towards player
-	should be 80? little bigger than radius of disk
-	-- wait until obsticle improvement branch?
-
-
-* prohibited mouse cursor when in Task #2 and hovering another actor
-	* double check not allowing tab to switch actors when in task #2
-
-
-* when plotting movement, switch plot marker facing based on direction will face
-
-
-* doublecheck change cursor when in aiming mode to crosshairs (and moving) within GameStateManager
-	-- use statics handle_mouse_cursor()
+* obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
+	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
+	* avoidance should be larger? need to test with single mob advancing towards player
+			should be 80? little bigger than radius of disk
+			-- wait until obsticle improvement branch?
 
 
 
@@ -195,6 +179,7 @@ Style Box (for panels) resource
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red
 		-- instead of passing text and a bunch of other variables, will need to pass an object
 	* add "lights" (could just be a sprite, but would be nice to shimmer) underneath selected object, activated actor, target, etc
+	* prohibited mouse cursor when in Task #2 and hovering another actor
 	
 	`player plotting movement`
 		* movement pre-plotting indicator should indicate which diretion sprite will be facing after movement ends
@@ -232,8 +217,8 @@ Style Box (for panels) resource
 
 | Future Branch |
 
-* obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
-	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
+* Hunker/Brace/Fortify task to increase armor
+
 
 
 * cursors

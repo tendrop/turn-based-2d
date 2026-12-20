@@ -13,6 +13,7 @@ func _ready() -> void:
 	]
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_action_count_changed.connect(_on_action_count_changed)
+	SignalManager.on_actor_activated.connect(_on_actor_activated)
 	header_box = %HeaderPanel.get_theme_stylebox("panel")
 
 
@@ -22,6 +23,14 @@ func _on_action_count_changed(current_actions: int, max_actions: int) -> void:
 			current_actions,
 			max_actions
 		]
+
+
+func _on_actor_activated(a: Actor) -> void:
+	if a != null and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
+		%KeyboardSetupLabel.text = "%s: Select Actor Task (%d of 2)" % [
+				a.display_name,
+				GameStateManager.current_player_task_count
+			]
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -41,7 +50,8 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			self.visible = true
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-			%KeyboardSetupLabel.text = "Select Actor Task (%d of 2)" % [
+			%KeyboardSetupLabel.text = "%s: Select Actor Task (%d of 2)" % [
+				GameStateManager.activated_actor.display_name,
 				GameStateManager.current_player_task_count
 			]
 			__activation_header_colors()

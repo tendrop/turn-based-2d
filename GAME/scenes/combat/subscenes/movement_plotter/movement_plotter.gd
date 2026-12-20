@@ -114,8 +114,20 @@ func _on_world_left_clicked() -> void:
 		%RayCast.position = new_pos
 		var marker: MovementPlotMarker = MOVEMENT_PLOT_MARKER.instantiate()
 		marker.position = new_pos
+		# flip horizontal if necessary
+		__flip_horizontal_if_needed(marker)
 		__plot_markers.append(marker)
 		add_child(marker)
+
+
+func __flip_horizontal_if_needed(marker: MovementPlotMarker) -> void:
+	var origin_x: float
+	if __plot_markers.size() > 0:
+		origin_x = __plot_markers[-1].global_position.x
+	else:
+		origin_x = __actor.global_position.x
+	
+	marker.flip_h = origin_x > marker.global_position.x
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
