@@ -7,7 +7,7 @@ var __pool: Array[FloatingCombatText] = []
 
 
 func _ready() -> void:
-	SignalManager.on_make_floating_combat_text.connect(_on_make_floating_combat_text)
+	SignalManager.do_make_floating_combat_text.connect(_do_make_floating_combat_text)
 	for i: int in 5:
 		generate_new()
 
@@ -19,7 +19,7 @@ func generate_new() -> FloatingCombatText:
 	return fct
 
 
-func _on_make_floating_combat_text(loc: Vector2, my_text: String, my_color: Statics.COLORS) -> void:
+func _do_make_floating_combat_text(loc: Vector2, my_text: String, my_color: Statics.COLORS) -> void:
 	var floating_text: FloatingCombatText
 	for fct: FloatingCombatText in __pool:
 		if !fct.active:

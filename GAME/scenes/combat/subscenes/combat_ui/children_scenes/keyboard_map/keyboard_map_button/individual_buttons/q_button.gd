@@ -10,12 +10,12 @@ func _ready() -> void:
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	match new_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
-			%CurrentAction.text = "Clear"
-			toggle_enabled(GameStateManager.selected_object is Actor)
+			%CurrentAction.text = "Clear\nSelection"
+			toggle_enabled(is_instance_valid(GameStateManager.selected_object))
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT, \
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
-			%CurrentAction.text = "Undo"
+			%CurrentAction.text = "Exit"
 			toggle_enabled(true)
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
@@ -23,11 +23,12 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 				toggle_enabled(false)
 				%CurrentAction.text = ""
 			else:
-				%CurrentAction.text = "Cancel"
+				%CurrentAction.text = "Deactivate"
 				toggle_enabled(true)
 		_:
 			%CurrentAction.text = ""
 			toggle_enabled(false)
+
 
 func _on_object_selected(n: Node2D) -> void:
 	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:
@@ -43,16 +44,16 @@ func _on_pressed() -> void:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE:
 			super._on_pressed()
-			SignalManager.on_object_selected.emit(null)
+			GameStateManager.try_select_object(null)
 			
 		GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-			GameStateManager.try_deactivate_actor()
+			GameStateManager.deactivate_actor()
 			
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
 			# will try to remove movement point. if no movement points,
 			#  then listener will try to bring back activated-actor keypad
 			super._on_pressed()
-			SignalManager.on_try_remove_movement_pivot_point.emit()
+			SignalManager.do_try_remove_movement_pivot_point.emit()
 		
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
 			super._on_pressed()

@@ -20,7 +20,7 @@ var __player_actors: Dictionary[Actor, TreeItem] = {}
 
 func _ready():
 	SignalManager.on_object_selected.connect(_on_object_selected)
-	SignalManager.on_select_next_player_actor.connect(_on_select_next_player_actor)
+	SignalManager.do_select_next_player_actor.connect(_do_select_next_player_actor)
 	
 	for col_name: COLS in __columns.keys():
 		set_column_title(__columns[col_name], COLS.keys()[col_name])
@@ -63,7 +63,7 @@ func _on_object_selected(n: Node2D) -> void:
 		self.deselect_all()
 
 
-func _on_select_next_player_actor() -> void:
+func _do_select_next_player_actor() -> void:
 	var tree_item: TreeItem = self.get_selected()
 	if tree_item:
 		# find index of current entry
@@ -78,20 +78,16 @@ func _on_select_next_player_actor() -> void:
 		
 		var actor: Actor = __player_actors.keys()[index]
 		__player_actors[actor].select(0)
-		SignalManager.on_object_selected.emit(actor)
-		SignalManager.on_move_camera.emit(actor.global_position)
+		GameStateManager.try_select_object(actor)
+		SignalManager.do_move_camera.emit(actor.global_position)
 		
 	else:
 		# select first entry if nothing is selected
 		var actor: Actor = __player_actors.keys()[0]
 		__player_actors[actor].select(0)
-		SignalManager.on_object_selected.emit(actor)
-		SignalManager.on_move_camera.emit(actor.global_position)
+		GameStateManager.try_select_object(actor)
+		SignalManager.do_move_camera.emit(actor.global_position)
 
-
-#func _on_object_selection_cleared() -> void:
-	#self.deselect_all()
-	
 
 func _on_actor_health_changed(actor: Actor, current_health: int, _max_health: int) -> void:
 	var tree_item: TreeItem = __player_actors[actor]

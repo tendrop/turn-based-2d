@@ -1,69 +1,15 @@
 extends Node2D
 
-#const LOS_BLOCKER_SPRITE: Resource = preload("uid://ojxdqcp25wn8")
-#var __used_blocker_sprites: Array[Sprite2D] = []
 
 var __valid_targets: Array[Mob] = []
 
 
 func _ready() -> void:
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
-	SignalManager.on_select_next_aiming_target.connect(_on_select_next_aiming_target)
-	SignalManager.on_refresh_potential_targets.connect(_on_refresh_potential_targets)
+	SignalManager.do_select_next_aiming_target.connect(_on_select_next_aiming_target)
+	SignalManager.do_refresh_potential_targets.connect(_do_refresh_potential_targets)
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
-
-#func _draw() -> void:
-	#if not GameStateManager.activated_actor or __valid_targets.size() == 0:
-		#return
-	#
-	#var actor_pos: Vector2 = GameStateManager.activated_actor.position
-	#
-	## find valid targets that also currently have LoS
-	#var true_valid_targets: Array[Mob] = []
-	#
-	#for mob: Mob in __valid_targets:
-		#if __actor_has_line_of_sight(mob, actor_pos):
-			#mob.toggle_is_targetable(true)
-			#__draw_new_line(actor_pos, mob.position, true)
-			#true_valid_targets.append(mob)
-	#
-	#__valid_targets = true_valid_targets
-	#if __valid_targets.size() == 0:
-		#SignalManager.on_print_message_to_log.emit("No targets in line-of-sight", Statics.MSG_TYPE.ERROR)
-
-
-
-
-#func __add_los_blocker_sprite(global_pos: Vector2) -> void:
-	#var sprite: Sprite2D = LOS_BLOCKER_SPRITE.instantiate()
-	#sprite.global_position = global_pos
-	#__used_blocker_sprites.append(sprite)
-	#add_child(sprite)
-
-
-#func __draw_new_line(start_pos: Vector2, end_pos: Vector2, offset_line_end: bool) -> void:
-	#var direction: Vector2 = end_pos - start_pos
-	#if direction.length() > 0:
-		#direction = direction.normalized()
-		#var line_start: Vector2 = start_pos + (direction * 23)
-		#
-		#var line_end: Vector2
-		#var line_color: Color
-		#if offset_line_end:
-			#line_end = end_pos - (direction * 23)
-			#line_color = Statics.ColorDict[Statics.COLORS.GRAY_50]
-		#else:
-			#line_end = end_pos
-			#line_color = Statics.ColorDict[Statics.COLORS.GRAY_75]
-#
-		#draw_line(
-			#line_start,
-			#line_end,
-			#line_color,
-			#1.0,
-			#true
-		#)
 
 func _on_object_selected(n: Node2D) -> void:
 	if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_IDLE:
@@ -84,61 +30,34 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			__reset_valid_targets(GameStateManager.activated_actor)
 			
 			if __valid_targets.size() == 0:
-				SignalManager.on_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
+				SignalManager.do_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
 				return
-			
-	#__initialize_aiming_mode()
-	#else:
-		##for m: Sprite2D in __used_blocker_sprites:
-			##m.queue_free()
-		##__used_blocker_sprites = []
-		#for m in __valid_targets:
-			#m.toggle_is_targetable(false)
-		#__valid_targets = []
-		##self.queue_redraw()
 
 
 func _on_select_next_aiming_target() -> void:
 	if __valid_targets.size() == 0: return
 	
-	var selected_index: int = __valid_targets.find(GameStateManager.selected_object)
+	var selected_index: int = -1
+	if is_instance_valid(GameStateManager.selected_object) and GameStateManager.selected_object is Mob:
+		selected_index = __valid_targets.find(GameStateManager.selected_object)
+	
 	if selected_index == -1:
-		SignalManager.on_object_selected.emit(__valid_targets[0])
+		GameStateManager.try_select_object(__valid_targets[0])
 	else:
 		selected_index += 1
 		if selected_index > __valid_targets.size() - 1:
 			selected_index = 0
-		SignalManager.on_object_selected.emit(__valid_targets[selected_index])
+		GameStateManager.try_select_object(__valid_targets[selected_index])
 
 
-func _on_refresh_potential_targets(a: Actor) -> void:
+func _do_refresh_potential_targets(a: Actor) -> void:
 	if is_instance_valid(a):
 		__reset_valid_targets(a)
 	else:
 		for m: Mob in __valid_targets:
-			m.toggle_is_targetable(false)
+			if is_instance_valid(m):
+				m.toggle_is_targetable(false)
 		SignalManager.on_potential_targets_refesh_finished.emit()
-
-#func __initialize_aiming_mode() -> void:
-	#if not GameStateManager.activated_actor:
-		#push_error("PlayerAiming started without an activated actor")
-		#return
-	#
-	#Statics.handle_mouse_cursor(Input.CURSOR_CROSS)
-	#__reset_valid_targets()
-	#
-	#if __valid_targets.size() == 0:
-		#SignalManager.on_print_message_to_log.emit("No valid targets within range", Statics.MSG_TYPE.ERROR)
-		#return
-	
-	#for mob: Mob in __valid_targets:
-		## TODO: check line-of-sight
-		## if has line-of-sight, make targetable and draw gray line to it
-		## if no LoS, then draw gray line to target and put exclamation point at blocker
-		#push_warning("make '%s' targettable" % mob.display_name)
-	
-	# draw lead lines to each target
-	#self.queue_redraw()
 
 
 func __reset_valid_targets(actor_override: Actor) -> void:
@@ -188,10 +107,6 @@ func ___actor_has_line_of_sight(mob: Mob, actor_pos: Vector2) -> bool:
 	$LosChecker.force_raycast_update()
 	
 	if $LosChecker.is_colliding():
-		# draw a line to LoS blocker
-		#var blocker_pos: Vector2 = $LosChecker.get_collision_point()
-		#__draw_new_line(actor_pos, blocker_pos, false)
-		#__add_los_blocker_sprite(blocker_pos)
 		$LosChecker.clear_exceptions()
 		return false
 	else:

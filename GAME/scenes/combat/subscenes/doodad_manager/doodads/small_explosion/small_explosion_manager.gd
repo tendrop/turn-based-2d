@@ -6,7 +6,7 @@ var __pool: Array[SmallExplosion] = []
 
 
 func _ready() -> void:
-	SignalManager.on_make_small_explosion.connect(_on_make_small_explosion)
+	SignalManager.do_make_small_explosion.connect(_do_make_small_explosion)
 	for i: int in 5:
 		generate_new()
 
@@ -19,7 +19,7 @@ func generate_new() -> SmallExplosion:
 	return e
 
 
-func _on_make_small_explosion(loc: Vector2, my_color: Statics.COLORS) -> void:
+func _do_make_small_explosion(loc: Vector2, my_color: Statics.COLORS) -> void:
 	var small_exp: SmallExplosion
 	for s: SmallExplosion in __pool:
 		if !s.active:

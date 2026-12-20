@@ -40,6 +40,7 @@ func _ready() -> void:
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
 	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+	SignalManager.on_actor_activated.connect(_on_actor_activated)
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
 
@@ -62,10 +63,6 @@ func _physics_process(_delta: float) -> void:
 			__move_towards_destination()
 
 
-#func __has_reached_current_destination() -> bool:
-	##print("%0.1f" % self.global_position.distance_to(__movement_destination))
-	#return self.global_position.distance_to(__movement_destination) <= Statics.REACHED_DESTINATION_THRESHOLD
-
 func __move_towards_destination() -> void:
 	var direction: Vector2 = self.global_position.direction_to(__movement_destination)
 	self.velocity = direction * Statics.MOVEMENT_SPEED
@@ -74,11 +71,6 @@ func __move_towards_destination() -> void:
 	var last_collision: KinematicCollision2D = null
 	for i: int in get_slide_collision_count():
 		last_collision = get_slide_collision(i)
-		#var collider: Node2D = last_collision.get_collider()
-		#if "display_name" in collider:
-			#print("%s collided with %s" % [self.display_name, collider.display_name])
-		#else:
-			#print("%s collided with UNKNOWN" % self.display_name)
 	
 	# track stuck-age
 	if last_collision:
@@ -119,7 +111,7 @@ func current_facing() -> Statics.FACING:
 
 func switch_facing() -> void:
 	%ActorSprite.scale.x = -%ActorSprite.scale.x
-	SignalManager.on_refresh_potential_targets.emit(self)
+	SignalManager.do_refresh_potential_targets.emit(self)
 
 
 func attack_emission_location() -> Vector2:
@@ -127,15 +119,23 @@ func attack_emission_location() -> Vector2:
 
 
 func do_movement(coords: Array[Vector2]) -> void:
+	SignalManager.do_print_message_to_log.emit(
+		"[Action #%d]: %s Task #%d => MOVE" % [
+			GameStateManager.current_action_number,
+			self.display_name,
+			GameStateManager.current_player_task_count
+		],
+		Statics.MSG_TYPE.INFO
+	)
 	__movement_coords = coords
 	__movement_destination = Vector2.INF
 	__collider_global_pos = Vector2.INF
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
 	# clear targets
-	SignalManager.on_refresh_potential_targets.emit(null)
+	SignalManager.do_refresh_potential_targets.emit(null)
 	# lock camera to me
-	SignalManager.on_move_camera.emit(self.global_position)
+	SignalManager.do_move_camera.emit(self.global_position)
 	#SignalManager.on_start_camera_follow.emit(self)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	__current_actor_state = ACTOR_STATE.MOVING
@@ -143,57 +143,64 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Mob) -> void:
-	SignalManager.on_fire_projectile.emit(self, target, 
+	SignalManager.do_print_message_to_log.emit(
+		"[Action #%d]: %s Task #%d => ATTACK" % [
+			GameStateManager.current_action_number,
+			self.display_name,
+			GameStateManager.current_player_task_count
+		],
+		Statics.MSG_TYPE.INFO
+	)
+	SignalManager.do_fire_projectile.emit(self, target, 
 										  self.damage, Statics.PROJECTILES.PLAYER_BALL)
-
-
-func remove_activation_circle() -> void:
-	if GameStateManager.selected_object == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func __stop_movement() -> void:
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	SignalManager.on_refresh_potential_targets.emit(self)
+	SignalManager.do_refresh_potential_targets.emit(self)
 	GameStateManager.handle_player_actor_task_complete()
 
 
-func activate_me() -> void:
-	GameStateManager.try_activate_actor(self)
-	if GameStateManager.activated_actor == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
-		%BlackBacking.visible = true
-
-
 func __die() -> void:
-	SignalManager.on_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
+	SignalManager.do_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
 	queue_free()
 
+
 ##################
-func _on_object_selected(n: Node2D) -> void:
+
+
+func _on_object_selected(selected_node: Node2D) -> void:
+	if GameStateManager.activated_actor != self:
+		if selected_node == self:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+		elif __is_hovered:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		else:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+
+
+func _on_actor_activated(a: Actor) -> void:
 	# underdisk
-	if GameStateManager.activated_actor == self: return
-	%BlackBacking.visible = false
-	if n == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+	if a == self:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		%BlackBacking.visible = true
+		SignalManager.do_refresh_potential_targets.emit(self)
 	elif __is_hovered:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		%BlackBacking.visible = false
 	else:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+		%BlackBacking.visible = false
 
 
 ##########################################
 
+
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if Statics.mouse_actions_enabled():
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-			if GameStateManager.selected_object == self:
-				activate_me()
-			else:
-				SignalManager.on_object_selected.emit(self)
+			GameStateManager.try_select_object(self)
 
 
 func _on_mouse_entered() -> void:

@@ -80,15 +80,15 @@ text = "This is size Mono 12"
 
 [node name="ScrollingLog" parent="MainUi" unique_id=1600343915 instance=ExtResource("2_vb2sj")]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -120.0
-offset_right = -10.0
-offset_bottom = -10.0
+offset_left = -550.0
+offset_top = -200.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
 
@@ -130,13 +130,12 @@ one_shot = true
 
 [node name="KeyboardMap" parent="MainUi" unique_id=73729806 instance=ExtResource("8_oy1u4")]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
-offset_top = -164.0
-offset_right = 263.0
-offset_bottom = -10.0
+offset_top = -257.0
+offset_right = 465.0
+offset_bottom = 0.0
 grow_vertical = 0
 
 [connection signal="timeout" from="MainUi/TurnBanner/TurnBannerTimer" to="." method="_on_turn_banner_timer_timeout"]

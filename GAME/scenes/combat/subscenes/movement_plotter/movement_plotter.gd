@@ -17,8 +17,8 @@ var __movement_active: bool = false
 func _ready() -> void:
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_world_left_clicked.connect(_on_world_left_clicked)
-	SignalManager.on_try_remove_movement_pivot_point.connect(_on_try_remove_movement_pivot_point)
-	SignalManager.on_query_can_move.connect(_on_query_can_move)
+	SignalManager.do_try_remove_movement_pivot_point.connect(_do_try_remove_movement_pivot_point)
+	SignalManager.do_query_can_move_check.connect(_do_query_can_move_check)
 	self.set_process(false)
 
 
@@ -55,7 +55,7 @@ func _draw() -> void:
 		)
 
 
-func _on_query_can_move() -> void:
+func _do_query_can_move_check() -> void:
 	SignalManager.on_return_query_can_move.emit(__saved_line_coords.size() > 1)
 
 
@@ -96,7 +96,7 @@ func _on_world_left_clicked() -> void:
 			var remaining_dist: float = __actor.max_movement_distance - __get_total_distance(true)
 			remaining_dist = snapped(remaining_dist, 0.1)
 			if remaining_dist == 0:
-				SignalManager.on_print_message_to_log.emit(
+				SignalManager.do_print_message_to_log.emit(
 					"Max Distance Exceeded; Cannot plot course.",
 					Statics.MSG_TYPE.ERROR
 				)
@@ -114,8 +114,20 @@ func _on_world_left_clicked() -> void:
 		%RayCast.position = new_pos
 		var marker: MovementPlotMarker = MOVEMENT_PLOT_MARKER.instantiate()
 		marker.position = new_pos
+		# flip horizontal if necessary
+		__flip_horizontal_if_needed(marker)
 		__plot_markers.append(marker)
 		add_child(marker)
+
+
+func __flip_horizontal_if_needed(marker: MovementPlotMarker) -> void:
+	var origin_x: float
+	if __plot_markers.size() > 0:
+		origin_x = __plot_markers[-1].global_position.x
+	else:
+		origin_x = __actor.global_position.x
+	
+	marker.flip_h = origin_x > marker.global_position.x
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -150,7 +162,7 @@ func _on_stop_player_movement_plotting() -> void:
 	set_deferred("set_process", false)
 
 
-func _on_try_remove_movement_pivot_point() -> void:
+func _do_try_remove_movement_pivot_point() -> void:
 	if __saved_line_coords.size() > 1:
 		__saved_line_coords.pop_back()
 		var marker = __plot_markers.pop_back()
