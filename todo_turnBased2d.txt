@@ -1,14 +1,29 @@
-9
 | TODO 2D TURN BASED |
 -- Reclaimer 2828, from Deuteronomy 28:28 
+
+- 1 unit = 150px (underdisk)
+- mob/actor sprite = 128 px
 
 ` https://graphite.art/ for svgs `
 ` or https://yqnn.github.io/svg-path-editor/  https://editor.method.ac/ svgedit.netlify.app`
 
+
+SVG:
+https://editor.method.ac/ for general
+https://yqnn.github.io/svg-path-editor/ to edit/clean paths directly
+
+`--> https://svgedit.netlify.app/ this one`
 ` https://www.beepbox.co/ for music `
+
+
+retry Boxy SVG
 
 Ctrl-Shift-F search all
 
+
+`SVG`
+-- Edit code directly: https://editsvgcode.com/
+-- Edit/clean paths directly: https://yqnn.github.io/svg-path-editor/ 
 
 Brush size: 2
 Hardness: 75%
@@ -157,6 +172,9 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+
+* remove height/width from underdisk, viewbox should set size
+	-- check all svgs are same
 
 * obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
 	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.

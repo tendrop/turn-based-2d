@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bhn1r8eu0axmo" path="res://scenes/combat/subscenes/player_aiming/player_aiming.tscn" id="8_ne8bf"]
 [ext_resource type="Script" uid="uid://c1cq4lcs1mulh" path="res://scenes/combat/world_navigation.gd" id="8_xb72r"]
 [ext_resource type="PackedScene" uid="uid://cvdxkkex1mrj3" path="res://scenes/combat/subscenes/obstacle/obstacle.tscn" id="9_8vbkd"]
+[ext_resource type="Texture2D" uid="uid://dxpabm8n5xixp" path="res://assets/svgs/obstacles/computer_chip.svg" id="13_3phb2"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_bm35l"]
 vertices = PackedVector2Array(-1263.2109, -699.9531, 1271.7578, -697.03906, 108.14844, -90.85156, 26.9375, -95.82031, 17.351563, -97.85156, -15.3828125, -99.15625, -17.84375, -98.57031, -77.27344, -102.24219, 1262.2266, 704.9531, 101.9375, 89.203125, -1271.7813, 702.03906, -75.71094, 110.390625)
@@ -57,3 +58,7 @@ position = Vector2(-184, 255)
 [node name="Mob2" parent="WorldNavigation" unique_id=1320896995 instance=ExtResource("8_7tpiq")]
 position = Vector2(-186, 455)
 display_name = "MOB2"
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldNavigation" unique_id=498127402]
+position = Vector2(-381, 333)
+texture = ExtResource("13_3phb2")

@@ -1,0 +1,23 @@
+<!-- sample rectangle -->
+<svg width="128" height="128" viewBox="40 20 120 140" xmlns="http://www.w3.org/2000/svg">
+	<path d="m65,40l25,0l0,10l20,0l0,-10l25,0l0,100l-70,0l0,-100z"
+		stroke="white"
+		stroke-width="4"
+		fill="transparent"/>
+  
+	<!-- left-hand rectangles -->
+	<rect stroke-width="4" height="10" width="15" y="60" x="50" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="80" x="50" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="100" x="50" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="120" x="50" stroke="white" fill="transparent"/>
+	
+	<!-- left-hand rectangles -->
+	<rect stroke-width="4" height="10" width="15" y="60" x="135" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="80" x="135" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="100" x="135" stroke="white" fill="transparent"/>
+	<rect stroke-width="4" height="10" width="15" y="120" x="135" stroke="white" fill="transparent"/>
+
+	<!-- inner rectangle -->
+	<rect stroke-width="2" height="60" width="40" y="65" x="80" stroke="white" fill="transparent"/>
+	
+</svg>
