@@ -161,13 +161,13 @@ func _on_mouse_entered() -> void:
 			print("hover -- %s is now medium gray" % self.display_name)
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
+			MouseCursorHandler.toggle_hovering(true)
 
 
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		__is_hovered = false
-		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
+		MouseCursorHandler.toggle_hovering(false)
 		if GameStateManager.selected_object != self:
 			print("hover -- %s is now dark gray" % self.display_name)
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]

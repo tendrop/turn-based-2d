@@ -62,13 +62,13 @@ func _on_static_body_2d_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = true
 		if GameStateManager.selected_object != self:
-			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
+			MouseCursorHandler.toggle_hovering(true)
 
 
 func _on_static_body_2d_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = false
-		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
+		MouseCursorHandler.toggle_hovering(false)
 
 
 func _on_static_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

@@ -122,6 +122,9 @@ var current_game_state: GAME_STATE:
 			SignalManager.on_game_state_changed.emit(new_state)
 
 
+var current_cursor_dragging: bool = false
+
+
 func _ready() -> void:
 	SignalManager.on_return_query_can_move.connect(_on_return_query_can_move)
 	current_action_number = 1

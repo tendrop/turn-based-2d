@@ -207,7 +207,7 @@ func _on_mouse_entered() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = true
 		if GameStateManager.activated_actor != self:
-			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
+			MouseCursorHandler.toggle_hovering(true)
 			if GameStateManager.selected_object != self:
 				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 
@@ -215,7 +215,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	if Statics.mouse_actions_enabled():
 		__is_hovered = false
-		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
+		MouseCursorHandler.toggle_hovering(false)
 		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 			

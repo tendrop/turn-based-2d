@@ -26,7 +26,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 		if not GameStateManager.activated_actor:
 			push_error("PlayerAiming started without an activated actor")
 		else:
-			Statics.handle_mouse_cursor(Input.CURSOR_CROSS)
+			MouseCursorHandler.update_default(MouseCursorHandler.MOUSE_CURSOR.AIMING)
 			__reset_valid_targets(GameStateManager.activated_actor)
 			
 			if __valid_targets.size() == 0:
