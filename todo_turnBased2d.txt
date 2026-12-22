@@ -180,8 +180,10 @@ Style Box (for panels) resource
 
 * obstacles are selectable, targetable, and destroyable (replace a lot of "is Mob" check; will need a check in Statics instead)
 	* no disk, right? so some other way of showing that it's selected -- change color to white. when targetted, red. otherwise, blue.
+	* click-me hand on hover
+	* crosshair cursor when aiming should change to red when over something targetable
+	* plotting movement cursor should be different than crosshair cursor (wide oval with dot in center. arrow/triangle/chevron above dot point down towards doe)
 	~ avoidance should be larger
-
 
 
 

@@ -29,7 +29,7 @@ func _on_action_count_changed(current_actions: int, max_actions: int) -> void:
 
 
 func _on_object_selected(n: Node2D) -> void:
-	if n is Mob or n is Actor:
+	if is_instance_valid(n):
 		%SelectedName.text = n.display_name
 		%SelectedIntegrity.text = "%d/%d" % [n.current_health, n.max_health]
 		if is_instance_valid(__current_selected):

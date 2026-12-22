@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://cvdxkkex1mrj3"]
 
 [ext_resource type="Texture2D" uid="uid://dxpabm8n5xixp" path="res://assets/svgs/obstacles/computer_chip.svg" id="1_l8lo5"]
+[ext_resource type="Script" uid="uid://cur267x2a4htq" path="res://scenes/combat/subscenes/obstacle/obstacle.gd" id="1_r1wua"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bm35l"]
 radius = 113.0
 height = 320.0
 
 [node name="Obstacle" type="Node2D" unique_id=1431285537]
+script = ExtResource("1_r1wua")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=744231662]
 self_modulate = Color(0.39215687, 0.56078434, 1, 1)
 texture = ExtResource("1_l8lo5")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=513886196]
+input_pickable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2072210499]
 shape = SubResource("CapsuleShape2D_bm35l")
@@ -21,3 +24,7 @@ shape = SubResource("CapsuleShape2D_bm35l")
 vertices = PackedVector2Array(0, -170, 105, -130, 105, 130, 0, 170, -105, 130, -105, -130)
 affect_navigation_mesh = true
 avoidance_enabled = false
+
+[connection signal="input_event" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_input_event"]
+[connection signal="mouse_entered" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_mouse_exited"]
