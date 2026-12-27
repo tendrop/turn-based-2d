@@ -180,6 +180,7 @@ Style Box (for panels) resource
 ~ red targeting cursor when hovering over targetable (will need white border)
 
 * movement needs its own cursor
+* drag needs a cursor
 
 * obstacle will be the root parent. make more with different imgs/shapes via inherit from parent + editable children
 

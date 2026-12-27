@@ -3,6 +3,7 @@ extends Node
 const CURSOR_ARROW: Resource = preload("uid://odt5f56xtf1y")
 const CURSOR_POINTING_HAND: Resource = preload("uid://c083cplog5l5m")
 const CURSOR_BAN: Resource = preload("uid://bc6k0j1x8npoo")
+const CURSOR_DRAG: Resource = preload("uid://clelacd357v2o")
 
 
 ## overrides cursor_cross
@@ -31,6 +32,7 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(CURSOR_CROSSHAIRS_EMPTY_SPACE, Input.CURSOR_CROSS, Vector2(16, 16))
 	Input.set_custom_mouse_cursor(CURSOR_BAN, Input.CURSOR_FORBIDDEN, Vector2(16, 16))
 	Input.set_custom_mouse_cursor(CURSOR_CROSSHAIRS_TARGETABLE, Input.CURSOR_BDIAGSIZE, Vector2(16, 16))
+	Input.set_custom_mouse_cursor(CURSOR_DRAG, Input.CURSOR_DRAG, Vector2(16, 16))
 
 
 func reset_cursor() -> void:
