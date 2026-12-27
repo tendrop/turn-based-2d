@@ -1,5 +1,9 @@
 extends Node
 
+const CURSOR_ARROW: Resource = preload("uid://odt5f56xtf1y")
+const CURSOR_POINTING_HAND: Resource = preload("uid://c083cplog5l5m")
+
+
 enum MOUSE_CURSOR { ARROW, DRAGGING, MVMT_PLOTTING, AIMING }
 
 enum AIMING_TYPE { EMPTY_SPACE, TARGETABLE, UNTARGETABLE }
@@ -15,6 +19,10 @@ func _ready() -> void:
 	
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_object_selected.connect(_on_object_selected)
+	
+	# replace default arrow cursor
+	Input.set_custom_mouse_cursor(CURSOR_ARROW, Input.CURSOR_ARROW, Vector2(0,0))
+	Input.set_custom_mouse_cursor(CURSOR_POINTING_HAND, Input.CURSOR_POINTING_HAND, Vector2(14, 1))
 
 
 func reset_cursor() -> void:
@@ -85,6 +93,7 @@ func __update_based_on_current_game_state() -> void:
 		
 		_:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+			
 
 
 func __get_hovered_node() -> Node2D:
