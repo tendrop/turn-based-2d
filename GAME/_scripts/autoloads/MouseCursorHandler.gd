@@ -4,6 +4,7 @@ const CURSOR_ARROW: Resource = preload("uid://odt5f56xtf1y")
 const CURSOR_POINTING_HAND: Resource = preload("uid://c083cplog5l5m")
 const CURSOR_BAN: Resource = preload("uid://bc6k0j1x8npoo")
 const CURSOR_DRAG: Resource = preload("uid://clelacd357v2o")
+const CURSOR_PLOT_MOVEMENT: Resource = preload("uid://5nab7ho6hc7q")
 
 
 ## overrides cursor_cross
@@ -33,6 +34,7 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(CURSOR_BAN, Input.CURSOR_FORBIDDEN, Vector2(16, 16))
 	Input.set_custom_mouse_cursor(CURSOR_CROSSHAIRS_TARGETABLE, Input.CURSOR_BDIAGSIZE, Vector2(16, 16))
 	Input.set_custom_mouse_cursor(CURSOR_DRAG, Input.CURSOR_DRAG, Vector2(16, 16))
+	Input.set_custom_mouse_cursor(CURSOR_PLOT_MOVEMENT, Input.CURSOR_CAN_DROP, Vector2(16, 24))
 
 
 func reset_cursor() -> void:
@@ -109,7 +111,7 @@ func __update_based_on_current_game_state() -> void:
 			Input.set_default_cursor_shape(Input.CURSOR_CROSS)
 		
 		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
-				Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+				Input.set_default_cursor_shape(Input.CURSOR_CAN_DROP)
 		
 		_:
 			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
