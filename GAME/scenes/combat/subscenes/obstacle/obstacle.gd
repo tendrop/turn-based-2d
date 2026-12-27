@@ -3,7 +3,13 @@ class_name Obstacle
 
 signal on_health_changed(whoami: Obstacle, current_health: int, max_health: int)
 
-var __is_hovered: bool = false
+var ___is_hovered: bool = false
+var is_hovered: bool:
+	get:
+		return ___is_hovered
+	set(value):
+		___is_hovered = value
+		MouseCursorHandler.toggle_hovering(value, self)
 
 var display_name: String = "Obstacle"
 
@@ -47,6 +53,11 @@ func _ready() -> void:
 	___current_health = max_health
 	SignalManager.on_object_selected.connect(_on_object_selected)
 
+
+func is_targetable() -> bool:
+	return false
+
+
 func __die() -> void:
 	push_error("obstacle.__die() not implemented")
 
@@ -59,16 +70,11 @@ func _on_object_selected(n: Node2D) -> void:
 
 
 func _on_static_body_2d_mouse_entered() -> void:
-	if Statics.mouse_actions_enabled():
-		__is_hovered = true
-		if GameStateManager.selected_object != self:
-			MouseCursorHandler.toggle_hovering(true)
+	self.is_hovered = true
 
 
 func _on_static_body_2d_mouse_exited() -> void:
-	if Statics.mouse_actions_enabled():
-		__is_hovered = false
-		MouseCursorHandler.toggle_hovering(false)
+	self.is_hovered = false
 
 
 func _on_static_body_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

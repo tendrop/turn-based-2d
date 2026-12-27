@@ -2,11 +2,16 @@ extends Node
 
 const CURSOR_ARROW: Resource = preload("uid://odt5f56xtf1y")
 const CURSOR_POINTING_HAND: Resource = preload("uid://c083cplog5l5m")
+const CURSOR_BAN: Resource = preload("uid://bc6k0j1x8npoo")
+
+
+## overrides cursor_cross
+const CURSOR_CROSSHAIRS_EMPTY_SPACE: Resource = preload("uid://bqq3dwswqmlfo")
+## overrides cursor_bdiagsize
+const CURSOR_CROSSHAIRS_TARGETABLE: Resource = preload("uid://dxpwqomqcrcgt")
 
 
 enum MOUSE_CURSOR { ARROW, DRAGGING, MVMT_PLOTTING, AIMING }
-
-enum AIMING_TYPE { EMPTY_SPACE, TARGETABLE, UNTARGETABLE }
 
 var __current_cursor_dragging: bool = false
 
@@ -23,6 +28,9 @@ func _ready() -> void:
 	# replace default arrow cursor
 	Input.set_custom_mouse_cursor(CURSOR_ARROW, Input.CURSOR_ARROW, Vector2(0,0))
 	Input.set_custom_mouse_cursor(CURSOR_POINTING_HAND, Input.CURSOR_POINTING_HAND, Vector2(14, 1))
+	Input.set_custom_mouse_cursor(CURSOR_CROSSHAIRS_EMPTY_SPACE, Input.CURSOR_CROSS, Vector2(16, 16))
+	Input.set_custom_mouse_cursor(CURSOR_BAN, Input.CURSOR_FORBIDDEN, Vector2(16, 16))
+	Input.set_custom_mouse_cursor(CURSOR_CROSSHAIRS_TARGETABLE, Input.CURSOR_BDIAGSIZE, Vector2(16, 16))
 
 
 func reset_cursor() -> void:
@@ -35,7 +43,12 @@ func reset_cursor() -> void:
 	if is_instance_valid(hovered_node):
 		# hovering something that is not selected
 		if hovered_node != GameStateManager.selected_object:
-			toggle_hovering(true)
+			toggle_hovering(true, hovered_node)
+			return
+		
+		elif GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
+			# hovering over targeted obj, keep red crosshairs
+			Input.set_default_cursor_shape(Input.CURSOR_BDIAGSIZE)
 			return
 	
 	# else whatever state
@@ -58,7 +71,7 @@ func toggle_dragging(is_dragging: bool) -> void:
 		reset_cursor()
 
 
-func toggle_hovering(is_hovering: bool, my_aiming: AIMING_TYPE = AIMING_TYPE.EMPTY_SPACE) -> void:
+func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 	# when dragging, ignore hover changes
 	if __current_cursor_dragging:
 		return
@@ -68,16 +81,21 @@ func toggle_hovering(is_hovering: bool, my_aiming: AIMING_TYPE = AIMING_TYPE.EMP
 	
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_AIMING:
-			match my_aiming:
-				AIMING_TYPE.EMPTY_SPACE:
-					# TODO White crosshairs
-					Input.set_default_cursor_shape(Input.CURSOR_CROSS)
-				AIMING_TYPE.UNTARGETABLE:
-					# TODO ban symbol in yellow
-					Input.set_default_cursor_shape(Input.CURSOR_CROSS)
-				AIMING_TYPE.TARGETABLE:
-					# TODO red crosshairs
-					Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+			if not is_instance_valid(hovered_node):
+				Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+			elif hovered_node is Actor:
+				Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
+			else:
+				if hovered_node.has_method("is_targetable"):
+					if hovered_node.is_targetable():
+						# red crosshairs; can target
+						Input.set_default_cursor_shape(Input.CURSOR_BDIAGSIZE)
+					else:
+						Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
+				else:
+					push_error(
+						"toggle_hovering() called while aiming at node without is_targetable(): %s" %
+						hovered_node.display_name)
 		
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
 			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)

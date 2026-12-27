@@ -49,7 +49,13 @@ var current_health: int:
 
 
 var target: Node2D = null
-var __is_hovered: bool = false
+var ___is_hovered: bool = false
+var is_hovered: bool:
+	get:
+		return ___is_hovered
+	set(value):
+		___is_hovered = value
+		MouseCursorHandler.toggle_hovering(value, self)
 
 @onready var mob_sprite: Sprite2D = %MobSprite
 
@@ -95,7 +101,7 @@ func toggle_is_targetable(can_target: bool) -> void:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 		else:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-	elif __is_hovered:
+	elif self.is_hovered:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 	else:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]	
@@ -142,7 +148,7 @@ func _on_object_selected(n: Node2D) -> void:
 			print("objsel -- %s is now white" % self.display_name)
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-	elif __is_hovered:
+	elif self.is_hovered:
 		print("objsel -- %s is now medium gray" % self.display_name)
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
@@ -155,19 +161,18 @@ func _on_object_selected(n: Node2D) -> void:
 ###########################################################
 
 func _on_mouse_entered() -> void:
+	self.is_hovered = true
 	if Statics.mouse_actions_enabled() or self.is_targetable():
-		__is_hovered = true
 		if GameStateManager.selected_object != self:
 			print("hover -- %s is now medium gray" % self.display_name)
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-			MouseCursorHandler.toggle_hovering(true)
 
 
 func _on_mouse_exited() -> void:
+	self.is_hovered = false
+	MouseCursorHandler.toggle_hovering(false)
 	if Statics.mouse_actions_enabled() or self.is_targetable():
-		__is_hovered = false
-		MouseCursorHandler.toggle_hovering(false)
 		if GameStateManager.selected_object != self:
 			print("hover -- %s is now dark gray" % self.display_name)
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
