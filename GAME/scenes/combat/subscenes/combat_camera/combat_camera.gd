@@ -49,11 +49,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
 			__is_panning = true
-			MouseCursorHandler.update_default(MouseCursorHandler.MOUSE_CURSOR.DRAGGING)
+			MouseCursorHandler.toggle_dragging(true)
 			get_viewport().set_input_as_handled()
 		else:
 			__is_panning = false
-			MouseCursorHandler.update_default(MouseCursorHandler.MOUSE_CURSOR.ARROW)
+			MouseCursorHandler.toggle_dragging(false)
 	elif event is InputEventMouseMotion and __is_panning:
 		var new_pos: Vector2 = self.position + (-event.relative / zoom)
 		set_deferred("position", new_pos)

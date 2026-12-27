@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SignalManager="*uid://bdjyx46vvgloy"
 GameStateManager="*uid://r4c1klqth3lb"
+MouseCursorHandler="*uid://decmhv65yvl5g"
 
 [display]
 
