@@ -173,10 +173,11 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* obstacle to gray
-* LIGHT BLUE is SELECTED (replacing white (and glow on actor))
-* PURPLE/BLUE are for currencies
+* player_aiming.actor_is_facing_target incorrect: going off of midpoint, but should be based on closest edge
 
+* smaller and thicker obstacle crosshairs
+
+* mvmt plot marker should have circle same size as mouse cursor, and then a triangle next to it for direction
 
 ~ "clear selection" should reevaluate cursor
 ~ click mob or obstacle, cursor should turn to arrow (actor ok)

@@ -189,7 +189,7 @@ func _on_object_selected(selected_node: Node2D) -> void:
 func _on_actor_activated(a: Actor) -> void:
 	# underdisk
 	if a == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
 		%BlackBacking.visible = true
 		SignalManager.do_refresh_potential_targets.emit(self)
 	elif self.is_hovered:

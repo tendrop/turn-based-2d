@@ -56,6 +56,8 @@ func _ready() -> void:
 	___current_health = max_health
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
+	__color_sprite(SPRITE_COLORING.IDLE)
+
 
 func is_targetable() -> bool:
 	return __is_targetable
@@ -67,7 +69,7 @@ func toggle_is_targetable(can_target: bool) -> void:
 		%TargettingCrosshairs.visible = false
 		return
 	
-	print("changing b/c targetable toggle")
+	#print("changing b/c targetable toggle")
 	%TargettingCrosshairs.visible = can_target
 	if GameStateManager.selected_object == self:
 		if can_target and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
@@ -89,7 +91,7 @@ func __die() -> void:
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
-	print("changing b/c of game_state")
+	#print("changing b/c of game_state")
 	var display_crosshairs: bool = (new_state == GameStateManager.GAME_STATE.PLAYER_AIMING)
 	if display_crosshairs and is_targetable():
 		%TargettingCrosshairs.visible = true
@@ -104,7 +106,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 		
 
 func _on_object_selected(n: Node2D) -> void:
-	print("changing b/c of obj selected")
+	#print("changing b/c of obj selected")
 	# change crosshair colors
 	if n == self:
 		if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING\
@@ -119,7 +121,7 @@ func _on_object_selected(n: Node2D) -> void:
 		
 
 func __color_sprite(my_color: SPRITE_COLORING) -> void:
-	print(" -- changed to %s" % SPRITE_COLORING.keys()[my_color])
+	#print(" -- changed to %s" % SPRITE_COLORING.keys()[my_color])
 	match my_color:
 		SPRITE_COLORING.IDLE:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
@@ -138,7 +140,7 @@ func _on_static_body_2d_mouse_entered() -> void:
 	self.is_hovered = true
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if GameStateManager.selected_object != self:
-			print("hover start")
+			#print("hover start")
 			__color_sprite(SPRITE_COLORING.HOVER)
 
 
@@ -146,7 +148,7 @@ func _on_static_body_2d_mouse_exited() -> void:
 	self.is_hovered = false
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if GameStateManager.selected_object != self:
-			print("hover stop")
+			#print("hover stop")
 			__color_sprite(SPRITE_COLORING.IDLE)
 
 

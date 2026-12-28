@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Mob
 
+enum SPRITE_COLORING { HOVER, IDLE, SELECTED, TARGETED }
+
 signal on_task_finished
 signal on_health_changed(mob: Mob, current_health: int, max_health: int)
 
@@ -66,7 +68,7 @@ func _ready() -> void:
 	%Movement.setup(self, $MobNavAgent, max_movement_distance)
 	___current_health = max_health
 	$HpLabel.text = "%d" % max_health
-	%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+	__color_sprite(SPRITE_COLORING.IDLE)
 	## IF AVOIDANCE in NavAgent IS ENAABLED (Which it is not right now), then need to use _on_velocity_computed
 	#$MobNavAgent.velocity_computed.connect(_on_velocity_computed)
 	#SignalManager.on_world_rebake_complete.connect(_world_ready_for_movement)
@@ -96,19 +98,33 @@ func toggle_is_targetable(can_target: bool) -> void:
 	%TargettingCrosshairs.visible = can_target
 	if GameStateManager.selected_object == self:
 		if can_target and GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
-			print("%s is now red from toggle_is_targetable" % self.display_name)
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			__color_sprite(SPRITE_COLORING.TARGETED)
 		else:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+			__color_sprite(SPRITE_COLORING.SELECTED)
 	elif self.is_hovered:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		__color_sprite(SPRITE_COLORING.HOVER)
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+		__color_sprite(SPRITE_COLORING.IDLE)
 
 
 func is_targetable() -> bool:
 	return %TargettingCrosshairs.visible
+
+
+func __color_sprite(my_color: SPRITE_COLORING) -> void:
+	match my_color:
+		SPRITE_COLORING.IDLE:
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+		SPRITE_COLORING.HOVER:
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		SPRITE_COLORING.SELECTED:
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+		SPRITE_COLORING.TARGETED:
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 
 
 func __task_finished() -> void:
@@ -141,21 +157,13 @@ func _on_object_selected(n: Node2D) -> void:
 	if n == self:
 		if GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING\
 		and is_targetable():
-			print("objsel -- %s is now red" % self.display_name)
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
+			__color_sprite(SPRITE_COLORING.TARGETED)
 		else:
-			print("objsel -- %s is now white" % self.display_name)
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+			__color_sprite(SPRITE_COLORING.SELECTED)
 	elif self.is_hovered:
-		print("objsel -- %s is now medium gray" % self.display_name)
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+		__color_sprite(SPRITE_COLORING.HOVER)
 	else:
-		print("ojbsel -- %s is now dark gray" % self.display_name)
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
-		%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+		__color_sprite(SPRITE_COLORING.IDLE)
 
 
 ###########################################################
@@ -164,9 +172,10 @@ func _on_mouse_entered() -> void:
 	self.is_hovered = true
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if GameStateManager.selected_object != self:
-			print("hover -- %s is now medium gray" % self.display_name)
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+			__color_sprite(SPRITE_COLORING.HOVER)
+			#print("hover -- %s is now medium gray" % self.display_name)
+			#%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+			#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 
 
 func _on_mouse_exited() -> void:
@@ -174,9 +183,10 @@ func _on_mouse_exited() -> void:
 	MouseCursorHandler.toggle_hovering(false)
 	if Statics.mouse_actions_enabled() or self.is_targetable():
 		if GameStateManager.selected_object != self:
-			print("hover -- %s is now dark gray" % self.display_name)
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+			__color_sprite(SPRITE_COLORING.IDLE)
+			#print("hover -- %s is now dark gray" % self.display_name)
+			#%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+			#%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:

@@ -79,6 +79,8 @@ func __reset_valid_targets(actor_override: Actor) -> void:
 	for n: Node in all_targets:
 		if n is Mob or n is Obstacle:
 			var dist: float = player_pos.distance_to(n.global_position)
+			#print("%s facing correct: %s" % [n.display_name, ___actor_is_facing_target(player_pos, player_facing, n.global_position)])
+			#print("%s has line of sight: %s" % [n.display_name, ___actor_has_line_of_sight(n, player_pos)])
 			if dist <= max_distance \
 			and ___actor_is_facing_target(player_pos, player_facing, n.global_position) \
 			and ___actor_has_line_of_sight(n, player_pos):
