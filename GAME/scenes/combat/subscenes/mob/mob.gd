@@ -104,7 +104,7 @@ func toggle_is_targetable(can_target: bool) -> void:
 	elif self.is_hovered:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 	else:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]	
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 
 
 func is_targetable() -> bool:

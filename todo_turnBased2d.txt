@@ -173,6 +173,11 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* obstacle to gray
+* LIGHT BLUE is SELECTED (replacing white (and glow on actor))
+* PURPLE/BLUE are for currencies
+
+
 ~ "clear selection" should reevaluate cursor
 ~ click mob or obstacle, cursor should turn to arrow (actor ok)
 
@@ -181,6 +186,9 @@ Style Box (for panels) resource
 
 ~ movement needs its own cursor
 ~ drag needs a cursor
+
+* obstacle needs "toggle_is_targetable(bool)" method
+	-- needs to work with GameStateManager.try_select_object()
 
 * obstacle will be the root parent. make more with different imgs/shapes via inherit from parent + editable children
 

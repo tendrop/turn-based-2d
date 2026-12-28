@@ -9,7 +9,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
 radius = 75.0
 
-[node name="Mob" type="CharacterBody2D" unique_id=81382257 groups=["enemy_mobs"]]
+[node name="Mob" type="CharacterBody2D" unique_id=81382257 groups=["enemy_mobs", "player_can_target"]]
 input_pickable = true
 motion_mode = 1
 safe_margin = 0.1
