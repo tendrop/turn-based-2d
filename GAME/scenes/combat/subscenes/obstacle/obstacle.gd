@@ -124,16 +124,16 @@ func __color_sprite(my_color: SPRITE_COLORING) -> void:
 	#print(" -- changed to %s" % SPRITE_COLORING.keys()[my_color])
 	match my_color:
 		SPRITE_COLORING.IDLE:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_66]
 			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.BLUE]
 		SPRITE_COLORING.HOVER:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.BLUE_HOVER]
 		SPRITE_COLORING.SELECTED:
 			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
 		SPRITE_COLORING.TARGETED:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
-			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.BLUE]
 
 
 func _on_static_body_2d_mouse_entered() -> void:
