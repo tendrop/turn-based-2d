@@ -1,5 +1,1 @@
-<svg viewBox="-3 -3 38 38" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-  <polygon points="11,2 11,30 27,16"
-           fill="#A8A8A8" stroke="white" stroke-width="6"
-           />
-</svg>
+<svg viewBox="0 0 48 48" stroke-width="2.5" stroke="#fff" xmlns="http://www.w3.org/2000/svg"><polygon points="32 14 32 34 44 24" fill="#fff" stroke-width="4"/><circle r="8" cx="24" cy="24" fill="#000" stroke="#fff" stroke-width="4"/></svg>

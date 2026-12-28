@@ -175,9 +175,9 @@ Style Box (for panels) resource
 
 * player_aiming.actor_is_facing_target incorrect: going off of midpoint, but should be based on closest edge
 
-* smaller and thicker obstacle crosshairs
+~ smaller and thicker obstacle crosshairs
 
-* mvmt plot marker should have circle same size as mouse cursor, and then a triangle next to it for direction
+~ mvmt plot marker should have circle same size as mouse cursor, and then a triangle next to it for direction
 
 ~ "clear selection" should reevaluate cursor
 ~ click mob or obstacle, cursor should turn to arrow (actor ok)
