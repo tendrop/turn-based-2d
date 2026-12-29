@@ -1,7 +1,7 @@
 extends Node2D
 
 
-var __valid_targets: Array[Mob] = []
+var __valid_targets: Array[Node2D] = []
 
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _on_object_selected(n: Node2D) -> void:
 		if n is Actor:
 			__reset_valid_targets(n)
 		else:
-			for m: Mob in __valid_targets:
+			for m: Node2D in __valid_targets:
 				m.toggle_is_targetable(false)
 			__valid_targets = []
 
@@ -26,7 +26,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 		if not GameStateManager.activated_actor:
 			push_error("PlayerAiming started without an activated actor")
 		else:
-			Statics.handle_mouse_cursor(Input.CURSOR_CROSS)
+			#MouseCursorHandler.update_default(MouseCursorHandler.MOUSE_CURSOR.AIMING)
 			__reset_valid_targets(GameStateManager.activated_actor)
 			
 			if __valid_targets.size() == 0:
@@ -54,9 +54,9 @@ func _do_refresh_potential_targets(a: Actor) -> void:
 	if is_instance_valid(a):
 		__reset_valid_targets(a)
 	else:
-		for m: Mob in __valid_targets:
-			if is_instance_valid(m):
-				m.toggle_is_targetable(false)
+		for n: Node2D in __valid_targets:
+			if is_instance_valid(n):
+				n.toggle_is_targetable(false)
 		SignalManager.on_potential_targets_refesh_finished.emit()
 
 
@@ -72,43 +72,59 @@ func __reset_valid_targets(actor_override: Actor) -> void:
 		return
 	
 	var max_distance: float = (my_actor.max_attack_range + 0.5) * Statics.PIXELS_TO_UNITS_CONVERSION
-	var player_pos: Vector2 = my_actor.global_position
-	var player_facing: Statics.FACING = my_actor.current_facing()
-	var all_targets: Array[Node] = get_tree().get_nodes_in_group("enemy_mobs")
+	#var player_pos: Vector2 = my_actor.global_position
+	#var player_facing: Statics.FACING = my_actor.current_facing()
+	var all_targets: Array[Node] = get_tree().get_nodes_in_group("player_can_target")
 	
 	for n: Node in all_targets:
-		if n is Mob:
-			var dist: float = player_pos.distance_to(n.global_position)
-			if dist <= max_distance \
-			and ___player_is_facing_mob(player_pos, player_facing, n.global_position) \
-			and ___actor_has_line_of_sight(n, player_pos):
+		if n is Mob or n is Obstacle:
+			if Statics.target_is_targetable(my_actor, n, max_distance, $LosChecker):
 				__valid_targets.append(n)
 				n.toggle_is_targetable(true)
 			else:
 				n.toggle_is_targetable(false)
+			
+			#var dist: float = player_pos.distance_to(n.global_position)
+			##print("%s facing correct: %s" % [n.display_name, ___actor_is_facing_target(player_pos, player_facing, n.global_position)])
+			##print("%s has line of sight: %s" % [n.display_name, ___actor_has_line_of_sight(n, player_pos)])
+			#if dist <= max_distance \
+			#and ___actor_is_facing_target(player_pos, player_facing, n.global_position) \
+			#and ___actor_has_line_of_sight(n, player_pos):
+				#__valid_targets.append(n)
+				#n.toggle_is_targetable(true)
+			#else:
+				#n.toggle_is_targetable(false)
+		else:
+			push_error("Unknown node class in group 'player_can_target': %s" % n)
 	
 	SignalManager.on_potential_targets_refesh_finished.emit()
 
 
-func ___player_is_facing_mob(actor_pos: Vector2, actor_facing: Statics.FACING, mob_pos: Vector2) -> bool:
-	#print("facing is %s" % Statics.FACING.keys()[actor_facing])
-	var direction: Vector2 = mob_pos - actor_pos
-	var mob_side: Statics.FACING = Statics.FACING.LEFT
-	if direction.x >= 0:
-		mob_side = Statics.FACING.RIGHT
-	
-	return actor_facing == mob_side
-
-
-func ___actor_has_line_of_sight(mob: Mob, actor_pos: Vector2) -> bool:
-	$LosChecker.global_position = actor_pos
-	$LosChecker.target_position = mob.global_position - $LosChecker.global_position
-	$LosChecker.add_exception(mob)
-	$LosChecker.force_raycast_update()
-	
-	if $LosChecker.is_colliding():
-		$LosChecker.clear_exceptions()
-		return false
-	else:
-		$LosChecker.clear_exceptions()
-		return true
+#func ___actor_is_facing_target(actor_pos: Vector2, actor_facing: Statics.FACING, target_pos: Vector2) -> bool:
+	##print("facing is %s" % Statics.FACING.keys()[actor_facing])
+	#var direction: Vector2 = target_pos - actor_pos
+	#var target_side: Statics.FACING = Statics.FACING.LEFT
+	#if direction.x >= 0:
+		#target_side = Statics.FACING.RIGHT
+	#
+	#return actor_facing == target_side
+#
+#
+#func ___actor_has_line_of_sight(target: Node2D, actor_pos: Vector2) -> bool:
+	#$LosChecker.global_position = actor_pos
+	#$LosChecker.target_position = target.global_position - $LosChecker.global_position
+	#if target is Mob:
+		#$LosChecker.add_exception(target)
+	#elif target is Obstacle:
+		#$LosChecker.add_exception(target.pass_my_collision_body())
+	#else:
+		#push_error("unknown target type in player_aiming.___actor_has_line_of_sight")
+	#
+	#$LosChecker.force_raycast_update()
+	#
+	#if $LosChecker.is_colliding():
+		#$LosChecker.clear_exceptions()
+		#return false
+	#else:
+		#$LosChecker.clear_exceptions()
+		#return true

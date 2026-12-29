@@ -34,7 +34,13 @@ var __collider_global_pos: Vector2
 var __stuck_frames: int = 0
 const MAX_STUCK_FRAMES: int = 5
 
-var __is_hovered: bool = false
+var ___is_hovered: bool = false
+var is_hovered: bool:
+	get:
+		return ___is_hovered
+	set(value):
+		___is_hovered = value
+		MouseCursorHandler.toggle_hovering(value, self)
 
 func _ready() -> void:
 	___current_health = max_health
@@ -142,7 +148,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 
 ## each Actor-child should overwrite this with their own unique attack
-func do_attack(target: Mob) -> void:
+func do_attack(target: Node2D) -> void:
 	SignalManager.do_print_message_to_log.emit(
 		"[Action #%d]: %s Task #%d => ATTACK" % [
 			GameStateManager.current_action_number,
@@ -174,7 +180,7 @@ func _on_object_selected(selected_node: Node2D) -> void:
 	if GameStateManager.activated_actor != self:
 		if selected_node == self:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.WHITE]
-		elif __is_hovered:
+		elif self.is_hovered:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 		else:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
@@ -183,10 +189,10 @@ func _on_object_selected(selected_node: Node2D) -> void:
 func _on_actor_activated(a: Actor) -> void:
 	# underdisk
 	if a == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
 		%BlackBacking.visible = true
 		SignalManager.do_refresh_potential_targets.emit(self)
-	elif __is_hovered:
+	elif self.is_hovered:
 		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 		%BlackBacking.visible = false
 	else:
@@ -204,18 +210,17 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 
 func _on_mouse_entered() -> void:
-	if Statics.mouse_actions_enabled():
-		__is_hovered = true
-		if GameStateManager.activated_actor != self:
-			Statics.handle_mouse_cursor(Input.CURSOR_POINTING_HAND)
-			if GameStateManager.selected_object != self:
-				%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
+	self.is_hovered = true
+	if Statics.mouse_actions_enabled() \
+	and GameStateManager.activated_actor != self \
+	and GameStateManager.selected_object != self:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 
 
 func _on_mouse_exited() -> void:
-	if Statics.mouse_actions_enabled():
-		__is_hovered = false
-		Statics.handle_mouse_cursor(Input.CURSOR_ARROW)
-		if GameStateManager.activated_actor != self and GameStateManager.selected_object != self:
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
+	self.is_hovered = false
+	if Statics.mouse_actions_enabled() \
+	and GameStateManager.activated_actor != self \
+	and GameStateManager.selected_object != self:
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_75]
 			

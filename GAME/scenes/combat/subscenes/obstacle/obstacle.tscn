@@ -1,20 +1,175 @@
 [gd_scene format=3 uid="uid://cvdxkkex1mrj3"]
 
-[ext_resource type="Texture2D" uid="uid://cyrffxtp002o3" path="res://assets/pngs/temp_obstacle_128.png" id="1_l8lo5"]
+[ext_resource type="Texture2D" uid="uid://dxpabm8n5xixp" path="res://assets/svgs/obstacles/computer_chip.svg" id="1_l8lo5"]
+[ext_resource type="Script" uid="uid://cur267x2a4htq" path="res://scenes/combat/subscenes/obstacle/obstacle.gd" id="1_r1wua"]
+[ext_resource type="Texture2D" uid="uid://b7mtg4osos2if" path="res://assets/svgs/underdisk_related/obstacle_crosshair.svg" id="3_ev7lo"]
 
-[node name="Obstacle" type="Node2D" unique_id=1431285537]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bm35l"]
+radius = 113.0
+height = 320.0
+
+[sub_resource type="Animation" id="Animation_ev7lo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HpLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_utr7v"]
+resource_name = "death"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HpLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"__death_animation_finished"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2g8io"]
+_data = {
+&"RESET": SubResource("Animation_ev7lo"),
+&"death": SubResource("Animation_utr7v")
+}
+
+[node name="Obstacle" type="Node2D" unique_id=1431285537 groups=["player_can_target"]]
+script = ExtResource("1_r1wua")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=744231662]
 self_modulate = Color(0.39215687, 0.56078434, 1, 1)
-position = Vector2(8, 0)
 texture = ExtResource("1_l8lo5")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=513886196]
+unique_name_in_owner = true
+input_pickable = true
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=269740291]
-polygon = PackedVector2Array(-8, -62, 11, -58, 43, -29, 49, -15, 36, 10, 31, 27, 26, 52, 6, 60, -18, 65, -36, 63, -60, 39, -58, 16, -56, -7, -58, -33, -50, -59, -33, -63)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2072210499]
+shape = SubResource("CapsuleShape2D_bm35l")
+
+[node name="RightSideMarker" type="Marker2D" parent="Sprite2D/StaticBody2D" unique_id=1987014444]
+unique_name_in_owner = true
+position = Vector2(107, 0)
+
+[node name="LeftSideMarker" type="Marker2D" parent="Sprite2D/StaticBody2D" unique_id=556791765]
+unique_name_in_owner = true
+position = Vector2(-107, 0)
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=493854949]
-vertices = PackedVector2Array(-55, -64, 59, -57, 55, 59, -54, 72)
+vertices = PackedVector2Array(0, -170, 105, -130, 105, 130, 0, 170, -105, 130, -105, -130)
 affect_navigation_mesh = true
 avoidance_enabled = false
+
+[node name="TargettingCrosshairs" type="Sprite2D" parent="." unique_id=1625288082]
+unique_name_in_owner = true
+visible = false
+texture = ExtResource("3_ev7lo")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=723145589]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HurtBox" unique_id=1738749510]
+polygon = PackedVector2Array(14, -124, 33, -143, 67, -144, 104, -92, 105, 82, 57, 143, -58, 144, -105, 83, -105, -93, -67, -143, -34, -143, -13, -123)
+
+[node name="HpLabel" type="Label" parent="." unique_id=846619532]
+z_index = 11
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+text = "XX"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2132670474]
+libraries/ = SubResource("AnimationLibrary_2g8io")
+
+[connection signal="input_event" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_input_event"]
+[connection signal="mouse_entered" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Sprite2D/StaticBody2D" to="." method="_on_static_body_2d_mouse_exited"]

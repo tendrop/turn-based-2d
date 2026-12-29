@@ -1,0 +1,14 @@
+<svg viewBox="0 0 250 300" xmlns="http://www.w3.org/2000/svg">
+	<path d="M40 30V270H70V290H180V270H210V30H190V10H160L140 30H110L90 10H60V30Z" stroke="white" stroke-width="5" fill="none" />
+	<!--left-hand nodes-->
+	<rect width="120" height="171.5" fill="none" stroke="white" stroke-width="5" x="65" y="65" />
+	<line x1="20" x2="40" y1="70" y2="70" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="120" y2="120" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="170" y2="170" stroke="white" stroke-width="25" />
+	<line x1="20" x2="40" y1="220" y2="220" stroke="white" stroke-width="25" />
+	<!--right-hand nodes -->
+	<line x1="210" x2="230" y1="70" y2="70" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="120" y2="120" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="170" y2="170" stroke="white" stroke-width="25" />
+	<line x1="210" x2="230" y1="220" y2="220" stroke="white" stroke-width="25" />
+</svg>

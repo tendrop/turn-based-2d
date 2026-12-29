@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyrffxtp002o3"
-path="res://.godot/imported/temp_obstacle_128.png-063f1b31ee26041ff28cc87ce0a07350.ctex"
+uid="uid://dxpabm8n5xixp"
+path="res://.godot/imported/computer_chip.svg-303fe16e5d7a1a287ff1720d237c06ee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pngs/temp_obstacle_128.png"
-dest_files=["res://.godot/imported/temp_obstacle_128.png-063f1b31ee26041ff28cc87ce0a07350.ctex"]
+source_file="res://assets/svgs/obstacles/computer_chip.svg"
+dest_files=["res://.godot/imported/computer_chip.svg-303fe16e5d7a1a287ff1720d237c06ee.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

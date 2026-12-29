@@ -56,10 +56,10 @@ var current_cycle: int:
 		SignalManager.on_cycle_count_changed.emit(value)
 
 ## EMENY ACTIONS
-var total_enemy_actions: int = 2
+var total_enemy_actions: int = 1
 
 ## PLAYER ACTIONS
-var max_actions: int = 2
+var max_actions: int = 1
 var ___current_action_number: int = 1
 var current_action_number: int:
 	get:
@@ -181,7 +181,7 @@ func _on_return_query_can_move(can_move: bool) -> void:
 
 
 func try_start_player_attacking() -> void:
-	if selected_object is Mob:
+	if selected_object.has_method("is_targetable") and selected_object.is_targetable():
 		current_game_state = GAME_STATE.PLAYER_ATTACKING
 		activated_actor.do_attack(selected_object)
 	else:

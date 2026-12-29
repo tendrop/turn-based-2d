@@ -1,0 +1,143 @@
+class_name Statics
+
+const PIXELS_TO_UNITS_CONVERSION: float = 150.0
+const REACHED_DESTINATION_THRESHOLD: float = 5.0
+const MOVEMENT_SPEED: float = 200.0
+const UNIT_SCALE: float = 1.0
+
+enum FACING { LEFT, RIGHT }
+
+enum PROJECTILES { PLAYER_BALL }
+
+enum PLAYER_TASK {
+	NONE,
+	MOVE,
+	INFILTRATE,
+	ATTACK
+}
+
+enum ENEMY_TASK {
+	MOVE
+}
+
+enum MSG_TYPE {
+	INFO,
+	ERROR
+}
+
+enum GROUPS {
+	PLAYER_ACTORS,
+	ENEMY_MOBS
+}
+
+
+enum COLORS {
+	YELLOW,
+	ORANGE,
+	RED,
+	PURPLE,
+	BLUE,
+	BLUE_HOVER,
+	LIGHT_BLUE,
+	INDIGLO,
+	GRAY_85,
+	GRAY_75,
+	GRAY_66,
+	GRAY_50,
+	GRAY_33,
+	GRAY_25,
+	WHITE,
+	WHITE_TRANSPARENT_50,
+	WHITE_TRANSPARENT_75
+}
+
+const ColorDict: Dictionary[COLORS, Color] = {
+	COLORS.YELLOW: Color("ffb000"),
+	COLORS.ORANGE: Color("FE6100"),
+	COLORS.RED: Color("DC267F"),
+	COLORS.PURPLE: Color("785EF0"),
+	COLORS.BLUE: Color("648FFF"),
+	COLORS.BLUE_HOVER: Color("#92b1ff"), # 30% lightened
+	COLORS.INDIGLO: Color("00ffb0"),
+	COLORS.GRAY_85: Color("262626"),
+	COLORS.GRAY_75: Color("404040"),
+	COLORS.GRAY_66: Color("545454"),
+	COLORS.GRAY_50: Color("808080"),
+	COLORS.GRAY_33: Color("A8A8A8"),
+	COLORS.GRAY_25: Color("C0C0C0"),
+	COLORS.WHITE: Color("FFFFFF"),
+	COLORS.WHITE_TRANSPARENT_75: Color(1, 1, 1, 0.75),
+	COLORS.WHITE_TRANSPARENT_50: Color(1, 1, 1, 0.5)
+}
+
+
+static func mouse_actions_enabled() -> bool:
+	match GameStateManager.current_game_state:
+		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
+			return true
+		_:
+			return false
+			
+static func has_reached_current_destination(my_global_pos: Vector2, destination_pos: Vector2) -> bool:
+	#print(my_global_pos.distance_to(destination_pos))
+	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD
+	
+
+static func target_is_targetable(source: Node2D, target: Node2D, max_distance: float, los_checker: RayCast2D) -> bool:
+	var dist: float = source.global_position.distance_to(target.global_position)
+	
+	if dist <= max_distance \
+	and __is_facing_target(source, target) \
+	and __has_line_of_sight(source.global_position, target, los_checker):
+		return true
+	else:
+		return false
+
+
+static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
+	var source_facing: FACING = source.current_facing()
+	var source_pos: Vector2 = source.global_position
+	
+	var target_offset: Vector2 
+	if target is Mob:
+		target_offset = target.global_position
+		## offset by the edge of the underdisk, which is half a unit
+		if source_facing == FACING.RIGHT:
+			target_offset.x += (PIXELS_TO_UNITS_CONVERSION / 2)
+		else:
+			target_offset.x -= (PIXELS_TO_UNITS_CONVERSION / 2)
+	elif target is Obstacle:
+		target_offset = target.get_side_global_position(source_facing)
+		
+	
+	var direction: Vector2 = target_offset - source_pos
+	var target_side: Statics.FACING = Statics.FACING.LEFT
+	if direction.x >= 0:
+		target_side = Statics.FACING.RIGHT
+	
+	#print("%s facing %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#source_facing == target_side])
+	
+	return source_facing == target_side
+
+
+static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker: RayCast2D) -> bool:
+	los_checker.global_position = source_pos
+	los_checker.target_position = target.global_position - source_pos
+	if target is Mob:
+		los_checker.add_exception(target)
+	elif target is Obstacle:
+		los_checker.add_exception(target.pass_my_collision_body())
+	else:
+		push_error("unknown target type in Statics.__has_line_of_sight(): %s" % target)
+		
+	los_checker.force_raycast_update()
+	
+	if los_checker.is_colliding():
+		los_checker.clear_exceptions()
+		return false
+	else:
+		los_checker.clear_exceptions()
+		return true
