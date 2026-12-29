@@ -86,6 +86,13 @@ func pass_my_collision_body() -> StaticBody2D:
 	return %StaticBody2D
 
 
+func get_side_global_position(my_side: Statics.FACING) -> Vector2:
+	if my_side == Statics.FACING.LEFT:
+		return %LeftSideMarker.global_position
+	else:
+		return %RightSideMarker.global_position
+
+
 func __die() -> void:
 	push_error("obstacle.__die() not implemented")
 

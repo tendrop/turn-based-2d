@@ -22,6 +22,14 @@ input_pickable = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2072210499]
 shape = SubResource("CapsuleShape2D_bm35l")
 
+[node name="RightSideMarker" type="Marker2D" parent="Sprite2D/StaticBody2D" unique_id=1987014444]
+unique_name_in_owner = true
+position = Vector2(107, 0)
+
+[node name="LeftSideMarker" type="Marker2D" parent="Sprite2D/StaticBody2D" unique_id=556791765]
+unique_name_in_owner = true
+position = Vector2(-107, 0)
+
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=493854949]
 vertices = PackedVector2Array(0, -170, 105, -130, 105, 130, 0, 170, -105, 130, -105, -130)
 affect_navigation_mesh = true

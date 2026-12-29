@@ -84,22 +84,41 @@ static func has_reached_current_destination(my_global_pos: Vector2, destination_
 	
 
 static func target_is_targetable(source: Node2D, target: Node2D, max_distance: float, los_checker: RayCast2D) -> bool:
-	var source_facing: FACING = source.current_facing()
 	var dist: float = source.global_position.distance_to(target.global_position)
 	
 	if dist <= max_distance \
-	and __is_facing_target(source.global_position, source_facing, target.global_position) \
+	and __is_facing_target(source, target) \
 	and __has_line_of_sight(source.global_position, target, los_checker):
 		return true
 	else:
 		return false
 
 
-static func __is_facing_target(source_pos: Vector2, source_facing: FACING, target_pos: Vector2) -> bool:
-	var direction: Vector2 = target_pos - source_pos
+static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
+	var source_facing: FACING = source.current_facing()
+	var source_pos: Vector2 = source.global_position
+	
+	var target_offset: Vector2 
+	if target is Mob:
+		target_offset = target.global_position
+		## offset by the edge of the underdisk, which is half a unit
+		if source_facing == FACING.RIGHT:
+			target_offset.x += (PIXELS_TO_UNITS_CONVERSION / 2)
+		else:
+			target_offset.x -= (PIXELS_TO_UNITS_CONVERSION / 2)
+	elif target is Obstacle:
+		target_offset = target.get_side_global_position(source_facing)
+		
+	
+	var direction: Vector2 = target_offset - source_pos
 	var target_side: Statics.FACING = Statics.FACING.LEFT
 	if direction.x >= 0:
 		target_side = Statics.FACING.RIGHT
+	
+	#print("%s facing %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#source_facing == target_side])
 	
 	return source_facing == target_side
 
