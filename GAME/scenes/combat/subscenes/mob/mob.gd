@@ -133,10 +133,14 @@ func __task_finished() -> void:
 
 
 func __die() -> void:
-	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
-	SignalManager.do_print_message_to_log.emit("%s has died", Statics.MSG_TYPE.INFO)
 	if GameStateManager.selected_object == self:
 		GameStateManager.try_select_object(null)
+	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
+	$AnimationPlayer.play("death")
+
+
+func __death_animation_finished() -> void:
+	SignalManager.do_print_message_to_log.emit("%s was destroyed" % self.display_name, Statics.MSG_TYPE.INFO)
 	queue_free()
 
 #######################################

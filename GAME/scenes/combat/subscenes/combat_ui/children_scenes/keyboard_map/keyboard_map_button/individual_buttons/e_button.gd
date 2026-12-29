@@ -16,7 +16,7 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			await get_tree().create_timer(0.2).timeout
 			%CurrentAction.text = "Confirm\nAttack"
 			toggle_enabled(
-				GameStateManager.selected_object is Mob
+				GameStateManager.selected_object.has_method("is_targetable")
 				and GameStateManager.selected_object.is_targetable()
 			)
 		_:

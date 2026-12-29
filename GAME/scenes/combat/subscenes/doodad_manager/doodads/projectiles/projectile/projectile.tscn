@@ -20,8 +20,8 @@ texture = ExtResource("2_au3ow")
 
 [node name="BallArea" type="Area2D" parent="BallSprite" unique_id=938011844]
 scale = Vector2(1.3793105, 1.3793105)
-collision_layer = 4
-collision_mask = 2
+collision_layer = 2
+collision_mask = 4
 monitoring = false
 monitorable = false
 

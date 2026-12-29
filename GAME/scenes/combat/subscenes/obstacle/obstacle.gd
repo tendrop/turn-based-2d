@@ -15,7 +15,7 @@ var is_hovered: bool:
 
 var display_name: String = "Obstacle"
 
-var max_health: int = 20
+var max_health: int = 5
 
 var ___current_health: int = 0
 var current_health: int:
@@ -54,6 +54,7 @@ var __is_targetable: bool = false
 
 func _ready() -> void:
 	___current_health = max_health
+	$HpLabel.text = "%d" % max_health
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	__color_sprite(SPRITE_COLORING.IDLE)
@@ -94,8 +95,15 @@ func get_side_global_position(my_side: Statics.FACING) -> Vector2:
 
 
 func __die() -> void:
-	push_error("obstacle.__die() not implemented")
+	if GameStateManager.selected_object == self:
+		GameStateManager.try_select_object(null)
+	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.BLUE)
+	$AnimationPlayer.play("death")
 
+
+func __death_animation_finished() -> void:
+	SignalManager.do_print_message_to_log.emit("%s was destroyed" % self.display_name, Statics.MSG_TYPE.INFO)
+	queue_free()
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 	#print("changing b/c of game_state")

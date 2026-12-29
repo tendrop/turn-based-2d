@@ -148,7 +148,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 
 
 ## each Actor-child should overwrite this with their own unique attack
-func do_attack(target: Mob) -> void:
+func do_attack(target: Node2D) -> void:
 	SignalManager.do_print_message_to_log.emit(
 		"[Action #%d]: %s Task #%d => ATTACK" % [
 			GameStateManager.current_action_number,

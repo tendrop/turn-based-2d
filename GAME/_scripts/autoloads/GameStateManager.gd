@@ -181,7 +181,7 @@ func _on_return_query_can_move(can_move: bool) -> void:
 
 
 func try_start_player_attacking() -> void:
-	if selected_object is Mob:
+	if selected_object.has_method("is_targetable") and selected_object.is_targetable():
 		current_game_state = GAME_STATE.PLAYER_ATTACKING
 		activated_actor.do_attack(selected_object)
 	else:

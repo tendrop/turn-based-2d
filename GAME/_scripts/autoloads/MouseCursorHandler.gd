@@ -49,10 +49,13 @@ func reset_cursor() -> void:
 		if hovered_node != GameStateManager.selected_object:
 			toggle_hovering(true, hovered_node)
 			return
-		
+			
 		elif GameStateManager.current_game_state == GameStateManager.GAME_STATE.PLAYER_AIMING:
 			# hovering over targeted obj, keep red crosshairs
-			Input.set_default_cursor_shape(Input.CURSOR_BDIAGSIZE)
+			if hovered_node is Actor:
+				Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
+			else:
+				Input.set_default_cursor_shape(Input.CURSOR_BDIAGSIZE)
 			return
 	
 	# else whatever state
