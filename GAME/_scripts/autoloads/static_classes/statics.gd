@@ -81,3 +81,44 @@ static func mouse_actions_enabled() -> bool:
 static func has_reached_current_destination(my_global_pos: Vector2, destination_pos: Vector2) -> bool:
 	#print(my_global_pos.distance_to(destination_pos))
 	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD
+	
+
+static func target_is_targetable(source: Node2D, target: Node2D, max_distance: float, los_checker: RayCast2D) -> bool:
+	var source_facing: FACING = source.current_facing()
+	var dist: float = source.global_position.distance_to(target.global_position)
+	
+	if dist <= max_distance \
+	and __is_facing_target(source.global_position, source_facing, target.global_position) \
+	and __has_line_of_sight(source.global_position, target, los_checker):
+		return true
+	else:
+		return false
+
+
+static func __is_facing_target(source_pos: Vector2, source_facing: FACING, target_pos: Vector2) -> bool:
+	var direction: Vector2 = target_pos - source_pos
+	var target_side: Statics.FACING = Statics.FACING.LEFT
+	if direction.x >= 0:
+		target_side = Statics.FACING.RIGHT
+	
+	return source_facing == target_side
+
+
+static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker: RayCast2D) -> bool:
+	los_checker.global_position = source_pos
+	los_checker.target_position = target.global_position - source_pos
+	if target is Mob:
+		los_checker.add_exception(target)
+	elif target is Obstacle:
+		los_checker.add_exception(target.pass_my_collision_body())
+	else:
+		push_error("unknown target type in Statics.__has_line_of_sight(): %s" % target)
+		
+	los_checker.force_raycast_update()
+	
+	if los_checker.is_colliding():
+		los_checker.clear_exceptions()
+		return false
+	else:
+		los_checker.clear_exceptions()
+		return true
