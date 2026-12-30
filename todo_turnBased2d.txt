@@ -173,7 +173,7 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* actors aren't showing floating combat text when taking damaage
+~ actors aren't showing floating combat text when taking damaage
 
 * when choosing facing direction during actor movement, should be in relation to last plot point instead of pure directional movement
 	-- b/c sliding around obstacle can do weird things to movement direction

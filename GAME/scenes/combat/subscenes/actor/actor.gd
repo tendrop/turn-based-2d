@@ -16,8 +16,11 @@ var current_health: int:
 	get:
 		return ___current_health
 	set(value):
+		var prev_health: int = ___current_health
 		___current_health = clampi(value, 0, max_health)
 		on_health_changed.emit(self, ___current_health, max_health)
+		Statics.health_changed_floating_combat_text(prev_health, ___current_health, self.global_position)
+		
 		if ___current_health == 0:
 			__die()
 		else:

@@ -158,3 +158,24 @@ static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker
 	else:
 		los_checker.clear_exceptions()
 		return true
+
+
+static func health_changed_floating_combat_text(prev_health: int, current_health: int, global_pos: Vector2) -> void:
+	# floating combat text
+		if prev_health ==current_health:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"0", 
+				Statics.COLORS.YELLOW)
+		elif prev_health > current_health:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"%d" % (current_health - prev_health),
+				Statics.COLORS.RED
+			)
+		else:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"+%d" % (current_health - prev_health),
+				Statics.COLORS.WHITE
+			)
