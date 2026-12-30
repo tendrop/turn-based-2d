@@ -11,7 +11,7 @@ signal on_health_changed(mob: Mob, current_health: int, max_health: int)
 @export var max_movement_distance: float = 5.0
 @export var max_attack_range: float = 5.0
 @export var max_health: int = 10
-@export var damage: int = 4
+@export var damage: int = 5
 
 
 enum MOBSTATE { IDLE,  MOVING }

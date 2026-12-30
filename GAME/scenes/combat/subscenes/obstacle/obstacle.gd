@@ -15,7 +15,7 @@ var is_hovered: bool:
 
 var display_name: String = "Obstacle"
 
-var max_health: int = 5
+var max_health: int = 25
 
 var ___current_health: int = 0
 var current_health: int:

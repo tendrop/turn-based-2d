@@ -175,8 +175,7 @@ Style Box (for panels) resource
 
 ~ mobs can shoot
 
-* actor take damage message appearing after dead
-	* mob fires upon dead actor
+* start cycle 2 message not appearing, and screen not going back to black
 
 * when movement plotting, currently allows you to plot under the underdisk
 
