@@ -17,6 +17,13 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			%TurnBanner.visible = true
 			RenderingServer.set_default_clear_color(Color("#0f0000"))
 			%TurnBannerTimer.start()
+		GameStateManager.GAME_STATE.PLAYER_IDLE:
+			if GameStateManager.previous_game_state == GameStateManager.GAME_STATE.ENEMY_TURN:
+				%TurnBanner.text = "BEGIN CYCLE #%d" % GameStateManager.current_cycle
+				%TurnBanner.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+				%TurnBanner.visible = true
+				RenderingServer.set_default_clear_color(Color("#000000"))
+				%TurnBannerTimer.start()
 
 
 func _on_action_count_changed(current_actions: int, max_actions: int) -> void:

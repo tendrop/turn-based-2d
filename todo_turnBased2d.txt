@@ -173,9 +173,9 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-~ mobs can shoot
+* death animation flips the scale.x back to normal, so always facing default direction as it dies
 
-* start cycle 2 message not appearing, and screen not going back to black
+~ mobs can shoot
 
 * when movement plotting, currently allows you to plot under the underdisk
 
