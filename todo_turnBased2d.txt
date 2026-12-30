@@ -175,8 +175,9 @@ Style Box (for panels) resource
 
 ~ actors aren't showing floating combat text when taking damaage
 
-* when choosing facing direction during actor movement, should be in relation to last plot point instead of pure directional movement
-	-- b/c sliding around obstacle can do weird things to movement direction
+~ when choosing facing direction during actor movement, should be in relation to last plot point instead of pure directional movement
+	~-- b/c sliding around obstacle can do weird things to movement direction
+	~ copy it to mob as well
 
 * mobs can't change facing at all
 	* when choosing a target, should consider every potential target on both sides, and then change facing if needed

@@ -8,6 +8,7 @@ var __max_movement_pixels: float
 var __travelled_pixels: float = 0.0
 var __prev_position: Vector2
 var __target: Node2D
+var __current_destination_point: Vector2 = Vector2.INF
 
 var __waiting_for_rebake: bool = false
 var __stuck_frames: int = 0
@@ -29,6 +30,7 @@ func prepare_movement(target: Node2D) -> void:
 	__travelled_pixels = 0
 	__stuck_frames = 0
 	__prev_position = __mob.global_position
+	__current_destination_point = Vector2.INF
 	__target = target
 	__mvmt_agent.target_position = target.global_position
 	__waiting_for_rebake = true
@@ -57,8 +59,19 @@ func continue_move() -> void:
 		return
 	
 	__prev_position = __mob.global_position
-		
-	var new_point_direction: Vector2 = __mob.global_position.direction_to(__mvmt_agent.get_next_path_position())
+	var next_position_point: Vector2 = __mvmt_agent.get_next_path_position()
+	var new_point_direction: Vector2 = __mob.global_position.direction_to(next_position_point)
+	
+	# check to see if need to flip sprite
+	if __current_destination_point != next_position_point:
+		__current_destination_point = next_position_point
+		var flip_scale : float = Statics.UNIT_SCALE
+		if new_point_direction.x < 0:
+			flip_scale = -flip_scale
+		if __mob.mob_sprite.scale.x != flip_scale:
+			__mob.mob_sprite.scale.x = flip_scale
+	
+	# move
 	__mob.velocity = new_point_direction * Statics.MOVEMENT_SPEED
 	__mob.move_and_slide()
 	
@@ -86,9 +99,3 @@ func continue_move() -> void:
 			print("unstuck; resetting stuck frames (%.6f)" % frame_travel_dist)
 			__stuck_frames = 0
 	
-	# flip sprite and its children
-	var flip_scale : float = Statics.UNIT_SCALE
-	if new_point_direction.x < 0:
-		flip_scale = -flip_scale
-	if __mob.mob_sprite.scale.x != flip_scale:
-		__mob.mob_sprite.scale.x = flip_scale

@@ -30,7 +30,15 @@ var max_movement_distance: float = 5.0
 var max_attack_range: float = 5.0
 
 var __movement_coords: Array[Vector2] = []
-var __movement_destination: Vector2 = Vector2.INF
+var ___movement_destination: Vector2 = Vector2.INF
+var movement_destination: Vector2:
+	get:
+		return ___movement_destination
+	set(value):
+		___movement_destination = value
+		if value != Vector2.INF:
+			__check_flip_sprite(self.global_position.direction_to(value))
+
 var __knockback_direction: Vector2
 var __collider_global_pos: Vector2
 
@@ -56,16 +64,16 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	match __current_actor_state:
 		ACTOR_STATE.MOVING:
-			if __movement_destination == Vector2.INF:
+			if self.movement_destination == Vector2.INF:
 				if __movement_coords.size() > 0:
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					__stop_movement()
 					return
-			elif Statics.has_reached_current_destination(self.global_position, __movement_destination) \
+			elif Statics.has_reached_current_destination(self.global_position, self.movement_destination) \
 			and __collider_global_pos == Vector2.INF:
 				if __movement_coords.size() > 0:
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					__stop_movement()
 					return
@@ -73,7 +81,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func __move_towards_destination() -> void:
-	var direction: Vector2 = self.global_position.direction_to(__movement_destination)
+	var direction: Vector2 = self.global_position.direction_to(self.movement_destination)
 	self.velocity = direction * Statics.MOVEMENT_SPEED
 	var prev_position : Vector2 = self.global_position
 	move_and_slide()
@@ -95,14 +103,16 @@ func __move_towards_destination() -> void:
 				if __movement_coords.size() > 0:
 					print("advancing to next destination; resetting stuck frames")
 					__stuck_frames = 0
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					print("stopping movement because stuck")
 					__stop_movement()
 					
 		elif dist_squared > 1:
 			__stuck_frames = 0
-	
+
+
+func __check_flip_sprite(direction: Vector2) -> void:
 	# flip sprite and its children
 	var flip_scale : float = Statics.UNIT_SCALE
 	if direction.x < 0:
@@ -137,7 +147,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 		Statics.MSG_TYPE.INFO
 	)
 	__movement_coords = coords
-	__movement_destination = Vector2.INF
+	self.movement_destination = Vector2.INF
 	__collider_global_pos = Vector2.INF
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
