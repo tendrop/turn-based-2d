@@ -172,6 +172,14 @@ func __die() -> void:
 	if GameStateManager.selected_object == self:
 		GameStateManager.try_select_object(null)
 	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.INDIGLO)
+	
+	# due to facing issues, if i'm facing left then need to change the scale property
+	if current_facing() == Statics.FACING.LEFT:
+		var death_anim: Animation = $AnimationPlayer.get_animation("death")
+		var track_id: int = death_anim.find_track("ActorSprite:scale", Animation.TYPE_VALUE)
+		death_anim.track_set_key_value(track_id, 0, Vector2(-Statics.UNIT_SCALE, Statics.UNIT_SCALE))
+		death_anim.track_set_key_value(track_id, 1, Vector2(-2 * Statics.UNIT_SCALE, 2 * Statics.UNIT_SCALE))
+	
 	$AnimationPlayer.play("death")
 
 

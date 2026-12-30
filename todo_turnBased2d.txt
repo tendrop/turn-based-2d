@@ -173,13 +173,19 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* death animation flips the scale.x back to normal, so always facing default direction as it dies
+* actors aren't showing floating combat text when taking damaage
 
-~ mobs can shoot
+* when choosing facing direction during actor movement, should be in relation to last plot point instead of pure directional movement
+	-- b/c sliding around obstacle can do weird things to movement direction
+
+* mobs can't change facing at all
+	* when choosing a target, should consider every potential target on both sides, and then change facing if needed
+	* mobs should consider at end of turn: should be facing the nearest enemy 
+	* copy death animation reset from Actor
+
 
 * when movement plotting, currently allows you to plot under the underdisk
 
-~ projectile fail safe if it goes too far without colliding
 
 ~ remove height/width from underdisk, viewbox should set size
 	* check all svgs are same
@@ -219,7 +225,10 @@ Style Box (for panels) resource
 	` enemy turn `
 		* remove wait at beginning of enemy_turn_handler.__start_enemy_turn() when it actually takes time to consider
 		
-			
+	` enemy turn: ATTACK `
+		* prioritize kill shots, even if they are farther away
+			-- order actors by current health, and then by distance from mob. then check los (don't worry about facing)
+	
 `END SUGAR`
 
 
