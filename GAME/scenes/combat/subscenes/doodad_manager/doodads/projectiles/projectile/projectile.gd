@@ -1,7 +1,7 @@
 extends Node2D
 class_name Projectile
 
-signal on_finished(sources_group: Statics.GROUPS)
+signal on_finished(source: Node2D)
 
 # see missile_base in Drive for homing
 enum PROJECTILE_TYPE { STRAIGHT, HOMING }
@@ -13,13 +13,12 @@ var __damage: int
 var __direction: Vector2
 var __source_node: Node2D
 var __start_pos: Vector2
-var __max_distance: float
+var __max_distance_squared: float
 
 var __active_sprite: Sprite2D
 var __active_area: Area2D
 
 var active: bool = false
-var sources_group: Statics.GROUPS
 var my_color: Statics.COLORS
 
 # Called when the node enters the scene tree for the first time.
@@ -35,6 +34,11 @@ func _process(delta: float) -> void:
 	
 	# TODO if beyond max distance, start fade out tween
 	#  which will call __disable when tween animation done
+	var current_dist_squared: float = __start_pos.distance_squared_to(self.global_position)
+	if current_dist_squared > __max_distance_squared:
+		push_warning("projectile missed target somehow")
+		__disable()
+	
 	match __current_projectile_type:
 		PROJECTILE_TYPE.STRAIGHT:
 			self.global_position += __direction * SPEED * delta
@@ -44,22 +48,26 @@ func _process(delta: float) -> void:
 
 func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJECTILES) -> void:	
 	self.active = true
-	if source is Actor:
-		sources_group = Statics.GROUPS.PLAYER_ACTORS
-		my_color = Statics.COLORS.INDIGLO
-	else:
-		sources_group = Statics.GROUPS.ENEMY_MOBS
-		my_color = Statics.COLORS.ORANGE
-	
-	$BallSprite.self_modulate = Statics.ColorDict[my_color]
 	__source_node = source
 	__damage = damage
+	
+	# set color
+	if source is Actor:
+		my_color = Statics.COLORS.INDIGLO
+	elif source is Mob:
+		my_color = Statics.COLORS.ORANGE
+	else:
+		push_error("projectile.fire() had unnknown source: %s" % source.display_name)
+	
+	$BallSprite.self_modulate = Statics.ColorDict[my_color]
+	
 	## TODO change Sprite and active Area based on PROJECTILE_TYPE
 	match projectile:
-		Statics.PROJECTILES.PLAYER_BALL:
+		Statics.PROJECTILES.PLAYER_BALL, Statics.PROJECTILES.ENEMY_BALL:
 			__current_projectile_type = PROJECTILE_TYPE.STRAIGHT
 			__active_sprite = $BallSprite
 			__active_area = $BallSprite/BallArea
+	
 	
 	## TODO get offset'd launch position from source if exists
 	if source.has_method("attack_emission_location"):
@@ -68,7 +76,7 @@ func fire(source: Node2D, target: Node2D, damage: int, projectile: Statics.PROJE
 		__start_pos = source.global_position
 	
 	__direction = (target.global_position - __start_pos).normalized()
-	__max_distance = __start_pos.distance_to(target.global_position)
+	__max_distance_squared = __start_pos.distance_squared_to(target.global_position)
 	
 	self.global_position = __start_pos
 	__active_sprite.visible = true
@@ -85,12 +93,12 @@ func __disable() -> void:
 	__active_area.set_deferred("monitoring", false)
 	__active_area = null
 	set_deferred("active", false)
-	on_finished.emit(sources_group)
+	on_finished.emit(__source_node)
 
 
 ## should reuse for ALL areas
 func _on_area_entered(area: Area2D) -> void:
-	var collider: Node2D = area.get_parent()
+	var collider: Node2D = area.owner
 	if collider == __source_node:
 		return
 	

@@ -9,7 +9,10 @@ signal on_health_changed(mob: Mob, current_health: int, max_health: int)
 @export var display_name: String = "[Mob]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.ENEMY_MOBS
 @export var max_movement_distance: float = 5.0
+@export var max_attack_range: float = 5.0
 @export var max_health: int = 10
+@export var damage: int = 4
+
 
 enum MOBSTATE { IDLE,  MOVING }
 var current_mobstate: MOBSTATE = MOBSTATE.IDLE
@@ -47,7 +50,6 @@ var current_health: int:
 			__die()
 		else:
 			$HpLabel.text = "%d" % ___current_health
-			
 
 
 var target: Node2D = null
@@ -82,11 +84,22 @@ func _physics_process(_delta: float) -> void:
 				%Movement.continue_move()
 
 
-func do_task(my_task: Statics.ENEMY_TASK, my_target: Node2D) -> void:
-	self.target = my_target
-	match my_task:
+func do_task(my_task: EnemyTaskAndTarget) -> void:
+	print("  (%s told to %s)" % [self.display_name, Statics.ENEMY_TASK.keys()[my_task.task]])
+	self.target = my_task.target
+	match my_task.task:
 		Statics.ENEMY_TASK.MOVE:
-			%Movement.prepare_movement(my_target)
+			%Movement.prepare_movement(self.target)
+		Statics.ENEMY_TASK.ATTACK:
+			do_attack()
+		_:
+			push_error("Unknown task sent to mob.do_task(): %s" % Statics.ENEMY_TASK.keys()[my_task.task])
+
+
+## each Mob-child should overwrite this with their own unique attack
+func do_attack() -> void:
+	SignalManager.do_fire_projectile.emit(
+		self, target, self.damage, Statics.PROJECTILES.ENEMY_BALL)
 
 
 ## called by PrimaryCombat.WorldNavigation before baking
@@ -109,6 +122,17 @@ func toggle_is_targetable(can_target: bool) -> void:
 
 func is_targetable() -> bool:
 	return %TargettingCrosshairs.visible
+
+
+func current_facing() -> Statics.FACING:
+	if %MobSprite.scale.x <= 0:
+		return Statics.FACING.LEFT
+	else:
+		return Statics.FACING.RIGHT	
+
+
+func attack_emission_location() -> Vector2:
+	return %AttackEmissionPoint.global_position
 
 
 func __color_sprite(my_color: SPRITE_COLORING) -> void:

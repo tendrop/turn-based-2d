@@ -7,7 +7,10 @@ const UNIT_SCALE: float = 1.0
 
 enum FACING { LEFT, RIGHT }
 
-enum PROJECTILES { PLAYER_BALL }
+enum PROJECTILES {
+	PLAYER_BALL,
+	ENEMY_BALL
+}
 
 enum PLAYER_TASK {
 	NONE,
@@ -17,7 +20,9 @@ enum PLAYER_TASK {
 }
 
 enum ENEMY_TASK {
-	MOVE
+	NOT_ASSIGNED,
+	MOVE,
+	ATTACK
 }
 
 enum MSG_TYPE {
@@ -83,10 +88,22 @@ static func has_reached_current_destination(my_global_pos: Vector2, destination_
 	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD
 	
 
-static func target_is_targetable(source: Node2D, target: Node2D, max_distance: float, los_checker: RayCast2D) -> bool:
+static func target_is_targetable(source: Node2D, target: Node2D, max_pixel_distance: float, los_checker: RayCast2D) -> bool:
 	var dist: float = source.global_position.distance_to(target.global_position)
 	
-	if dist <= max_distance \
+	#print("%s is facing %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#__is_facing_target(source, target)
+	#])
+	#
+	#print("%s has LoS to %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#__has_line_of_sight(source.global_position, target, los_checker)
+	#])
+	
+	if dist <= max_pixel_distance \
 	and __is_facing_target(source, target) \
 	and __has_line_of_sight(source.global_position, target, los_checker):
 		return true
@@ -99,7 +116,7 @@ static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
 	var source_pos: Vector2 = source.global_position
 	
 	var target_offset: Vector2 
-	if target is Mob:
+	if target is Mob or target is Actor:
 		target_offset = target.global_position
 		## offset by the edge of the underdisk, which is half a unit
 		if source_facing == FACING.RIGHT:
@@ -126,7 +143,7 @@ static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
 static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker: RayCast2D) -> bool:
 	los_checker.global_position = source_pos
 	los_checker.target_position = target.global_position - source_pos
-	if target is Mob:
+	if target is Mob or target is Actor:
 		los_checker.add_exception(target)
 	elif target is Obstacle:
 		los_checker.add_exception(target.pass_my_collision_body())

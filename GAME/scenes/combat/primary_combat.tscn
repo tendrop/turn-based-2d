@@ -44,8 +44,17 @@ script = ExtResource("8_xb72r")
 position = Vector2(13, -1)
 
 [node name="Actor" parent="WorldNavigation" unique_id=440467227 instance=ExtResource("3_n426y")]
-position = Vector2(414, 5)
-display_name = "Onzer"
+position = Vector2(661, 114)
+display_name = "Actor_1"
+
+[node name="Actor2" parent="WorldNavigation" unique_id=265465293 instance=ExtResource("3_n426y")]
+position = Vector2(661, -171)
+display_name = "Actor_2"
 
 [node name="Mob" parent="WorldNavigation" unique_id=81382257 instance=ExtResource("8_7tpiq")]
-position = Vector2(-480, -19)
+position = Vector2(-654, -171)
+display_name = "Wilson_1"
+
+[node name="Mob2" parent="WorldNavigation" unique_id=1623134194 instance=ExtResource("8_7tpiq")]
+position = Vector2(-666, 97)
+display_name = "Wilson_2"

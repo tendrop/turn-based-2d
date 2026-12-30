@@ -173,8 +173,14 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* mobs can shoot
+~ mobs can shoot
 
+* actor take damage message appearing after dead
+	* mob fires upon dead actor
+
+* when movement plotting, currently allows you to plot under the underdisk
+
+~ projectile fail safe if it goes too far without colliding
 
 ~ remove height/width from underdisk, viewbox should set size
 	* check all svgs are same
@@ -210,6 +216,10 @@ Style Box (for panels) resource
 			* makes room for an icon
 		* UI banner for Action #1 of X (in place of CONTROL RESTORED)
 			-- use transparent text. maybe a different font?
+		
+	` enemy turn `
+		* remove wait at beginning of enemy_turn_handler.__start_enemy_turn() when it actually takes time to consider
+		
 			
 `END SUGAR`
 

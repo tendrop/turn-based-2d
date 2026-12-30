@@ -126,7 +126,7 @@ func attack_emission_location() -> Vector2:
 
 func do_movement(coords: Array[Vector2]) -> void:
 	SignalManager.do_print_message_to_log.emit(
-		"[Action #%d]: %s Task #%d => MOVE" % [
+		"[Player Action #%d]: %s Task #%d => MOVE" % [
 			GameStateManager.current_action_number,
 			self.display_name,
 			GameStateManager.current_player_task_count
@@ -150,7 +150,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Node2D) -> void:
 	SignalManager.do_print_message_to_log.emit(
-		"[Action #%d]: %s Task #%d => ATTACK" % [
+		"[Player Action #%d]: %s Task #%d => ATTACK" % [
 			GameStateManager.current_action_number,
 			self.display_name,
 			GameStateManager.current_player_task_count
@@ -169,9 +169,15 @@ func __stop_movement() -> void:
 
 
 func __die() -> void:
-	SignalManager.do_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
-	queue_free()
+	if GameStateManager.selected_object == self:
+		GameStateManager.try_select_object(null)
+	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.INDIGLO)
+	$AnimationPlayer.play("death")
 
+
+func __death_animation_finished() -> void:
+	SignalManager.do_print_message_to_log.emit("%s was destroyed" % self.display_name, Statics.MSG_TYPE.INFO)
+	queue_free()
 
 ##################
 
