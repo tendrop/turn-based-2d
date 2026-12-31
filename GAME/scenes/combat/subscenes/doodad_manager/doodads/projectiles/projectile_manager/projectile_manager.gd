@@ -5,7 +5,6 @@ const PROJECTILE = preload("uid://3ibloxqftuma")
 
 var __projectile_pool: Array[Projectile] = []
 
-
 func _ready() -> void:
 	SignalManager.do_fire_projectile.connect(_do_fire_projectile)
 	for i: int in 6:
@@ -32,8 +31,10 @@ func _do_fire_projectile(source: Node2D, target: Node2D, damage: int, type: Stat
 	proj.fire(source, target, damage, type)
 	
 
-func _on_finished(group: Statics.GROUPS) -> void:
-	if group == Statics.GROUPS.PLAYER_ACTORS:
+func _on_finished(source: Node2D) -> void:
+	if source is Actor:
 		GameStateManager.handle_player_actor_task_complete()
+	elif source is Mob:
+		source.__task_finished()
 	else:
-		push_error("ProjectileManager._on_finished can only handle Actors")
+		push_error("ProjectileManager._on_finished can not handle %s" % source.display_name)

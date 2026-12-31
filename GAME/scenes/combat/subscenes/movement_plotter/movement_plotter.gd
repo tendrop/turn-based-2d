@@ -62,6 +62,9 @@ func _do_query_can_move_check() -> void:
 func _on_world_left_clicked() -> void:
 	if __actor == null or __disable_further_mvmt: return
 	
+	if Input.get_current_cursor_shape() == Input.CURSOR_FORBIDDEN:
+		return
+	
 	var new_pos: Vector2 = Vector2.INF
 	
 	# if we have a contact point from raycast collision, 

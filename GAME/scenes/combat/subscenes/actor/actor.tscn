@@ -8,6 +8,129 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_bm35l"]
 radius = 75.0
 
+[sub_resource type="Animation" id="Animation_x3l5t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HpLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ActorSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ActorSprite:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ActorSprite/Underdisk:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_jqjvy"]
+resource_name = "death"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HpLabel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ActorSprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(2, 2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ActorSprite:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.5, 0.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"__death_animation_finished"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ActorSprite/Underdisk:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0k4m7"]
+_data = {
+&"RESET": SubResource("Animation_x3l5t"),
+&"death": SubResource("Animation_jqjvy")
+}
+
 [node name="Actor" type="CharacterBody2D" unique_id=265465293 groups=["player_actors"]]
 z_index = 10
 z_as_relative = false
@@ -17,6 +140,7 @@ safe_margin = 0.1
 script = ExtResource("1_6v7qs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1768934576]
+visible = false
 shape = SubResource("CircleShape2D_bm35l")
 
 [node name="ActorSprite" type="Sprite2D" parent="." unique_id=876451860]
@@ -26,7 +150,13 @@ z_index = 10
 z_as_relative = false
 texture = ExtResource("2_x3l5t")
 
-[node name="EverythingThatNeedsFlippedGoHere" type="Node" parent="ActorSprite" unique_id=1100775441]
+[node name="HurtBox" type="Area2D" parent="ActorSprite" unique_id=221382074]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ActorSprite/HurtBox" unique_id=1957866375]
+polygon = PackedVector2Array(12, -50, 32, -45, 46, -26, 42, -15, 21, -7, 18, 15, 12, 18, 19, 33, 37, 31, 40, 43, 16, 44, 5, 23, -8, 23, -8, 46, -32, 49, -39, 39, -27, 30, -14, 36, -17, 10, -5, -34)
 
 [node name="BlackBacking" type="Sprite2D" parent="ActorSprite" unique_id=1209986945]
 unique_name_in_owner = true
@@ -60,6 +190,9 @@ theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 22
 text = "XX"
 horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1152610321]
+libraries/ = SubResource("AnimationLibrary_0k4m7")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

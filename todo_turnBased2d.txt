@@ -172,8 +172,12 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
+* armor (front of disk) reduces incoming damage
+	* reduction reported in combat log
 
-* mobs can shoot
+* show in selected Box
+	* selected box move to bottom to make room for minimap at top-right
+	* selected box: display_name in yellow
 
 
 ~ remove height/width from underdisk, viewbox should set size
@@ -187,7 +191,7 @@ Style Box (for panels) resource
 
 `SUGAR`
 	* when user wants it to go through narrow gap, it can "go around" gap instead of through. print message here "actor unable to follow plotted course and has gone rogue. please report this to your supervisor"
-	* when hovering actor/mob, show name pop-up at cursor
+	~ when hovering actor/mob, show name pop-up at cursor
 	* large explosion should be broken line segments exploding out
 		-- death animations in general need reworked (?)
 	* in message log, player_actor should be indiglo, mob should be orange, damage # should be red, obstacle name be blue, etc
@@ -208,9 +212,17 @@ Style Box (for panels) resource
 	`UI DESIGN`
 		* letter doesn't need to be in keygrid, can just appear in hover tooltip
 			* makes room for an icon
+			* tooltips for button explaining usage and assigned letter
 		* UI banner for Action #1 of X (in place of CONTROL RESTORED)
 			-- use transparent text. maybe a different font?
-			
+		
+	` enemy turn `
+		* remove wait at beginning of enemy_turn_handler.__start_enemy_turn() when it actually takes time to consider
+		
+	` enemy turn: ATTACK `
+		* prioritize kill shots, even if they are farther away
+			-- order actors by current health, and then by distance from mob. then check los (don't worry about facing)
+	
 `END SUGAR`
 
 
@@ -220,9 +232,12 @@ Style Box (for panels) resource
 
 | Future Branch |
 
+* reaction/opportunity shots
+
 * Hunker/Brace/Fortify task to increase armor
+	-- makes armor 360 --> add second ring, or remove split ring
 
-
+* minimap
 
 * cursors
 	* busy or wait when enemy turn running (fully hidden is better?)

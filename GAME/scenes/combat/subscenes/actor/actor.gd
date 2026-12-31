@@ -16,8 +16,11 @@ var current_health: int:
 	get:
 		return ___current_health
 	set(value):
+		var prev_health: int = ___current_health
 		___current_health = clampi(value, 0, max_health)
 		on_health_changed.emit(self, ___current_health, max_health)
+		Statics.health_changed_floating_combat_text(prev_health, ___current_health, self.global_position)
+		
 		if ___current_health == 0:
 			__die()
 		else:
@@ -27,7 +30,15 @@ var max_movement_distance: float = 5.0
 var max_attack_range: float = 5.0
 
 var __movement_coords: Array[Vector2] = []
-var __movement_destination: Vector2 = Vector2.INF
+var ___movement_destination: Vector2 = Vector2.INF
+var movement_destination: Vector2:
+	get:
+		return ___movement_destination
+	set(value):
+		___movement_destination = value
+		if value != Vector2.INF:
+			__check_flip_sprite(self.global_position.direction_to(value))
+
 var __knockback_direction: Vector2
 var __collider_global_pos: Vector2
 
@@ -53,16 +64,16 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	match __current_actor_state:
 		ACTOR_STATE.MOVING:
-			if __movement_destination == Vector2.INF:
+			if self.movement_destination == Vector2.INF:
 				if __movement_coords.size() > 0:
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					__stop_movement()
 					return
-			elif Statics.has_reached_current_destination(self.global_position, __movement_destination) \
+			elif Statics.has_reached_current_destination(self.global_position, self.movement_destination) \
 			and __collider_global_pos == Vector2.INF:
 				if __movement_coords.size() > 0:
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					__stop_movement()
 					return
@@ -70,7 +81,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func __move_towards_destination() -> void:
-	var direction: Vector2 = self.global_position.direction_to(__movement_destination)
+	var direction: Vector2 = self.global_position.direction_to(self.movement_destination)
 	self.velocity = direction * Statics.MOVEMENT_SPEED
 	var prev_position : Vector2 = self.global_position
 	move_and_slide()
@@ -92,14 +103,16 @@ func __move_towards_destination() -> void:
 				if __movement_coords.size() > 0:
 					print("advancing to next destination; resetting stuck frames")
 					__stuck_frames = 0
-					__movement_destination = __movement_coords.pop_back()
+					self.movement_destination = __movement_coords.pop_back()
 				else:
 					print("stopping movement because stuck")
 					__stop_movement()
 					
 		elif dist_squared > 1:
 			__stuck_frames = 0
-	
+
+
+func __check_flip_sprite(direction: Vector2) -> void:
 	# flip sprite and its children
 	var flip_scale : float = Statics.UNIT_SCALE
 	if direction.x < 0:
@@ -126,7 +139,7 @@ func attack_emission_location() -> Vector2:
 
 func do_movement(coords: Array[Vector2]) -> void:
 	SignalManager.do_print_message_to_log.emit(
-		"[Action #%d]: %s Task #%d => MOVE" % [
+		"[Player Action #%d]: %s Task #%d => MOVE" % [
 			GameStateManager.current_action_number,
 			self.display_name,
 			GameStateManager.current_player_task_count
@@ -134,7 +147,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 		Statics.MSG_TYPE.INFO
 	)
 	__movement_coords = coords
-	__movement_destination = Vector2.INF
+	self.movement_destination = Vector2.INF
 	__collider_global_pos = Vector2.INF
 	__knockback_direction = Vector2.INF
 	__stuck_frames = 0
@@ -150,7 +163,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 ## each Actor-child should overwrite this with their own unique attack
 func do_attack(target: Node2D) -> void:
 	SignalManager.do_print_message_to_log.emit(
-		"[Action #%d]: %s Task #%d => ATTACK" % [
+		"[Player Action #%d]: %s Task #%d => ATTACK" % [
 			GameStateManager.current_action_number,
 			self.display_name,
 			GameStateManager.current_player_task_count
@@ -169,9 +182,23 @@ func __stop_movement() -> void:
 
 
 func __die() -> void:
-	SignalManager.do_print_message_to_log.emit("%s died" % self.display_name, Statics.MSG_TYPE.INFO)
-	queue_free()
+	if GameStateManager.selected_object == self:
+		GameStateManager.try_select_object(null)
+	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.INDIGLO)
+	
+	# due to facing issues, if i'm facing left then need to change the scale property
+	if current_facing() == Statics.FACING.LEFT:
+		var death_anim: Animation = $AnimationPlayer.get_animation("death")
+		var track_id: int = death_anim.find_track("ActorSprite:scale", Animation.TYPE_VALUE)
+		death_anim.track_set_key_value(track_id, 0, Vector2(-Statics.UNIT_SCALE, Statics.UNIT_SCALE))
+		death_anim.track_set_key_value(track_id, 1, Vector2(-2 * Statics.UNIT_SCALE, 2 * Statics.UNIT_SCALE))
+	
+	$AnimationPlayer.play("death")
 
+
+func __death_animation_finished() -> void:
+	SignalManager.do_print_message_to_log.emit("%s was destroyed" % self.display_name, Statics.MSG_TYPE.INFO)
+	queue_free()
 
 ##################
 

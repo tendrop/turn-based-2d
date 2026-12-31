@@ -15,7 +15,7 @@ var is_hovered: bool:
 
 var display_name: String = "Obstacle"
 
-var max_health: int = 5
+var max_health: int = 25
 
 var ___current_health: int = 0
 var current_health: int:
@@ -25,25 +25,7 @@ var current_health: int:
 		var prev_health: int = ___current_health
 		___current_health = clampi(value, 0, max_health)
 		on_health_changed.emit(self, ___current_health, max_health)
-		
-		# floating combat text
-		if prev_health == ___current_health:
-			SignalManager.do_make_floating_combat_text.emit(
-				self.global_position,
-				"0", 
-				Statics.COLORS.YELLOW)
-		elif prev_health > ___current_health:
-			SignalManager.do_make_floating_combat_text.emit(
-				self.global_position,
-				"%d" % (___current_health - prev_health),
-				Statics.COLORS.RED
-			)
-		else:
-			SignalManager.do_make_floating_combat_text.emit(
-				self.global_position,
-				"+%d" % (___current_health - prev_health),
-				Statics.COLORS.WHITE
-			)
+		Statics.health_changed_floating_combat_text(prev_health, ___current_health, self.global_position)
 		
 		if ___current_health == 0:
 			__die()

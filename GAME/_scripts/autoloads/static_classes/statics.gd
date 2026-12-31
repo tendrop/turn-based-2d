@@ -7,7 +7,10 @@ const UNIT_SCALE: float = 1.0
 
 enum FACING { LEFT, RIGHT }
 
-enum PROJECTILES { PLAYER_BALL }
+enum PROJECTILES {
+	PLAYER_BALL,
+	ENEMY_BALL
+}
 
 enum PLAYER_TASK {
 	NONE,
@@ -17,7 +20,9 @@ enum PLAYER_TASK {
 }
 
 enum ENEMY_TASK {
-	MOVE
+	NOT_ASSIGNED,
+	MOVE,
+	ATTACK
 }
 
 enum MSG_TYPE {
@@ -71,6 +76,10 @@ const ColorDict: Dictionary[COLORS, Color] = {
 }
 
 
+static func find_global_mouse_position(viewport: Viewport ) -> Vector2:
+	return viewport.get_camera_2d().get_global_mouse_position()
+
+
 static func mouse_actions_enabled() -> bool:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
@@ -83,23 +92,42 @@ static func has_reached_current_destination(my_global_pos: Vector2, destination_
 	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD
 	
 
-static func target_is_targetable(source: Node2D, target: Node2D, max_distance: float, los_checker: RayCast2D) -> bool:
+static func target_is_targetable(
+	source: Node2D, target: Node2D, max_pixel_distance: float,
+	los_checker: RayCast2D, skip_facing: bool = false) -> bool:
+	
 	var dist: float = source.global_position.distance_to(target.global_position)
 	
-	if dist <= max_distance \
-	and __is_facing_target(source, target) \
+	#print("%s is facing %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#__is_facing_target(source, target)
+	#])
+	#
+	#print("%s has LoS to %s: %s" % [
+		#source.display_name,
+		#target.display_name,
+		#__has_line_of_sight(source.global_position, target, los_checker)
+	#])
+	
+	var is_targetable: bool = false
+	
+	if dist <= max_pixel_distance \
 	and __has_line_of_sight(source.global_position, target, los_checker):
-		return true
-	else:
-		return false
+		if skip_facing: 
+			is_targetable = true
+		elif is_facing_target(source, target):
+			is_targetable = true
+	
+	return is_targetable
 
 
-static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
+static func is_facing_target(source: Node2D, target: Node2D) -> bool:
 	var source_facing: FACING = source.current_facing()
 	var source_pos: Vector2 = source.global_position
 	
 	var target_offset: Vector2 
-	if target is Mob:
+	if target is Mob or target is Actor:
 		target_offset = target.global_position
 		## offset by the edge of the underdisk, which is half a unit
 		if source_facing == FACING.RIGHT:
@@ -126,7 +154,7 @@ static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
 static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker: RayCast2D) -> bool:
 	los_checker.global_position = source_pos
 	los_checker.target_position = target.global_position - source_pos
-	if target is Mob:
+	if target is Mob or target is Actor:
 		los_checker.add_exception(target)
 	elif target is Obstacle:
 		los_checker.add_exception(target.pass_my_collision_body())
@@ -141,3 +169,24 @@ static func __has_line_of_sight(source_pos: Vector2, target: Node2D, los_checker
 	else:
 		los_checker.clear_exceptions()
 		return true
+
+
+static func health_changed_floating_combat_text(prev_health: int, current_health: int, global_pos: Vector2) -> void:
+	# floating combat text
+		if prev_health ==current_health:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"0", 
+				Statics.COLORS.YELLOW)
+		elif prev_health > current_health:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"%d" % (current_health - prev_health),
+				Statics.COLORS.RED
+			)
+		else:
+			SignalManager.do_make_floating_combat_text.emit(
+				global_pos,
+				"+%d" % (current_health - prev_health),
+				Statics.COLORS.WHITE
+			)

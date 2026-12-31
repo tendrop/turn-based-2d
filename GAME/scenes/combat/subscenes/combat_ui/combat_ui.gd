@@ -7,6 +7,22 @@ func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_action_count_changed.connect(_on_action_count_changed)
+	SignalManager.on_show_hover_label_changed.connect(_on_show_hover_label_changed)
+
+
+func _process(_delta: float) -> void:
+	if %HoverLabelContainer.visible:
+		%HoverLabelContainer.position = get_viewport().get_mouse_position() + Vector2(12, 26)  
+
+
+func _on_show_hover_label_changed(msg: String) -> void:
+	if msg == "":
+		%HoverLabelContainer.visible = false
+	else:
+		%HoverLabel.text = msg
+		%HoverLabelContainer.reset_size()
+		%HoverLabelContainer.position = get_viewport().get_mouse_position() + Vector2(12, 26)
+		%HoverLabelContainer.visible = true
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
@@ -17,6 +33,13 @@ func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:
 			%TurnBanner.visible = true
 			RenderingServer.set_default_clear_color(Color("#0f0000"))
 			%TurnBannerTimer.start()
+		GameStateManager.GAME_STATE.PLAYER_IDLE:
+			if GameStateManager.previous_game_state == GameStateManager.GAME_STATE.ENEMY_TURN:
+				%TurnBanner.text = "BEGIN CYCLE #%d" % GameStateManager.current_cycle
+				%TurnBanner.self_modulate = Statics.ColorDict[Statics.COLORS.INDIGLO]
+				%TurnBanner.visible = true
+				RenderingServer.set_default_clear_color(Color("#000000"))
+				%TurnBannerTimer.start()
 
 
 func _on_action_count_changed(current_actions: int, max_actions: int) -> void:

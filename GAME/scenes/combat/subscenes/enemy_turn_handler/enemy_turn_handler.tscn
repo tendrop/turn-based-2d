@@ -2,5 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cf62b1ljj5h6m" path="res://scenes/combat/subscenes/enemy_turn_handler/enemy_turn_handler.gd" id="1_q3gb8"]
 
-[node name="EnemyTurnHandler" type="Node" unique_id=145104329]
+[node name="EnemyTurnHandler" type="Node2D" unique_id=1570693090]
 script = ExtResource("1_q3gb8")
+
+[node name="LosChecker" type="RayCast2D" parent="." unique_id=2038381384]

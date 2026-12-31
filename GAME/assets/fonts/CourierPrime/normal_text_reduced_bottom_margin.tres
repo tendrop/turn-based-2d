@@ -1,6 +1,6 @@
-[gd_resource type="FontVariation" format=3 uid="uid://cdb2vropvomtf"]
+[gd_resource type="FontVariation" format=3 uid="uid://bfdrkada045tn"]
 
-[ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="1_ublap"]
+[ext_resource type="FontFile" uid="uid://t0sbffm3damq" path="res://assets/fonts/CourierPrime/CourierPrime-Regular.ttf" id="1_ublap"]
 
 [resource]
 base_font = ExtResource("1_ublap")
