@@ -150,6 +150,7 @@ grow_vertical = 0
 
 [node name="HoverLabelContainer" type="PanelContainer" parent="." unique_id=550817543]
 unique_name_in_owner = true
+visible = false
 offset_right = 24.0
 offset_bottom = 31.0
 size_flags_horizontal = 3
