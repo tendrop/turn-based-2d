@@ -113,6 +113,10 @@ func current_facing() -> Statics.FACING:
 		return Statics.FACING.RIGHT	
 
 
+func switch_facing() -> void:
+	%MobSprite.scale.x = -%MobSprite.scale.x
+
+
 func attack_emission_location() -> Vector2:
 	return %AttackEmissionPoint.global_position
 

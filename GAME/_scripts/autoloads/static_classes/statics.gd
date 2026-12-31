@@ -88,7 +88,10 @@ static func has_reached_current_destination(my_global_pos: Vector2, destination_
 	return my_global_pos.distance_to(destination_pos) <= Statics.REACHED_DESTINATION_THRESHOLD
 	
 
-static func target_is_targetable(source: Node2D, target: Node2D, max_pixel_distance: float, los_checker: RayCast2D) -> bool:
+static func target_is_targetable(
+	source: Node2D, target: Node2D, max_pixel_distance: float,
+	los_checker: RayCast2D, skip_facing: bool = false) -> bool:
+	
 	var dist: float = source.global_position.distance_to(target.global_position)
 	
 	#print("%s is facing %s: %s" % [
@@ -103,15 +106,19 @@ static func target_is_targetable(source: Node2D, target: Node2D, max_pixel_dista
 		#__has_line_of_sight(source.global_position, target, los_checker)
 	#])
 	
+	var is_targetable: bool = false
+	
 	if dist <= max_pixel_distance \
-	and __is_facing_target(source, target) \
 	and __has_line_of_sight(source.global_position, target, los_checker):
-		return true
-	else:
-		return false
+		if skip_facing: 
+			is_targetable = true
+		elif is_facing_target(source, target):
+			is_targetable = true
+	
+	return is_targetable
 
 
-static func __is_facing_target(source: Node2D, target: Node2D) -> bool:
+static func is_facing_target(source: Node2D, target: Node2D) -> bool:
 	var source_facing: FACING = source.current_facing()
 	var source_pos: Vector2 = source.global_position
 	

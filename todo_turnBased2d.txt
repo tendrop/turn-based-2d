@@ -180,7 +180,7 @@ Style Box (for panels) resource
 	~ copy it to mob as well
 
 * mobs can't change facing at all
-	* when choosing a target, should consider every potential target on both sides, and then change facing if needed
+	~ when choosing a target, should consider every potential target on both sides, and then change facing if needed
 	* mobs should consider at end of turn: should be facing the nearest enemy 
 	* copy death animation reset from Actor
 

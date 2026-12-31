@@ -19,7 +19,9 @@ func check_can_attack(m: Mob, actors: Array[Actor]) -> bool:
 	for a: Actor in actors:
 		if is_instance_valid(a) \
 		and a.current_health > 0 \
-		and Statics.target_is_targetable(m, a, max_pixel_distance, __los_checker):
+		and Statics.target_is_targetable(m, a, max_pixel_distance, __los_checker, true):
+			if not Statics.is_facing_target(m, a):
+				m.switch_facing()
 			task = Statics.ENEMY_TASK.ATTACK
 			target = a
 			return true
