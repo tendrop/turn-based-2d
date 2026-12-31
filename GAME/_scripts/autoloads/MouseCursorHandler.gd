@@ -74,6 +74,7 @@ func toggle_dragging(is_dragging: bool) -> void:
 	__current_cursor_dragging = is_dragging
 	if is_dragging:
 		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+		SignalManager.on_show_hover_label_changed.emit("")
 	else:
 		reset_cursor()
 
@@ -83,6 +84,7 @@ func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 	if __current_cursor_dragging:
 		return
 	elif is_hovering == false:
+		SignalManager.on_show_hover_label_changed.emit("")
 		__update_based_on_current_game_state()
 		return
 	
@@ -109,7 +111,15 @@ func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 				Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
 		
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
-			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+			if is_instance_valid(hovered_node):
+				Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+				if "display_name" in hovered_node:
+					SignalManager.on_show_hover_label_changed.emit(hovered_node.display_name)
+				else:
+					SignalManager.on_show_hover_label_changed.emit("")
+			else:
+				SignalManager.on_show_hover_label_changed.emit("")
+			
 
 
 func __update_based_on_current_game_state() -> void:
@@ -127,7 +137,7 @@ func __update_based_on_current_game_state() -> void:
 
 func __get_hovered_node() -> Node2D:
 	# if hovering something and it's not selected, hover
-	__hover_query.position = get_viewport().get_camera_2d().get_global_mouse_position()
+	__hover_query.position = Statics.find_global_mouse_position(get_viewport())
 	var results := get_viewport().get_world_2d().direct_space_state.intersect_point(__hover_query)
 	var hovered_node: Node2D = null
 	for hit: Dictionary in results:

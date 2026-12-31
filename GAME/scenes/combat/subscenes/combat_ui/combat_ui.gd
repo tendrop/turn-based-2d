@@ -7,6 +7,22 @@ func _ready() -> void:
 	SignalManager.on_object_selected.connect(_on_object_selected)
 	SignalManager.on_game_state_changed.connect(_on_game_state_changed)
 	SignalManager.on_action_count_changed.connect(_on_action_count_changed)
+	SignalManager.on_show_hover_label_changed.connect(_on_show_hover_label_changed)
+
+
+func _process(_delta: float) -> void:
+	if %HoverLabelContainer.visible:
+		%HoverLabelContainer.position = get_viewport().get_mouse_position() + Vector2(12, 26)  
+
+
+func _on_show_hover_label_changed(msg: String) -> void:
+	if msg == "":
+		%HoverLabelContainer.visible = false
+	else:
+		%HoverLabel.text = msg
+		%HoverLabelContainer.reset_size()
+		%HoverLabelContainer.position = get_viewport().get_mouse_position() + Vector2(12, 26)
+		%HoverLabelContainer.visible = true
 
 
 func _on_game_state_changed(new_state: GameStateManager.GAME_STATE) -> void:

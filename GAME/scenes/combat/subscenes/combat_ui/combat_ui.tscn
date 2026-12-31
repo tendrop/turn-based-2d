@@ -7,9 +7,19 @@
 [ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="4_oy1u4"]
 [ext_resource type="PackedScene" uid="uid://dmytrt6xjexjq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_movement_panel/player_movement_panel.tscn" id="5_y6yq1"]
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
+[ext_resource type="FontVariation" uid="uid://bfdrkada045tn" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="8_uxbnv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agp65"]
 bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy1u4"]
+bg_color = Color(0, 0, 0, 0.5686275)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -137,5 +147,29 @@ offset_top = -257.0
 offset_right = 465.0
 offset_bottom = 0.0
 grow_vertical = 0
+
+[node name="HoverLabelContainer" type="PanelContainer" parent="." unique_id=550817543]
+unique_name_in_owner = true
+offset_right = 24.0
+offset_bottom = 31.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy1u4")
+
+[node name="MarginContainer" type="MarginContainer" parent="HoverLabelContainer" unique_id=1904893499]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HoverLabel" type="Label" parent="HoverLabelContainer/MarginContainer" unique_id=1565615936]
+unique_name_in_owner = true
+z_index = 999
+z_as_relative = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_uxbnv")
+theme_override_font_sizes/font_size = 14
+text = "x"
 
 [connection signal="timeout" from="MainUi/TurnBanner/TurnBannerTimer" to="." method="_on_turn_banner_timer_timeout"]

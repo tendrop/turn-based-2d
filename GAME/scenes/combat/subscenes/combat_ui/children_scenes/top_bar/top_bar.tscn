@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bs5val2k1emxy"]
 
 [ext_resource type="Script" uid="uid://bcq0qdotkaett" path="res://scenes/combat/subscenes/combat_ui/children_scenes/top_bar/top_bar.gd" id="1_pfk02"]
-[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="2_p6slx"]
+[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/bold_text_reduced_bottom_margin.tres" id="2_p6slx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jm7d1"]
 bg_color = Color(0.65882355, 0.65882355, 0.65882355, 1)

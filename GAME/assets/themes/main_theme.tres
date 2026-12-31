@@ -9,7 +9,7 @@
 [ext_resource type="StyleBox" uid="uid://cafjlvai0yry2" path="res://assets/themes/main_theme_sub_themes/Black_noBorder_StyleBoxFloat.tres" id="6_0f6i3"]
 [ext_resource type="FontFile" uid="uid://t0sbffm3damq" path="res://assets/fonts/CourierPrime/CourierPrime-Regular.ttf" id="7_etupa"]
 [ext_resource type="FontFile" uid="uid://cwqlfka0xco8u" path="res://assets/fonts/CourierPrime/CourierPrime-BoldItalic.ttf" id="7_n0pxi"]
-[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="7_nb43s"]
+[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/bold_text_reduced_bottom_margin.tres" id="7_nb43s"]
 [ext_resource type="FontFile" uid="uid://c6bj5np3ybbfh" path="res://assets/fonts/CourierPrime/CourierPrime-Italic.ttf" id="8_nb43s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xgdp2"]

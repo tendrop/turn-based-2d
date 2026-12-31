@@ -40,6 +40,10 @@ signal on_cycle_count_changed(cycle: int)
 ## heard by: CombatUi, KeyboardMap
 signal on_action_count_changed(current_action: int, max_action: int)
 
+## emitted by: MouseCursorHandler
+## heard by: CombatUi
+signal on_show_hover_label_changed(my_text: String)
+
 
 ## emitted by: GameStateManager
 ## heard by: CombatUi

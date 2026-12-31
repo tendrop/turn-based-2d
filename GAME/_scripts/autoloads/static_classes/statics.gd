@@ -76,6 +76,10 @@ const ColorDict: Dictionary[COLORS, Color] = {
 }
 
 
+static func find_global_mouse_position(viewport: Viewport ) -> Vector2:
+	return viewport.get_camera_2d().get_global_mouse_position()
+
+
 static func mouse_actions_enabled() -> bool:
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
