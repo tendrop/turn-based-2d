@@ -181,11 +181,11 @@ Style Box (for panels) resource
 
 * mobs can't change facing at all
 	~ when choosing a target, should consider every potential target on both sides, and then change facing if needed
-	* mobs should consider at end of turn: should be facing the nearest enemy 
-	* copy death animation reset from Actor
+	?? mobs should consider at end of turn: should be facing the nearest enemy ?
+	~ copy death animation reset from Actor
 
 
-* when movement plotting, currently allows you to plot under the underdisk
+~ when movement plotting, currently allows you to plot under the underdisk
 
 
 ~ remove height/width from underdisk, viewbox should set size
@@ -238,10 +238,13 @@ Style Box (for panels) resource
 
 
 | Future Branch |
+* armor (front of disk) reduces damage
+
+* reaction/opportunity shots
 
 * Hunker/Brace/Fortify task to increase armor
 
-
+* minimap
 
 * cursors
 	* busy or wait when enemy turn running (fully hidden is better?)

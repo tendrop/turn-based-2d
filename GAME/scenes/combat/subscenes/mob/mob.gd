@@ -11,7 +11,7 @@ signal on_health_changed(mob: Mob, current_health: int, max_health: int)
 @export var max_movement_distance: float = 5.0
 @export var max_attack_range: float = 5.0
 @export var max_health: int = 10
-@export var damage: int = 5
+@export var damage: int = 1
 
 
 enum MOBSTATE { IDLE,  MOVING }
@@ -146,6 +146,13 @@ func __die() -> void:
 	if GameStateManager.selected_object == self:
 		GameStateManager.try_select_object(null)
 	SignalManager.do_make_large_explosion.emit(self.global_position, Statics.COLORS.ORANGE)
+	
+	if current_facing() == Statics.FACING.LEFT:
+		var death_anim: Animation = $AnimationPlayer.get_animation("death")
+		var track_id: int = death_anim.find_track("MobSprite:scale", Animation.TYPE_VALUE)
+		death_anim.track_set_key_value(track_id, 0, Vector2(-Statics.UNIT_SCALE, Statics.UNIT_SCALE))
+		death_anim.track_set_key_value(track_id, 1, Vector2(-2 * Statics.UNIT_SCALE, 2 * Statics.UNIT_SCALE))
+	
 	$AnimationPlayer.play("death")
 
 

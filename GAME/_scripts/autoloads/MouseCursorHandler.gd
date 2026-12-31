@@ -104,6 +104,10 @@ func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 						"toggle_hovering() called while aiming at node without is_targetable(): %s" %
 						hovered_node.display_name)
 		
+		GameStateManager.GAME_STATE.PLAYER_PLOTTING_MOVEMENT:
+			if hovered_node == GameStateManager.activated_actor:
+				Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
+		
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
 			Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
