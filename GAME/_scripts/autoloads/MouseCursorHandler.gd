@@ -19,6 +19,8 @@ var __current_cursor_dragging: bool = false
 
 var __hover_query: PhysicsPointQueryParameters2D
 
+var __possible_hovered_nodes: Array[Node2D] = []
+
 func _ready() -> void:
 	__hover_query = PhysicsPointQueryParameters2D.new()
 	__hover_query.collide_with_areas = true
@@ -84,9 +86,20 @@ func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 	if __current_cursor_dragging:
 		return
 	elif is_hovering == false:
-		SignalManager.on_show_hover_label_changed.emit("")
-		__update_based_on_current_game_state()
+		var still_hovered: Array[Node2D] = []
+		for n: Node2D in __possible_hovered_nodes:
+			if is_instance_valid(n) and n != hovered_node:
+				still_hovered.append(n)
+		
+		__possible_hovered_nodes = still_hovered
+		if still_hovered.size() == 0:
+			SignalManager.on_show_hover_label_changed.emit("")
+			__update_based_on_current_game_state()
 		return
+	
+	# only is_hovering true from now on
+	if is_instance_valid(hovered_node):
+		__possible_hovered_nodes.append(hovered_node)
 	
 	match GameStateManager.current_game_state:
 		GameStateManager.GAME_STATE.PLAYER_AIMING:

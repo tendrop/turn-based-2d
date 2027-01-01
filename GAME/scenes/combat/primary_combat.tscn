@@ -47,7 +47,7 @@ position = Vector2(661, 114)
 display_name = "Actor_1"
 
 [node name="Actor2" parent="WorldNavigation" unique_id=265465293 instance=ExtResource("3_n426y")]
-position = Vector2(661, -171)
+position = Vector2(510, 103)
 display_name = "Actor_2"
 
 [node name="Mob" parent="WorldNavigation" unique_id=81382257 instance=ExtResource("8_7tpiq")]

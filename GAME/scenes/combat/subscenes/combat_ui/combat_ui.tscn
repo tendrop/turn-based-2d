@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bs5val2k1emxy" path="res://scenes/combat/subscenes/combat_ui/children_scenes/top_bar/top_bar.tscn" id="2_ogvnd"]
 [ext_resource type="PackedScene" uid="uid://cejd6hkhbjluy" path="res://scenes/combat/subscenes/combat_ui/children_scenes/scrolling_log/scrolling_log.tscn" id="2_vb2sj"]
 [ext_resource type="PackedScene" uid="uid://bvw64k3msl7oq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_actors_table/player_actors_table.tscn" id="3_eljfe"]
-[ext_resource type="FontVariation" uid="uid://cdb2vropvomtf" path="res://assets/fonts/CourierPrime/bold_text_reduced_bottom_margin.tres" id="4_oy1u4"]
 [ext_resource type="PackedScene" uid="uid://dmytrt6xjexjq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_movement_panel/player_movement_panel.tscn" id="5_y6yq1"]
+[ext_resource type="FontFile" uid="uid://cbdkpxv6chf" path="res://assets/fonts/CourierPrime/CourierPrime-Bold.ttf" id="6_uxbnv"]
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
 [ext_resource type="FontVariation" uid="uid://bfdrkada045tn" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="8_uxbnv"]
 [ext_resource type="PackedScene" uid="uid://dvr267uqo64t3" path="res://scenes/combat/subscenes/combat_ui/children_scenes/minimap/minimap.tscn" id="9_uxbnv"]
@@ -20,7 +20,7 @@ border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy1u4"]
-bg_color = Color(0, 0, 0, 0.5686275)
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -68,21 +68,6 @@ offset_bottom = 192.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
-
-[node name="PlayerMovementPanel" parent="MainUi" unique_id=171472155 instance=ExtResource("5_y6yq1")]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.5
-offset_right = 120.5
-offset_bottom = -50.0
-grow_horizontal = 2
-grow_vertical = 0
-offset_transform_enabled = true
 
 [node name="TurnBanner" type="Label" parent="MainUi" unique_id=410232327]
 unique_name_in_owner = true
@@ -143,7 +128,7 @@ unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.6901961, 0, 1)
-theme_override_fonts/font = ExtResource("4_oy1u4")
+theme_override_fonts/font = ExtResource("6_uxbnv")
 text = "This is size Mono 12"
 horizontal_alignment = 1
 
@@ -164,6 +149,22 @@ theme_override_fonts/font = ExtResource("8_uxbnv")
 theme_override_font_sizes/font_size = 16
 text = "This is size Mono 12"
 horizontal_alignment = 1
+
+[node name="PlayerMovementPanel" parent="MainUi" unique_id=171472155 instance=ExtResource("5_y6yq1")]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -185.0
+offset_top = -84.0
+offset_right = 185.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
 
 [node name="ScrollingLog" parent="MainUi" unique_id=1600343915 instance=ExtResource("2_vb2sj")]
 layout_mode = 1

@@ -178,9 +178,14 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* movement panel needs to be top center
+* selected item turns yellow in minimap
 
-* when two nodes are touching, hovering mouse from one to the other will remove hoverlabel and won't show up again
+* hover label backing less transparent
+
+* when actor is in task#2, do not allow to click on another actor
+	-- currently giving it white disk, which shouldn't happen. should have ban cursor and not allow click
+
+~ when two nodes are touching, hovering mouse from one to the other will remove hoverlabel and won't show up again
 
 * switch attack and move hotkeys
 
