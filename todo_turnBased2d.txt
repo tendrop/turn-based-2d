@@ -4,7 +4,7 @@
 - 1 unit = 150px (underdisk)
 - mob/actor sprite = 128 px
 
-Table size: 32 x 48 (hxw; units) [can be 32x48 if need bigger)
+Table size: 32 x 48 (hxw; units)
 -- so minimap scale is 6 ==  192 x 288
 
 
@@ -178,8 +178,25 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
+* movement panel needs to be top center
+
+* when two nodes are touching, hovering mouse from one to the other will remove hoverlabel and won't show up again
+
+* switch attack and move hotkeys
+
+* begin cycle #x appearing before "x was destroyed" at end of previous cycle
+	* need to wait until their attack has caused damage before deciding what to do next
+		-- i.e., mob needs to wait for a on_projectile_done signal before moving on
+		-- issue: mob sitting directly next to actor. it kills actor, then immediately tries to move. but can't move because non-dead actor is still there enough to block it
+	* IN ADDITION: have apply damage send the "destroyed" message so that it's right after "caused damage"
+
+Combat Log
+	* BEGIN CYCLE 2 shouldn't have >> preceeding it
+	put a backslash in between actor and task "[action #1]: Actor_2/Task-1 => MOVE"
+
 * minimap
-	* move selection box to bottom, put minimap in top-right corner
+	~ move selection box to bottom, put minimap in top-right corner
+	* resize marker for obstacle based on sprite size
 
 ~ armor (front of disk) reduces incoming damage
 	~ reduction reported in combat log

@@ -2,6 +2,8 @@ extends CharacterBody2D
 class_name Actor
 
 signal on_health_changed(actor: Actor, current_health: int, max_health: int)
+signal on_movement_toggled(actor: Node2D, is_moving: bool)
+
 
 enum ACTOR_STATE { IDLE, MOVING }
 var __current_actor_state: ACTOR_STATE = ACTOR_STATE.IDLE
@@ -160,6 +162,7 @@ func do_movement(coords: Array[Vector2]) -> void:
 	#SignalManager.on_start_camera_follow.emit(self)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	__current_actor_state = ACTOR_STATE.MOVING
+	on_movement_toggled.emit(self, true)
 
 
 ## each Actor-child should overwrite this with their own unique attack
@@ -177,6 +180,7 @@ func do_attack(target: Node2D) -> void:
 
 
 func __stop_movement() -> void:
+	on_movement_toggled.emit(self, false)
 	__current_actor_state = ACTOR_STATE.IDLE
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	SignalManager.do_refresh_potential_targets.emit(self)

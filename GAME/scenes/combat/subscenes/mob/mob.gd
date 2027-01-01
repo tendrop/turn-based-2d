@@ -5,6 +5,7 @@ enum SPRITE_COLORING { HOVER, IDLE, SELECTED, TARGETED }
 
 signal on_task_finished
 signal on_health_changed(mob: Mob, current_health: int, max_health: int)
+signal on_movement_toggled(mob: Node2D, is_moving: bool)
 
 @export var display_name: String = "[Mob]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.ENEMY_MOBS
@@ -61,6 +62,7 @@ func _physics_process(_delta: float) -> void:
 	match current_mobstate:
 		MOBSTATE.MOVING:
 			if Statics.has_reached_current_destination(self.global_position, target.global_position):
+				on_movement_toggled.emit(self, false)
 				__task_finished()
 			else:
 				%Movement.continue_move()
@@ -71,6 +73,7 @@ func do_task(my_task: EnemyTaskAndTarget) -> void:
 	self.target = my_task.target
 	match my_task.task:
 		Statics.ENEMY_TASK.MOVE:
+			on_movement_toggled.emit(self, true)
 			%Movement.prepare_movement(self.target)
 		Statics.ENEMY_TASK.ATTACK:
 			do_attack()

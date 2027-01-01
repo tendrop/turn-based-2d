@@ -37,4 +37,6 @@ render_target_update_mode = 4
 unique_name_in_owner = true
 
 [node name="UpdateTimer" type="Timer" parent="." unique_id=1320943110]
-wait_time = 0.25
+wait_time = 0.2
+
+[connection signal="timeout" from="UpdateTimer" to="." method="_on_update_timer_timeout"]

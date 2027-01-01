@@ -214,14 +214,14 @@ static func apply_damage(attacker_name: String, defender: Node2D, damage_loc: Ve
 	
 	if reduce_by_armor:
 		SignalManager.do_print_message_to_log.emit(
-		"%s hit %s for (%d - %d = %d) damage" % [
+		"     %s hit %s for (%d - %d) damage" % [
 			attacker_name,
 			defender.display_name,
-			damage_amount, armor_amount, damage_final],
+			damage_amount, armor_amount],
 		Statics.MSG_TYPE.INFO)
 	else:
 		SignalManager.do_print_message_to_log.emit(
-		"%s hit %s for (%d) damage" % [
+		"     %s hit %s for (%d) damage" % [
 			attacker_name,
 			defender.display_name,
 			damage_final],
