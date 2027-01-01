@@ -107,7 +107,7 @@ _data = {
 &"death": SubResource("Animation_utr7v")
 }
 
-[node name="Obstacle" type="Node2D" unique_id=1431285537 groups=["player_can_target"]]
+[node name="Obstacle" type="Node2D" unique_id=1431285537 groups=["obstacle", "player_can_target"]]
 script = ExtResource("1_r1wua")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=744231662]

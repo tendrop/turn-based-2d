@@ -5,6 +5,11 @@ extends Node
 
 @warning_ignore_start("unused_signal")
 
+
+## emitted by: PrimaryCombat
+## heard by: minimap
+signal on_new_game_started
+
 ######## CAMERA
 ## emitted by: Actor
 ## heard by: CombatCamera

@@ -41,7 +41,6 @@ navigation_polygon = SubResource("NavigationPolygon_bm35l")
 script = ExtResource("8_xb72r")
 
 [node name="Obstacle" parent="WorldNavigation" unique_id=1431285537 instance=ExtResource("9_8vbkd")]
-position = Vector2(13, -1)
 
 [node name="Actor" parent="WorldNavigation" unique_id=440467227 instance=ExtResource("3_n426y")]
 position = Vector2(661, 114)

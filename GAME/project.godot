@@ -43,6 +43,7 @@ folder_colors={
 player_actors=""
 enemy_mobs=""
 player_can_target=""
+obstacle=""
 
 [gui]
 

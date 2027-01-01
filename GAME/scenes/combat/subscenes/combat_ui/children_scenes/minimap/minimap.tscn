@@ -3,15 +3,13 @@
 [ext_resource type="Script" uid="uid://djuqj67g14rdc" path="res://scenes/combat/subscenes/combat_ui/children_scenes/minimap/minimap.gd" id="1_xkw4y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkw4y"]
-bg_color = Color(0.12941177, 0.08627451, 0.2, 1)
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
 corner_detail = 1
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_bm35l"]
 
 [node name="Minimap" type="PanelContainer" unique_id=1019470043]
 custom_minimum_size = Vector2(288, 192)
@@ -20,14 +18,6 @@ offset_right = 258.0
 offset_bottom = 194.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xkw4y")
 script = ExtResource("1_xkw4y")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1360020774]
-custom_minimum_size = Vector2(6, 6)
-custom_maximum_size = Vector2(6, 6)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = SubResource("PlaceholderTexture2D_bm35l")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1531851888]
 layout_mode = 2
@@ -39,17 +29,9 @@ handle_input_locally = false
 size = Vector2i(288, 192)
 render_target_update_mode = 4
 
-[node name="CanvasLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=1335923659]
-visible = false
-
-[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/CanvasLayer" unique_id=602006889]
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="Map" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=794441522]
 
 [node name="MinimapCamera" type="Camera2D" parent="SubViewportContainer/SubViewport/Map" unique_id=1036633448]
-unique_name_in_owner = true
 
 [node name="Markers" type="Node2D" parent="SubViewportContainer/SubViewport/Map" unique_id=248411329]
 unique_name_in_owner = true
