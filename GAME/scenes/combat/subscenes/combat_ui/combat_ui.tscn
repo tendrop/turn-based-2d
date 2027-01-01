@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
 [ext_resource type="FontVariation" uid="uid://bfdrkada045tn" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="8_uxbnv"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agp65"]
-bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy1u4"]
+bg_color = Color(0, 0, 0, 0.5686275)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -18,8 +18,8 @@ border_width_bottom = 1
 border_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy1u4"]
-bg_color = Color(0, 0, 0, 0.5686275)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_agp65"]
+bg_color = Color(0.07058824, 0.07058824, 0.07058824, 0.9019608)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -54,67 +54,6 @@ offset_bottom = 12.0
 grow_horizontal = 1
 grow_vertical = 1
 offset_transform_position = Vector2(0, 16)
-
-[node name="SelectionInfoContainer" type="PanelContainer" parent="MainUi" unique_id=1999987526]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -170.0
-offset_top = 21.0
-offset_bottom = 40.0
-grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_agp65")
-
-[node name="MarginContainer" type="MarginContainer" parent="MainUi/SelectionInfoContainer" unique_id=1592608962]
-texture_filter = 2
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainUi/SelectionInfoContainer/MarginContainer" unique_id=1842975476]
-layout_mode = 2
-
-[node name="SelectedName" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=1188373706]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.6901961, 0, 1)
-theme_override_fonts/font = ExtResource("4_oy1u4")
-text = "This is size Mono 12"
-horizontal_alignment = 1
-
-[node name="SelectedIntegrity" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=1477894592]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_uxbnv")
-theme_override_font_sizes/font_size = 16
-text = "This is size Mono 12"
-horizontal_alignment = 1
-
-[node name="SelectedArmor" type="Label" parent="MainUi/SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=178337185]
-unique_name_in_owner = true
-texture_filter = 1
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_uxbnv")
-theme_override_font_sizes/font_size = 16
-text = "This is size Mono 12"
-horizontal_alignment = 1
-
-[node name="ScrollingLog" parent="MainUi" unique_id=1600343915 instance=ExtResource("2_vb2sj")]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -550.0
-offset_top = -200.0
-offset_right = 0.0
-offset_bottom = 0.0
-grow_horizontal = 0
-grow_vertical = 0
 
 [node name="PlayerMovementPanel" parent="MainUi" unique_id=171472155 instance=ExtResource("5_y6yq1")]
 visible = false
@@ -186,5 +125,66 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("8_uxbnv")
 theme_override_font_sizes/font_size = 14
 text = "x"
+
+[node name="SelectionInfoContainer" type="PanelContainer" parent="." unique_id=1999987526]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.5
+offset_top = -75.0
+offset_right = 128.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_agp65")
+
+[node name="MarginContainer" type="MarginContainer" parent="SelectionInfoContainer" unique_id=1592608962]
+texture_filter = 2
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectionInfoContainer/MarginContainer" unique_id=1842975476]
+layout_mode = 2
+
+[node name="SelectedName" type="Label" parent="SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=1188373706]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6901961, 0, 1)
+theme_override_fonts/font = ExtResource("4_oy1u4")
+text = "This is size Mono 12"
+horizontal_alignment = 1
+
+[node name="SelectedIntegrity" type="Label" parent="SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=1477894592]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_uxbnv")
+theme_override_font_sizes/font_size = 16
+text = "This is size Mono 12"
+horizontal_alignment = 1
+
+[node name="SelectedArmor" type="Label" parent="SelectionInfoContainer/MarginContainer/VBoxContainer" unique_id=178337185]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_uxbnv")
+theme_override_font_sizes/font_size = 16
+text = "This is size Mono 12"
+horizontal_alignment = 1
+
+[node name="ScrollingLog" parent="." unique_id=1600343915 instance=ExtResource("2_vb2sj")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -550.0
+offset_top = -200.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [connection signal="timeout" from="MainUi/TurnBanner/TurnBannerTimer" to="." method="_on_turn_banner_timer_timeout"]
