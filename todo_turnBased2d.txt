@@ -170,10 +170,10 @@ Style Box (for panels) resource
 
 | THIS BRANCH TODO |
 
-* selected item turns yellow in minimap
 
-* when actor is in task#2, do not allow to click on another actor
-	-- currently giving it white disk, which shouldn't happen. should have ban cursor and not allow click
+
+~ when actor is in task#2, do not allow to click on another actor
+~	-- currently giving it white disk, which shouldn't happen. should have ban cursor and not allow click
 
 ~ when two nodes are touching, hovering mouse from one to the other will remove hoverlabel and won't show up again
 
@@ -192,14 +192,7 @@ Combat Log
 * minimap
 	~ move selection box to bottom, put minimap in top-right corner
 	* resize marker for obstacle based on sprite size
-
-~ armor (front of disk) reduces incoming damage
-	~ reduction reported in combat log
-
-~ show in selected Box
-	* selected box move to bottom to make room for minimap at top-right
-	* movement box to top/center
-	~ selected box: display_name in yellow
+	* selected item turns chartrese in minimap
 
 
 ~ remove height/width from underdisk, viewbox should set size
