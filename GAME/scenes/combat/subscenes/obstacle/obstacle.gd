@@ -1,9 +1,15 @@
 extends Node2D
 class_name Obstacle
 
-enum SPRITE_COLORING { HOVER, IDLE, SELECTED, TARGETED }
 
 signal on_health_changed(whoami: Obstacle, current_health: int, max_health: int)
+
+
+enum SPRITE_COLORING { HOVER, IDLE, SELECTED, TARGETED }
+
+@export var display_name: String = "Obstacle"
+@export var max_health: int = 25
+@export var front_armor: int = 1
 
 var ___is_hovered: bool = false
 var is_hovered: bool:
@@ -13,9 +19,6 @@ var is_hovered: bool:
 		___is_hovered = value
 		MouseCursorHandler.toggle_hovering(value, self)
 
-var display_name: String = "Obstacle"
-
-var max_health: int = 25
 
 var ___current_health: int = 0
 var current_health: int:

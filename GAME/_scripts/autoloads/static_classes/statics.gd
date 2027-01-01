@@ -190,3 +190,45 @@ static func health_changed_floating_combat_text(prev_health: int, current_health
 				"+%d" % (current_health - prev_health),
 				Statics.COLORS.WHITE
 			)
+
+
+static func apply_damage(attacker_name: String, defender: Node2D, damage_loc: Vector2, damage_amount: int) -> void:
+	var reduce_by_armor: bool = true
+	if defender is Actor or defender is Mob:
+		## Obstacle always reduces by armor, so don't need to chck
+		reduce_by_armor = __check_front_armor_reduction_needed(defender, damage_loc)
+	
+	var damage_final: int = damage_amount
+	var armor_amount: int = 0
+	if reduce_by_armor:
+		armor_amount = defender.front_armor
+		damage_final = max(0, damage_final - armor_amount)
+	
+	if reduce_by_armor:
+		SignalManager.do_print_message_to_log.emit(
+		"%s hit %s for (%d - %d = %d) damage" % [
+			attacker_name,
+			defender.display_name,
+			damage_amount, armor_amount, damage_final],
+		Statics.MSG_TYPE.INFO)
+	else:
+		SignalManager.do_print_message_to_log.emit(
+		"%s hit %s for (%d) damage" % [
+			attacker_name,
+			defender.display_name,
+			damage_final],
+		Statics.MSG_TYPE.INFO)
+	
+	defender.current_health -= damage_final
+
+	
+	
+
+
+static func __check_front_armor_reduction_needed(n: Node2D, damage_loc: Vector2) -> bool:
+	var damage_side: Statics.FACING = Statics.FACING.RIGHT
+	var direction: Vector2 = n.global_position.direction_to(damage_loc)
+	if direction.x < 0:
+		damage_side = Statics.FACING.LEFT
+	
+	return (damage_side == n.current_facing())

@@ -103,14 +103,8 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	
 	if "current_health" in collider:
-		collider.current_health -= __damage
+		Statics.apply_damage(__source_node.display_name, collider, self.global_position, __damage)
 		SignalManager.do_make_small_explosion.emit(self.global_position, self.my_color)
-		SignalManager.do_print_message_to_log.emit(
-			"%s hit %s for %.1f damage" % [
-				__source_node.display_name,
-				collider.display_name,
-				__damage],
-			Statics.MSG_TYPE.INFO)
 	else:
 		push_error(
 			"projectile collided with area did not have current_health '%s'"

@@ -172,12 +172,17 @@ Style Box (for panels) resource
 
 
 | THIS BRANCH TODO |
-* armor (front of disk) reduces incoming damage
-	* reduction reported in combat log
 
-* show in selected Box
+* minimap
+	* move selection box to bottom, put minimap in top-right corner
+
+~ armor (front of disk) reduces incoming damage
+	~ reduction reported in combat log
+
+~ show in selected Box
 	* selected box move to bottom to make room for minimap at top-right
-	* selected box: display_name in yellow
+	* movement box to top/center
+	~ selected box: display_name in yellow
 
 
 ~ remove height/width from underdisk, viewbox should set size
@@ -237,7 +242,7 @@ Style Box (for panels) resource
 * Hunker/Brace/Fortify task to increase armor
 	-- makes armor 360 --> add second ring, or remove split ring
 
-* minimap
+
 
 * cursors
 	* busy or wait when enemy turn running (fully hidden is better?)

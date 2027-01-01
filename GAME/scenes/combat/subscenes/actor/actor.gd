@@ -9,7 +9,10 @@ var __current_actor_state: ACTOR_STATE = ACTOR_STATE.IDLE
 @export var display_name: String = "[Actor]"
 @export var owner_group: Statics.GROUPS = Statics.GROUPS.PLAYER_ACTORS
 @export var damage: int = 5
+@export var max_movement_distance: float = 5.0
+@export var max_attack_range: float = 5.0
 @export var max_health: int = 10
+@export var front_armor: int = 2
 
 var ___current_health: int = 0
 var current_health: int:
@@ -26,8 +29,7 @@ var current_health: int:
 		else:
 			$HpLabel.text = "%d" % ___current_health
 
-var max_movement_distance: float = 5.0
-var max_attack_range: float = 5.0
+
 
 var __movement_coords: Array[Vector2] = []
 var ___movement_destination: Vector2 = Vector2.INF
@@ -119,7 +121,7 @@ func __check_flip_sprite(direction: Vector2) -> void:
 		flip_scale = -flip_scale
 	if %ActorSprite.scale.x != flip_scale:
 		%ActorSprite.scale.x = flip_scale
-	
+
 
 func current_facing() -> Statics.FACING:
 	if %ActorSprite.scale.x <= 0:

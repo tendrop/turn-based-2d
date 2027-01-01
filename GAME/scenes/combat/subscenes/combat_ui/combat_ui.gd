@@ -54,7 +54,8 @@ func _on_action_count_changed(current_actions: int, max_actions: int) -> void:
 func _on_object_selected(n: Node2D) -> void:
 	if is_instance_valid(n):
 		%SelectedName.text = n.display_name
-		%SelectedIntegrity.text = "%d/%d" % [n.current_health, n.max_health]
+		%SelectedIntegrity.text = "Integrity: %d/%d" % [n.current_health, n.max_health]
+		%SelectedArmor.text = "A.R.M.O.R.: %d" % n.front_armor
 		if is_instance_valid(__current_selected):
 			__current_selected.on_health_changed.disconnect(_on_selection_health_changed)
 		n.on_health_changed.connect(_on_selection_health_changed)
