@@ -65,7 +65,7 @@ const ColorDict: Dictionary[COLORS, Color] = {
 	COLORS.BLUE: Color("648FFF"),
 	COLORS.BLUE_HOVER: Color("#92b1ff"), # 30% lightened
 	COLORS.INDIGLO: Color("00ffb0"),
-	COLORS.PLAYER_SELECT: Color("B4FF00"), # alt: D8FF7A, C6FF3D
+	COLORS.PLAYER_SELECT: Color("FFF01F"), # alt: FFFF33, B4FF00, D8FF7A, C6FF3D
 	COLORS.GRAY_85: Color("262626"),
 	COLORS.GRAY_75: Color("404040"),
 	COLORS.GRAY_66: Color("545454"),
@@ -229,9 +229,6 @@ static func apply_damage(attacker_name: String, defender: Node2D, damage_loc: Ve
 		Statics.MSG_TYPE.INFO)
 	
 	defender.current_health -= damage_final
-
-	
-	
 
 
 static func __check_front_armor_reduction_needed(n: Node2D, damage_loc: Vector2) -> bool:
