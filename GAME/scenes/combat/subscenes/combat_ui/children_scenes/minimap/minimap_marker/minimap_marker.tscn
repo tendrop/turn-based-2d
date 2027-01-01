@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dn1jug7gcu80j"]
+
+[ext_resource type="Script" uid="uid://b2kngrhrxg3ri" path="res://scenes/combat/subscenes/combat_ui/children_scenes/minimap/minimap_marker/minimap_marker.gd" id="1_mkup2"]
+
+[node name="MinimapMarker" type="Sprite2D" unique_id=1883977206]
+script = ExtResource("1_mkup2")

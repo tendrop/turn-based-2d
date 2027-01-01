@@ -76,6 +76,14 @@ signal on_potential_targets_refesh_finished()
 ## heard by: PlayerMovementPanel
 signal on_update_player_movement_distance(dist: float)
 
+### MiniMap ###
+## emitted by: ???
+## heard by: MiniMap
+signal on_add_minimap_marker(n: Node2D, my_type: Statics.MINIMAP_MARKER_TYPE)
+signal on_remove_minimap_marker(n: Node2D)
+
+### End MiniMap ###
+
 ############### DooDads
 
 ## EMITTED BY: Actor, Mob

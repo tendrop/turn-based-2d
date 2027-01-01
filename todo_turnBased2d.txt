@@ -4,6 +4,10 @@
 - 1 unit = 150px (underdisk)
 - mob/actor sprite = 128 px
 
+Table size: 32 x 48 (hxw; units) [can be 32x48 if need bigger)
+-- so minimap scale is 6 ==  192 x 288
+
+
 ` https://graphite.art/ for svgs `
 ` or https://yqnn.github.io/svg-path-editor/  https://editor.method.ac/ svgedit.netlify.app`
 
@@ -74,7 +78,8 @@ Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b
 -- DATUM: meta-currency to track meta-game state progress. get from completing missions, destroying stuff, etc
 -- EXECUTIONS: number of actions can take in your turn. need a tracker in GUI
 	-- available actions: cast a spell, make a purchase, or have an actor perform a Pair of TASKS
--- U / Unit: distance measurement. 32px = 1 unit (so actors are 1 unit large)
+-- U / Unit: distance measurement. 150px = 1 unit (so actors are 1 unit large)
+-- ARMOR: automated recursive method order reduction
 | World Layers |
 
 7 - movement plotting line

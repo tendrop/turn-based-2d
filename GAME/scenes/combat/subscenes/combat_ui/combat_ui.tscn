@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dmytrt6xjexjq" path="res://scenes/combat/subscenes/combat_ui/children_scenes/player_movement_panel/player_movement_panel.tscn" id="5_y6yq1"]
 [ext_resource type="PackedScene" uid="uid://mn8jcvjyhxnr" path="res://scenes/combat/subscenes/combat_ui/children_scenes/keyboard_map/keyboard_map.tscn" id="8_oy1u4"]
 [ext_resource type="FontVariation" uid="uid://bfdrkada045tn" path="res://assets/fonts/CourierPrime/normal_text_reduced_bottom_margin.tres" id="8_uxbnv"]
+[ext_resource type="PackedScene" uid="uid://dvr267uqo64t3" path="res://scenes/combat/subscenes/combat_ui/children_scenes/minimap/minimap.tscn" id="9_uxbnv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy1u4"]
 bg_color = Color(0, 0, 0, 0.5686275)
@@ -186,5 +187,15 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
+
+[node name="Minimap" parent="." unique_id=1875841904 instance=ExtResource("9_uxbnv")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -101.0
+offset_right = 0.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
 
 [connection signal="timeout" from="MainUi/TurnBanner/TurnBannerTimer" to="." method="_on_turn_banner_timer_timeout"]

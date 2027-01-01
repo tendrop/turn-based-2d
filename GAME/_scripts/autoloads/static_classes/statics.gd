@@ -4,6 +4,7 @@ const PIXELS_TO_UNITS_CONVERSION: float = 150.0
 const REACHED_DESTINATION_THRESHOLD: float = 5.0
 const MOVEMENT_SPEED: float = 200.0
 const UNIT_SCALE: float = 1.0
+const MINIMAP_ZOOMING_FACTOR: float = 6.0
 
 enum FACING { LEFT, RIGHT }
 
@@ -73,6 +74,13 @@ const ColorDict: Dictionary[COLORS, Color] = {
 	COLORS.WHITE: Color("FFFFFF"),
 	COLORS.WHITE_TRANSPARENT_75: Color(1, 1, 1, 0.75),
 	COLORS.WHITE_TRANSPARENT_50: Color(1, 1, 1, 0.5)
+}
+
+
+enum MINIMAP_MARKER_TYPE{
+	PLAYER_ACTOR,
+	ENEMY_MOB,
+	OBSTACLE
 }
 
 
