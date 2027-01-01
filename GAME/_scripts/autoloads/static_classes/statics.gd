@@ -44,7 +44,7 @@ enum COLORS {
 	PURPLE,
 	BLUE,
 	BLUE_HOVER,
-	LIGHT_BLUE,
+	PLAYER_SELECT,
 	INDIGLO,
 	GRAY_85,
 	GRAY_75,
@@ -65,6 +65,7 @@ const ColorDict: Dictionary[COLORS, Color] = {
 	COLORS.BLUE: Color("648FFF"),
 	COLORS.BLUE_HOVER: Color("#92b1ff"), # 30% lightened
 	COLORS.INDIGLO: Color("00ffb0"),
+	COLORS.PLAYER_SELECT: Color("B4FF00"), # alt: D8FF7A, C6FF3D
 	COLORS.GRAY_85: Color("262626"),
 	COLORS.GRAY_75: Color("404040"),
 	COLORS.GRAY_66: Color("545454"),

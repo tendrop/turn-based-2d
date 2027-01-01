@@ -43,23 +43,15 @@ Spacing: 15%
 -- 25% Gray #C0C0C0
 
 AND THEN ONLY INDIGLO AND IBM COLORBLIND palette
--- Yellow: #FFB000 (255, 176, 0)
--- Orange: #FE6100 (254, 97, 0)
--- Red: #DC267F (220, 38, 127)
--- Purple: #785EF0 (120, 94, 240)
--- Blue: #648FFF (100, 143, 255)
+-- Yellow: #FFB000 (255, 176, 0) `warning/metacurrency`
+-- Orange: #FE6100 (254, 97, 0) `enemy mob`
+-- Red: #DC267F (220, 38, 127) `damage/danger`
+-- Purple: #785EF0 (120, 94, 240) `power resource`
+		-- if we need another resource, it should be sky blue
+-- Blue: #648FFF (100, 143, 255) `obstacle`
+-- Indiglo: #00ffb0 (0, 255, 176) `player color`
+-- Chartreuse: #B4FF00 `selected item`
 
-IndiGLO is player UI accent color 
--- #00ffb0 (0, 255, 176)
-
-IndiGLO/White is the player's colors
-Blue/Purple is Computer-generated colors
-Orange/Red is hell-generated colors
-Yellow is warning color, used for UI stuff only (icons etc,. to draw attention b/c not a color that's seen much)
-
-
-* FONT SHOULD BE IN 4s
-	-- built for 16px, can do 8px, 12px, 20px
 
 | CONTROLS |
 
@@ -179,8 +171,6 @@ Style Box (for panels) resource
 | THIS BRANCH TODO |
 
 * selected item turns yellow in minimap
-
-* hover label backing less transparent
 
 * when actor is in task#2, do not allow to click on another actor
 	-- currently giving it white disk, which shouldn't happen. should have ban cursor and not allow click

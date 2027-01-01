@@ -125,11 +125,15 @@ func toggle_hovering(is_hovering: bool, hovered_node: Node2D = null) -> void:
 		
 		GameStateManager.GAME_STATE.PLAYER_IDLE, GameStateManager.GAME_STATE.PLAYER_ACTOR_ACTIVATED:
 			if is_instance_valid(hovered_node):
-				Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
-				if "display_name" in hovered_node:
-					SignalManager.on_show_hover_label_changed.emit(hovered_node.display_name)
+				if GameStateManager.current_player_task_count == 2 \
+				and hovered_node is Actor and hovered_node != GameStateManager.activated_actor:
+					Input.set_default_cursor_shape(Input.CURSOR_FORBIDDEN)
 				else:
-					SignalManager.on_show_hover_label_changed.emit("")
+					Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+					if "display_name" in hovered_node:
+						SignalManager.on_show_hover_label_changed.emit(hovered_node.display_name)
+					else:
+						SignalManager.on_show_hover_label_changed.emit("")
 			else:
 				SignalManager.on_show_hover_label_changed.emit("")
 			

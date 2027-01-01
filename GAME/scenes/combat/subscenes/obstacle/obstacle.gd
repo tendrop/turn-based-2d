@@ -130,7 +130,7 @@ func __color_sprite(my_color: SPRITE_COLORING) -> void:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.BLUE_HOVER]
 		SPRITE_COLORING.SELECTED:
-			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.PLAYER_SELECT]
 		SPRITE_COLORING.TARGETED:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			$Sprite2D.self_modulate = Statics.ColorDict[Statics.COLORS.BLUE]

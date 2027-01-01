@@ -133,8 +133,8 @@ func __color_sprite(my_color: SPRITE_COLORING) -> void:
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.GRAY_50]
 		SPRITE_COLORING.SELECTED:
-			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
-			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.PLAYER_SELECT]
+			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.PLAYER_SELECT]
 		SPRITE_COLORING.TARGETED:
 			%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.RED]
 			%TargettingCrosshairs.self_modulate = Statics.ColorDict[Statics.COLORS.RED]

@@ -222,7 +222,7 @@ func _on_object_selected(selected_node: Node2D) -> void:
 func _on_actor_activated(a: Actor) -> void:
 	# underdisk
 	if a == self:
-		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.YELLOW]
+		%Underdisk.self_modulate = Statics.ColorDict[Statics.COLORS.PLAYER_SELECT]
 		%BlackBacking.visible = true
 		SignalManager.do_refresh_potential_targets.emit(self)
 	elif self.is_hovered:
@@ -237,7 +237,7 @@ func _on_actor_activated(a: Actor) -> void:
 
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if Statics.mouse_actions_enabled():
+	if Statics.mouse_actions_enabled() and Input.get_current_cursor_shape() != Input.CURSOR_FORBIDDEN:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 			GameStateManager.try_select_object(self)
 
